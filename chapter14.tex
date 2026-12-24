@@ -1,0 +1,651 @@
+% Source PDF 392
+\chapter{Spin}
+\origpage{373}%
+
+\section{Introduction}
+
+In this chapter we consider a class of quantum phenomena that cannot be handled by a straightforward application of the four postulates. The reason is that these phenomena involve a quantum degree of freedom called \emph{spin}, which has no classical counterpart. Consequently, neither can we obtain the spin operator by turning to Postulate II, nor can we immediately write down the quantum Hamiltonian that governs its time evolution. The problem is very important, for most particles---electrons, protons, neutrons, photons---have the spin degree of freedom. Fortunately the problem can be solved by a shrewd mixture of classical intuition and reasoning by analogy. In this chapter we study just electron spin. The treatment of the spins of other particles is quite similar, with the exception of the photon, which moves at speed $c$ and can't be treated nonrelativistically. Photon spin will be discussed in Chapter 18.
+
+In the next three sections we address the following questions:
+
+(1) What is the nature of this new spin degree of freedom?
+
+(2) How is the Hilbert space modified to take this new degree of freedom into account? What do the spin operators look like in this space (kinematics of spin)?
+
+(3) How does spin evolve with time, i.e., how does it enter the Hamiltonian (dynamics of spin)?
+
+\section{What is the Nature of Spin?}
+
+The best way to characterize spin is as a form of angular momentum. It is, however, not the angular momentum associated with the operator $\vect L$, as the following experiment shows. An electron is prepared in a state of zero linear momentum, i.e., in a state with a constant (space-independent) wave function. As the operators $L_x$, $L_y$, and $L_z$ will give zero when acting on it, our existing formalism predicts that if the angular momentum along, say the $z$ direction, is measured, a result of zero will obtain. The actual experiment, however, shows that this is wrong, that the result is
+% Source PDF 393
+\origpage{374}%
+$\pm\hbar/2$.\fn{In practice one measures not the angular momentum, but a related quantity called magnetic moment. More on this later. Also spin was first discovered on the basis of spectroscopic evidence and not from an experiment of the above type.} It follows that the electron has ``intrinsic'' angular momentum, not associated with its orbital motion. This angular momentum is called \emph{spin}, for it was imagined in the early days that if the electron has angular momentum without moving through space, then it must be spinning like a top. We adopt this nomenclature, but not the mechanical model that goes with it, for a consistent mechanical model doesn't exist. Fortunately one can describe spin and its dynamics without appealing to any model, starting with just the observed fact that it is a form of angular momentum. Let us now develop the formalism that deals with spin and, in particular, allows us to understand the above experiment.
+
+\section{Kinematics of Spin}
+
+The discussion following the general solution to the eigenvalue problem of angular momentum (Section~12.5) suggests the way for treating particles with intrinsic angular momentum or spin. Recall that if a particle is described by a wave function with many ($n$) components, the generator of infinitesimal rotation is not just $\vect L$ but something more. The reason is that under an infinitesimal rotation \emph{two} things happen to the wave function: (1) the values at each spatial point are reassigned to the rotated point, and (2) the components of the wave function get transformed into linear combinations of each other.
+
+The differential operator $\vect L$ does part (1), while an $n\times n$ matrix $\vect S$ is responsible for part (2).
+
+By generalizing our findings from Exercise 12.5.1 to an $n$ component wave function in three dimensions, we can say that under an infinitesimal rotation around the $z$ axis, the wave function is transformed as follows:
+\[\begin{bmatrix}\psi_1'\\\vdots\\\psi_n'\end{bmatrix}=\left(\begin{bmatrix}1\\&\ddots\\&&1\end{bmatrix}-\frac{i\varepsilon}\hbar\begin{bmatrix}-i\hbar\,\partial/\partial\phi&&0\\&\ddots\\0&&-i\hbar\,\partial/\partial\phi\end{bmatrix}-\frac{i\varepsilon}\hbar S_z\right)\begin{bmatrix}\psi_1\\\vdots\\\psi_n\end{bmatrix}\tag{14.3.1}\]
+where $S_z$ is an $n\times n$ matrix. In abstract form, this equation reads\fn{The spin operators will be denoted by the same symbol ($S$) whether they are referred to in the abstract or as matrices in some basis.}
+\begin{align*}
+\ket{\psi'}&=\left[I-\frac{i\varepsilon}\hbar(L_z+S_z)\right]\ket\psi\\
+&=\left[I-\frac{i\varepsilon}\hbar J_z\right]\ket\psi\tag{14.3.2}
+\end{align*}
+
+We identify $J_z$, the generator of infinitesimal rotations about the $z$ axis, as the $z$ component of angular momentum. We see it has two parts:
+\[J_z=L_z+S_z\]
+% Source PDF 394
+\origpage{375}%
+and more generally
+\[\vect J=\vect L+\vect S\tag{14.3.3}\]
+Our problem is to find the number ($n$) of components appropriate to the electron and the three spin matrices that rotate its components. We proceed as follows.
+
+Since $J_i$ are generators of rotations, they must obey the consistency condition
+\[[J_i,J_j]=i\hbar\sum_k\varepsilon_{ijk}J_k\tag{14.3.4}\]
+Since $\vect L$ and $\vect S$ act on different parts of the wave function (the former on $x,y,z$, the latter on the indices $i=1,\ldots,n$) they commute, and we may infer from Eq.~(14.3.4) that
+\[[L_i,L_j]+[S_i,S_j]=i\hbar\left[\sum_k\varepsilon_{ijk}L_k+\sum_k\varepsilon_{ijk}S_k\right]\tag{14.3.5}\]
+Using the known commutation rules of the $L_i$, we deduce
+\[[S_i,S_j]=i\hbar\sum_k\varepsilon_{ijk}S_k\tag{14.3.6}\]
+
+Now recall that in Chapter 12 we found matrices $J_x$, $J_y$, and $J_z$ [Eqs.~(12.5.22)--(12.5.24)] that obey precisely these commutation relations. But these matrices were infinite dimensional. However, the infinite-dimensional matrices were built out of $(2j+1)\times(2j+1)$ blocks, with $j=0,1/2,1,3/2,\ldots$, and the commutation relations were satisfied block by block. So which block shall we pick for the electron spin operators? The answer is given by the empirical fact that $S_z$ has only the eigenvalues $\pm\hbar/2$. This singles out the $2\times2$ blocks in Eqs.~(12.5.22)--(12.5.24):
+\[S_x=\frac\hbar2\begin{bmatrix}0&1\\1&0\end{bmatrix},\qquad S_y=\frac\hbar2\begin{bmatrix}0&-i\\i&0\end{bmatrix},\qquad S_z=\frac\hbar2\begin{bmatrix}1&0\\0&-1\end{bmatrix}\tag{14.3.7}\]
+Thus, the way to describe the electron is through a two-component wave function called a \emph{spinor}:
+\begin{align*}
+\psi&=\spinor{\psi_+(x,y,z)}{\psi_-(x,y,z)}\tag{14.3.8a}\\
+&\equiv\psi_+\spinor10+\psi_-\spinor01\tag{14.3.8b}
+\end{align*}
+If $\psi_-=0$, $\psi_+\ne0$, we have an eigenstate of $S_z$ with eigenvalue $\hbar/2$; if $\psi_-\ne0$, $\psi_+=0$, the $S_z$ eigenvalue is $(-\hbar/2)$.
+
+% Source PDF 395
+\origpage{376}%
+Let us now proceed to interpret the experiment mentioned earlier. Since we prepared a state of zero momentum, we want the operator $\vect P$ to give zero when acting on $\psi$. The operator $\vect P$ simply differentiates both components of $\psi$:
+\[\vect P\to\begin{bmatrix}-i\hbar\bnabla&0\\0&-i\hbar\bnabla\end{bmatrix}\tag{14.3.9}\]
+
+We deduce from $\vect P\ket\psi=0$, i.e.,
+\[\spinor{-i\hbar\bnabla\psi_+}{-i\hbar\bnabla\psi_-}=\spinor00\tag{14.3.10}\]
+that $\psi_+$ and $\psi_-$ are independent of $x$, $y$, and $z$. It follows that $L_z$ acting on $\psi$ gives zero. However, $S_z$ doesn't: there is an amplitude $\psi_\pm$ for obtaining $\pm\hbar/2$.
+
+The electron spinor is a \emph{two}-component object, which puts it between a scalar, which has one component, and a vector, which has three. However, the components of the spinor are complex.
+
+A significant difference between spin and orbital angular momentum is this: we can change the magnitude of orbital angular momentum of a particle (by applying external fields) but not the magnitude of its spin. The $S^2$ operator is
+\[S^2=\hbar^2\begin{bmatrix}(\frac12)(\frac12+1)&0\\0&(\frac12)(\frac12+1)\end{bmatrix}=\tfrac34\hbar^2\begin{bmatrix}1&0\\0&1\end{bmatrix}\tag{14.3.11}\]
+and yields a value $\frac34\hbar^2$ on any state $\psi$. [For any particle, the magnitude of spin is decided by the number of components in the wave function and is an invariant. Thus the spin of the electron is always 1/2 (in units of $\hbar$) and serves as an invariant label of the particle, like its charge or rest mass.]
+
+We have deduced that the electron is to be described by a two-component wave function in the coordinate basis.\fn{We made the deduction given the empirical input from experiment. When we come to the Dirac equation, we will see that incorporating relativistic kinematics will automatically lead to a multicomponent wave function, i.e., lead to spin, if we demand that the equation be first order in time and space.} Let us restate this result in Hilbert space. First, it is easy to see that the introduction of spin has doubled the size of Hilbert space; if it was $\infty$ dimensional before, now it is $2\infty$ dimensional, if you know what I mean. The basis vectors $\ket{xyzs_z}$ diagonalize the mutually commuting operators $X$, $Y$, $Z$, and $S_z$ (one can also think of other bases such as $\ket{\vect ps_z}$ or $\ket{\vect ps_x}$ etc.). The state vector
+% Source PDF 396
+\origpage{377}%
+$\ket\psi$ is a $2\infty$-dimensional column vector in this basis:
+\[\ket\psi\torsz\braket{xyzs_z}\psi=\left[\begin{array}{l}
+\psi(x=-\infty,y=-\infty,z=-\infty,s_z=+\hbar/2)\\
+\qquad\vdots\\
+\psi(x,y,z,s_z=+\hbar/2)\\
+\qquad\vdots\\
+\psi(x=\infty,y=\infty,z=\infty,s_z=+\hbar/2)\\
+\hdashline
+\psi(x=-\infty,y=-\infty,z=-\infty,s_z=-\hbar/2)\\
+\qquad\vdots\\
+\psi(x,y,z,s_z=-\hbar/2)\\
+\qquad\vdots\\
+\psi(x=\infty,y=\infty,z=\infty,s_z=-\hbar/2)
+\end{array}\right]\tag{14.3.12}\]
+Clearly $\psi(\vect r,\pm\hbar/2)$ gives the amplitude to find the electron at $\vect r$ with $s_z=\pm\hbar/2$. The horizontal dashed line separates the components with $s_z=\hbar/2$ from those with $s_z=-\hbar/2$. Now if $s_z$ is fixed at $\hbar/2$ and we vary $x,y,z$ from $-\infty$ to $\infty$, the component of $\ket\psi$ will vary smoothly, i.e., define a continuous function $\psi_+(x,y,z)$. Likewise the components below the dotted line define a function $\psi_-(x,y,z)$. In terms of these functions, we may compactify Eq.~(14.3.12) to the form
+\[\ket\psi\torsz\spinor{\psi_+(x,y,z)}{\psi_-(x,y,z)}\tag{14.3.13}\]
+This notation blends two notations we have used so far: if the vector has components labeled by a discrete index $i$ ($i=1,\ldots,n$) we denote it as a column vector, while if it is labeled by a continuous index such as $x$, we denote it by a function $\psi(x)$; but here, since it depends on discrete ($s_z$) as well as continuous ($x,y,z$) indices, we write it as a column vector whose components are functions. The normalization condition is
+\begin{align*}
+1=\braket\psi\psi&=\sum_{s_z}\int\braket\psi{xyzs_z}\braket{xyzs_z}\psi\,dx\,dy\,dz\\
+&=\int(|\psi_+|^2+|\psi_-|^2)\,dx\,dy\,dz\tag{14.3.14}
+\end{align*}
+
+In the compact notation, $S_z$ is a $2\times2$ matrix:
+\[S_z\ket\psi\torsz\frac\hbar2\begin{bmatrix}1&0\\0&-1\end{bmatrix}\spinor{\psi_+(x,y,z)}{\psi_-(x,y,z)}\tag{14.3.15a}\]
+% Source PDF 397
+\origpage{378}%
+whereas in its full glory, it is a $2\infty$-dimensional matrix:
+\[S_z\ket\psi\torsz\frac\hbar2\left[\begin{array}{@{}cccccccc@{}}
+1&&&&&&&0\\
+&1\\
+&&\ddots\\
+&&&1\\
+\hdashline
+&&&&-1\\
+&&&&&-1\\
+&&&&&&\ddots\\
+0&&&&&&&-1
+\end{array}\right]\left[\begin{array}{c}\psi(-\infty,\hbar/2)\\\\\vdots\\\\\hdashline\\\vdots\\\\\psi(\infty,-\hbar/2)\end{array}\right]\tag{14.3.15b}\]
+What about the familiar operators $\Omega(\vect R,\vect P)$? Equation (14.3.9) gives $\vect P$ in the compact notation. Likewise, $L_z$ becomes
+\[L_z\ket\psi\torsz\begin{bmatrix}-i\hbar\,\partial/\partial\phi&0\\0&-i\hbar\,\partial/\partial\phi\end{bmatrix}\spinor{\psi_+(x,y,z)}{\psi_-(x,y,z)}\tag{14.3.16}\]
+
+The forms of these operators are consistent with the requirement that operators built out of $\vect R$ and $\vect P$ commute with the spin operators. Observe that the Hilbert space $\Vs_e$ of the electron may be viewed as a direct product of an infinite-dimensional space $\Vs_0$, which describes a particle with just orbital degrees of freedom, and a two-dimensional space $\Vs_s$, which describes a particle with just spin degrees of freedom:
+\[\Vs_e=\Vs_0\otimes\Vs_s\tag{14.3.17}\]
+The basis vector $\ket{x,y,z,s_z}$ of $\Vs_e$ is just a direct product
+\[\ket{xyzs_z}=\ket{xyz}\otimes\ket{s=1/2,s_z}\tag{14.3.18}\]
+Of course $\Vs_0$ and $\Vs_s$ do not describe two particles which are amalgamated into a single system, but, rather, two independent degrees of freedom of the electron.
+
+Since we already know how to handle the orbital degrees of freedom, let us pretend from now on that only the spin degree of freedom exists. Or, to be more precise, let us assume the orbital degree of freedom exists but evolves independently. Formally this means that the Hamiltonian is separable:
+\[H=H_0+H_s\tag{14.3.19}\]
+% Source PDF 398
+\origpage{379}%
+where $H_0$ and $H_s$ depend on just the orbital and spin operators, respectively. Consequently the state vector factorizes into\fn{In the $\vect R$, $S_z$ basis, this means $\psi(x,y,z,s_z,t)=\psi_0(x,y,z,t)\chi(t)$ where $\chi$ is a two-component spinor independent of $x$, $y$, and $z$.}
+\[\ket{\psi(t)}=\ket{\psi_0(t)}\otimes\ket{\chi_s(t)}\tag{14.3.20}\]
+where $\ket{\psi_0}$ and $\ket{\chi_s}$ are elements of $\Vs_0$ and $\Vs_s$, respectively. Now $\ket{\psi_0(t)}$ evolves in response to $H_0$, while the evolution of $\ket{\chi_s(t)}$ is dictated by $H_s$. We will follow just the evolution of $\ket{\chi_s}$. The product form of $\ket\psi$ ensures that the spin and orbital degrees of freedom are statistically independent. Of course, there are many interesting cases in which $H$ is not separable, and the orbital and spin degrees are coupled in their evolution. We will tackle them in a later chapter.
+
+With this assumption, we have just a (complex) two-dimensional Hilbert space $\Vs_s$ to work with. A complete basis is provided by the vectors $\ket{s,s_z}=\ket{s,m\hbar}\equiv\ket{s,m}$. They are
+\begin{gather*}
+\ket{s,m}=\ket{1/2,1/2}\tosz\spinor10\tag{14.3.21a}\\
+\ket{s,m}=\ket{1/2,-1/2}\tosz\spinor01\tag{14.3.21b}
+\end{gather*}
+Any ket $\ket\chi$ in $\Vs_s$ may be expanded as
+\[\ket\chi=\alpha\ket{1/2,1/2}+\beta\ket{1/2,-1/2}\tosz\spinor\alpha\beta\tag{14.3.22}\]
+The normalization condition is
+\[1=\braket\chi\chi\tosz1=(\alpha^*,\beta^*)\spinor\alpha\beta=|\alpha|^2+|\beta|^2\tag{14.3.23}\]
+If one calculates $\langle\vect S\rangle$ in the eigenstates of $S_z$, one finds
+\[\mel{1/2,\pm1/2}{\vect S}{1/2,\pm1/2}=\pm(\hbar/2)\vect k\tag{14.3.24}\]
+One refers to these as states with spin pointing up/down the $z$ axis. More generally, the eigenstates $\ket{\hatn,\pm}$ of $\hatn\cdot\vect S$ with eigenvalues $\pm\hbar/2$, in which
+\[\mel{\hatn,\pm}{\vect S}{\hatn,\pm}=\pm(\hbar/2)\hatn\tag{14.3.25}\]
+are said to be states with spin up/down the direction of the unit vector $\hatn$. Let us address the determination (in the $S_z$ basis) of the components of $\ket{\hatn,\pm}$ and the verification of Eq.~(14.3.25).
+
+% Source PDF 399
+\origpage{380}%
+Let us say $\hatn$ points in the direction $(\theta,\phi)$, i.e., that
+\[\begin{aligned}
+\hatn_z&=\cos\theta\\
+\hatn_x&=\sin\theta\cos\phi\\
+\hatn_y&=\sin\theta\sin\phi
+\end{aligned}\tag{14.3.26}\]
+The kets $\ket{\hatn,\pm}$ are eigenvectors of
+\begin{align*}
+\hatn\cdot\vect S&=n_xS_x+n_yS_y+n_zS_z\\
+&=\frac\hbar2\begin{bmatrix}n_z&n_x-in_y\\n_x+in_y&-n_z\end{bmatrix}\\
+&=\frac\hbar2\begin{bmatrix}\cos\theta&\sin\theta\,e^{-i\phi}\\\sin\theta\,e^{i\phi}&-\cos\theta\end{bmatrix}\tag{14.3.27}
+\end{align*}
+It is a simple matter to solve the eigenvalue problem (Exercise 14.3.2) and to find
+\begin{gather*}
+\ket{\hatn\text{ up}}\equiv\ket{\hatn+}=\spinor{\cos(\theta/2)\,e^{-i\phi/2}}{\sin(\theta/2)\,e^{i\phi/2}}\tag{14.3.28a}\\
+\ket{\hatn\text{ down}}\equiv\ket{\hatn-}=\spinor{-\sin(\theta/2)\,e^{-i\phi/2}}{\cos(\theta/2)\,e^{i\phi/2}}\tag{14.3.28b}
+\end{gather*}
+You may verify that as claimed
+\begin{align*}
+\mel{\hatn\pm}{\vect S}{\hatn\pm}&=\pm(\hbar/2)(\vect i\sin\theta\cos\phi+\vect j\sin\theta\sin\phi+\vect k\cos\theta)\\
+&=\pm(\hbar/2)\hatn\tag{14.3.29}
+\end{align*}
+
+An interesting feature of $\Vs_s$ is that not only can we calculate $\langle\vect S\rangle$ given a state, but we can also go the other way, i.e., deduce the state vector given $\langle\vect S\rangle$. This has to do with the fact that any element of $\Vs_s$ has only two (complex) components $\alpha$ and $\beta$, constrained by the normalization requirement $|\alpha|^2+|\beta|^2=1$, i.e., three real degrees of freedom, and $\langle\vect S\rangle$ contains exactly three pieces of information. If we write $\langle\vect S\rangle$ as $(\hbar/2)\hatn$, then the corresponding ket is $\ket{\hatn,+}$ or if you want $\ket{-\hatn,-}$. Another way to state this result is as follows. Instead of specifying a state by $\alpha$ and $\beta$, we can give the operator $\hatn\cdot\vect S$ of which it is an eigenvector with eigenvalue $\hbar/2$. An interesting corollary is that every spinor in $\Vs_s$ is an eigenket of some spin operator $\hatn\cdot\vect S$ with eigenvalue $\hbar/2$.
+
+\exercise{14.3.1} Let us verify the above corollary explicitly. Take some spinor with components $\alpha=\rho_1\,e^{i\phi_1}$ and $\beta=\rho_2\,e^{i\phi_2}$. From $\braket\chi\chi=1$, deduce that we can write $\rho_1=\cos(\theta/2)$ and $\rho_2=\sin(\theta/2)$ for some $\theta$. Next pull out a common phase factor so that the spinor takes the form in Eq.~(14.3.28a). This verifies the corollary and also fixes $\hatn$.
+\exend
+
+% Source PDF 400
+\origpage{381}%
+So much for the state vectors in $\Vs_s$. How about the operators on this space? Let us commence with $S_x$, $S_y$, and $S_z$. It is convenient to introduce the \emph{Pauli matrices} $\bsig$, defined by
+\[\vect S=\frac\hbar2\bsig\tag{14.3.30}\]
+so that
+\[\sigma_x=\begin{bmatrix}0&1\\1&0\end{bmatrix},\qquad\sigma_y=\begin{bmatrix}0&-i\\i&0\end{bmatrix},\qquad\sigma_z=\begin{bmatrix}1&0\\0&-1\end{bmatrix}\tag{14.3.31}\]
+It is worth memorizing these matrices. Here are some of their important properties.
+
+(1) They \emph{anti}commute with each other:
+\[[\sigma_i,\sigma_j]_+=0\quad\text{or}\quad\sigma_i\sigma_j=-\sigma_j\sigma_i\qquad(i\ne j)\tag{14.3.32}\]
+
+(2) From the commutation rules for the spin operators $\vect S$, we get, upon using the anticommutativity of the Pauli matrices,
+\[\sigma_x\sigma_y=i\sigma_z\quad\text{and cyclic permutations}\tag{14.3.33}\]
+
+(3) They are traceless
+\[\Tr\sigma_i=0,\qquad i=x,y,z\tag{14.3.34}\]
+(See Exercise 14.3.3 for the proof.)
+
+(4) The square of any Pauli matrix equals $I$:
+\[\sigma_i^2=I\tag{14.3.35}\]
+or more generally,
+\[(\hatn\cdot\bsig)^2=I\tag{14.3.36}\]
+
+\proofhead Since $S_z$ has eigenvalues $\pm\hbar/2$, it follows that
+\[\left(S_z+\frac{I\hbar}2\right)\left(S_z-\frac{I\hbar}2\right)=0\]
+% Source PDF 401
+\origpage{382}%
+in this Hilbert space.\fn{See Exercise 12.5.4.} But since what we call the $z$ axis is arbitrary, it must be true that
+\[\left(\hatn\cdot\vect S+\frac{I\hbar}2\right)\left(\hatn\cdot\vect S-\frac{I\hbar}2\right)=0\]
+or
+\[(\hatn\cdot\vect S)^2=\frac{\hbar^2}4I\]
+or
+\[(\hatn\cdot\bsig)^2=I\tag*{Q.E.D.}\]
+
+(5) We can combine Eqs.~(14.3.32) and (14.3.35) into
+\[[\sigma_i,\sigma_j]_+=2\delta_{ij}I\tag{14.3.37}\]
+
+(6) Combining this relation with the commutation rules
+\[[\sigma_x,\sigma_y]=2i\sigma_z\quad\text{and cyclic permutations}\tag{14.3.38}\]
+we may establish a very useful identity (Exercise 14.3.4):
+\[(\vect A\cdot\bsig)(\vect B\cdot\bsig)=\vect A\cdot\vect BI+i(\vect A\times\vect B)\cdot\bsig\tag{14.3.39}\]
+where $\vect A$ and $\vect B$ are vectors or vector operators that commute with $\bsig$.
+
+(7) Combining Eqs.~(14.3.33), (14.3.34), and (14.3.35) we find that
+\[\Tr(\sigma_i\sigma_j)=2\delta_{ij},\qquad i,j=x,y,z\tag{14.3.40a}\]
+Let us view the identity, $I$, as the fourth Pauli matrix. If we call it $\sigma_0$, then\fn{From now on $\alpha,\beta$ will run over four values $x,y,z,0$; while $i,j$ will run over just $x$, $y$, and $z$.}
+\[\Tr(\sigma_\alpha\sigma_\beta)=2\delta_{\alpha\beta}\qquad(\alpha,\beta=x,y,z,0)\tag{14.3.40b}\]
+This equation implies that the $\sigma_\alpha$ matrices are \emph{linearly independent}. By this I mean as usual that
+\[\sum_\alpha c_\alpha\sigma_\alpha=0\to c_\alpha=0\qquad\text{for all }\alpha\tag{14.3.41}\]
+To prove this for say $c_\beta$, multiply both sides by $\sigma_\beta$ and take the trace.
+
+% Source PDF 402
+\origpage{383}%
+Since any $2\times2$ matrix $M$ has only four independent (complex) degrees of freedom, it may be written as
+\[M=\sum m_\alpha\sigma_\alpha\tag{14.3.42}\]
+To find $m_\beta$, we multiply by $\sigma_\beta$ and take the trace, to find
+\[m_\beta=\tfrac12\Tr(M\sigma_\beta)\tag{14.3.43}\]
+(The coefficients $m_\alpha$ will be complex in general, and real if $M$ is Hermitian.)
+
+Thus, any operator in $\Vs_s$ may be expressed in terms of the $\sigma_\alpha$, which form a basis that is orthonormal with respect to the inner product $\frac12\Tr(\sigma_\alpha\sigma_\beta)$.\ednote{Printed $\frac12\Tr(\sigma_\alpha\sigma_\rho)$ in the original.}\fn{The inner product between two matrices $M$ and $M'$ acting on $\Vs_s$ is actually $\Tr(MM'^\dagger)$. However, the dagger is irrelevant for the Hermitian $\sigma$'s. It is an interesting exercise to check that this inner product obeys the three axioms.}
+
+\subhead{Explicit Forms of Rotation Operators}
+
+The fact that $(\hatn\cdot\bsig)^2=I$ greatly simplifies many computations and allows us to compute in closed form several operators such as $U(t)=\exp(-iHt/\hbar)$, $U[R(\bm\theta)]=\exp(-i\bm\theta\cdot\vect S/\hbar)$, which are intractable in infinite-dimensional spaces. In this section we consider the rotation operators, and in the next, the propagator.
+
+Consider
+\begin{align*}
+U[R(\bm\theta)]&=\exp(-i\bm\theta\cdot\vect S/\hbar)=\exp(-i\bm\theta\cdot\bsig/2)\\
+&=\exp\left[-i\left(\frac\theta2\right)\hpt\cdot\bsig\right]\\
+&=\sum_{n=0}^\infty\left(-\frac{i\theta}2\right)^n\frac1{n!}(\hpt\cdot\bsig)^n\\
+&=I+\left(-\frac{i\theta}2\right)\hpt\cdot\bsig+\frac1{2!}\left(-\frac{i\theta}2\right)^2I+\frac1{3!}\left(-\frac{i\theta}2\right)^3(\hpt\cdot\bsig)+\cdots
+\end{align*}
+Grouping together the coefficients of $I$ and $\hpt\cdot\bsig$, we get
+\[U[R(\bm\theta)]=\cos(\theta/2)I-i\sin(\theta/2)\hpt\cdot\bsig\tag{14.3.44}\]
+
+Let us put this operator to a test. Suppose we have a particle with spin up along the $z$ direction, i.e., in the state $\sspinor10$. If we want to get from this a particle in the state $\ket{\hatn,+}$, it is clear that we must rotate $\sspinor10$ by an angle $\theta$ about an axis perpendicular to the $z$ axis and the $\hatn$ axis. Thus the rotation angle is
+\[\bm\theta=\theta\hpt=\theta\frac{\vect k\times\hatn}{|\vect k\times\hatn|}\tag{14.3.45}\]
+% Source PDF 403
+\origpage{384}%
+where $\vect k$ is the unit vector along the $z$ axis. Since $\hatn=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, it follows that
+\[\hpt=\frac1{\sin\theta}(-\sin\theta\sin\phi,\sin\theta\cos\phi,0)=(-\sin\phi,\cos\phi,0)\tag{14.3.46}\]
+The rotation matrix is, from Eq.~(14.3.44),
+\[\exp\left(-\frac{i\theta}2\hpt\cdot\bsig\right)=\begin{bmatrix}\cos(\theta/2)&-\sin(\theta/2)\,e^{-i\phi}\\\sin(\theta/2)\,e^{i\phi}&\cos(\theta/2)\end{bmatrix}\tag{14.3.47}\]
+
+According to our mnemonic, the first column gives the rotated version of $\sspinor10$. We see that it agrees with $\ket{\hatn,+}$ given in Eq.~(14.3.28) up to an overall phase.
+
+Here is a summary of useful formulas that were derived or simply stated:
+\begin{gather*}
+\vect S=\frac\hbar2\bsig\\
+[\sigma_i,\sigma_j]_+=2I\delta_{ij}\\
+[\sigma_i,\sigma_j]=2i\sum_k\varepsilon_{ijk}\sigma_k\\
+(\hatn\cdot\bsig)^2=I\\
+\Tr\sigma_i=0\\
+\Tr(\sigma_\alpha\sigma_\beta)=2\delta_{\alpha\beta}\qquad(\alpha,\beta=x,y,z,0)\\
+\exp\left(-i\frac\theta2\hpt\cdot\bsig\right)=\cos\left(\frac\theta2\right)I-i\sin\left(\frac\theta2\right)\hpt\cdot\bsig\\
+(\vect A\cdot\bsig)(\vect B\cdot\bsig)=(\vect A\cdot\vect B)I+i(\vect A\times\vect B)\cdot\bsig
+\end{gather*}
+
+\exercise{14.3.2*} (1) Show that the eigenvectors of $\bsig\cdot\hatn$ are given by Eq.~(14.3.28).
+
+(2) Verify Eq.~(14.3.29).
+\exend
+
+\exercise{14.3.3*} Using Eqs.~(14.3.32) and (14.3.33) show that the Pauli matrices are traceless.
+\exend
+
+\exercise{14.3.4*} Derive Eq.~(14.3.39) in two different ways.
+
+(1) Write $\sigma_i\sigma_j$ in terms of $[\sigma_i,\sigma_j]_+$ and $[\sigma_i,\sigma_j]$.
+
+(2) Use Eqs.~(14.3.42) and (14.3.43).
+\exend
+
+% Source PDF 404
+\origpage{385}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig14_01}
+  \caption{In the figure, $\vect B$ is the magnetic field and $\bmu$ is the magnetic moment of the loop. The direction of the arrows in the loop is that of the current.}
+\end{figure}%
+\exercise{14.3.5} Express the following matrix $M$ in terms of the Pauli matrices:
+\[M=\begin{bmatrix}\alpha&\beta\\\gamma&\delta\end{bmatrix}\]
+\exend
+
+\exercise{14.3.6} (1) Argue that $\ket{\hatn,+}=U[R(\phi\vect k)]U[R(\theta\vect j)]\ket{s_z=\hbar/2}$. (2) Verify by explicit calculation.
+\exend
+
+\exercise{14.3.7} Express the following as linear combinations of the Pauli matrices and $I$:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $(I+i\sigma_x)^{1/2}$. (Relate it to half a certain rotation.)
+\item $(2I+\sigma_x)^{-1}$.
+\item $\sigma_x^{-1}$.
+\end{enumerate}
+\exend
+
+\exercise{14.3.8*} (1) Show that any matrix that commutes with $\bsig$ is a multiple of the unit matrix.
+
+(2) Show that we cannot find a matrix that anticommutes with all three Pauli matrices. (If such a matrix exists, it must equal zero.)
+\exend
+
+\section{Spin Dynamics}
+
+Since the quest for the spin Hamiltonian is based on classical analogy, let us recall some basic ideas from classical magnetostatics. Consider a square loop (Fig.~14.1) carrying a current $I$, in a magnetic field $\vect B$. From standard magnetostatics (force per unit length on a current-carrying conductor etc.) one can show that the torque on the loop is
+\[\vect T=\bmu\times\vect B\tag{14.4.1}\]
+where $\bmu$, the \emph{magnetic moment}, is given by
+\[\bmu=\frac{I\cdot A}c\vect e_\perp\tag{14.4.2}\]
+where $A$ is the area of the loop, $c$ is the velocity of light, and $\vect e_\perp$ is a unit vector perpendicular to the plane of the loop.\fn{The sense of $\vect e_\perp$ is related to the current flow by the right-hand rule.} The effect of $\vect T$ will be to rotate the loop until $\bmu$ and $\vect B$ are parallel.
+
+Since we finally wish to address a quantum mechanical problem, it is preferable to summarize the interaction between the loop and the magnetic field in terms of
+% Source PDF 405
+\origpage{386}%
+the potential energy associated with the torque: If $\theta$ is the angle between $\bmu$ and $\vect B$, the interaction energy is\fn{This is not the full Hamiltonian (for it does not include the kinetic energy of the loop) but just the potential energy of interaction with the magnetic field.}
+\[\Ham_{\text{int}}=\int T(\theta)\,d\theta=\int\mu B\sin\theta\,d\theta=-\mu B\cos\theta=-\bmu\cdot\vect B\tag{14.4.3}\]
+As we would expect, this energy is minimized, i.e., a stable configuration obtains, when $\bmu$ and $\vect B$ are parallel.
+
+Although we derived the above equations for a square loop, they are true for any tiny planar loop, over whose extent $\vect B$ is constant. So we may apply it to the following problem. Imagine a particle of mass $m$, charge $q$, moving in a circular orbit of radius $r$. The current associated with this charge is
+\begin{align*}
+I&=\text{charge flow past any point in the circle per second}\\
+&=\frac{qv}{2\pi r}\tag{14.4.4}
+\end{align*}
+and the magnetic moment has a magnitude
+\[\mu=\frac{qv}{2\pi r}\cdot\frac{\pi r^2}c=\frac{qvr}{2c}=\left(\frac q{2mc}\right)mvr=\frac q{2mc}\cdot l\tag{14.4.5}\]
+where $l$ is the magnitude of the angular momentum. Since $\bmu$ and $\vect l$ are parallel,
+\[\bmu=\left(\frac q{2mc}\right)\vect l\tag{14.4.6}\]
+The ratio of $\bmu$ to $\vect l$ is called the \emph{gyromagnetic ratio} $\gamma$. For the particle considered above,
+\[\gamma=\frac q{2mc}\tag{14.4.7}\]
+In the case of the current loop, it was stated that the effect of the torque $\vect T$ is to cause $\bmu$ to align with $\vect B$. This picture changes when $\bmu$ has its origin in angular momentum, as is the case for the particle in question. In this case, $\vect T$ causes a
+% Source PDF 406
+\origpage{387}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig14_02}
+  \caption{In a small time $\Delta t$, the tip of the $\vect l$ vector precesses by an angle $\Delta\phi$ around the magnetic field vector.}
+\end{figure}%
+\emph{precession} of $\bmu$ around $\vect B$. We may see this as follows (see Fig.~14.2). The equation of motion is
+\[\vect T=\frac{d\vect l}{dt}=\bmu\times\vect B=\gamma(\vect l\times\vect B)\tag{14.4.8}\]
+So in a small time $\Delta t$,
+\[\Delta\vect l=\gamma(\vect l\times\vect B)\Delta t\]
+or
+\[\Delta l=\gamma lB\sin\theta\,\Delta t\]
+Since $\Delta\vect l$ is perpendicular to $\vect l$, the tip of the $\vect l$ vector moves by an angle
+\[\Delta\phi=\left(\frac{-\Delta l}{l\sin\theta}\right)=(-\gamma B)\,\Delta t\tag{14.4.9}\]
+i.e., precesses at a frequency
+\[\bm\omega_0=-\gamma\vect B\tag{14.4.10}\]
+
+\subhead{Orbital Magnetic Moment in Quantum Theory}
+
+These ideas reemerge in the quantum theory. The Hamiltonian for a particle of mass $m$ and charge $q$ in a magnetic field is
+\[H=\frac{(\vect P-q\vect A/c)^2}{2m}=\frac{|\vect P|^2}{2m}-\frac q{2mc}(\vect P\cdot\vect A+\vect A\cdot\vect P)+\frac{q^2|\vect A|^2}{2mc^2}\tag{14.4.11}\]
+% Source PDF 407
+\origpage{388}%
+Let
+\[\vect A=\frac B2(-y\vect i+x\vect j)\tag{14.4.12}\]
+so that
+\[\bnabla\times\vect A=\vect B=B\vect k\tag{14.4.13}\]
+is constant and along the $z$ axis. We will assume $B$ is small and drop the last term in $H$, quadratic in $B$. When the middle term acts on any $\ket\psi$,
+\begin{align*}
+(\vect P\cdot\vect A)\ket\psi&\to-i\hbar\bnabla\cdot(\vect A\psi)\\
+&=-i\hbar[(\bnabla\cdot\vect A)\psi+\vect A\cdot\bnabla\psi]\\
+&=(-i\hbar\vect A\cdot\bnabla)\psi\to(\vect A\cdot\vect P)\ket\psi
+\end{align*}
+since $\bnabla\cdot\vect A=0$ here.\fn{It is shown in Section~18.4 that $\vect A$ corresponding to a given $\vect B$ can always be chosen divergenceless.} Thus the interaction Hamiltonian is
+\begin{align*}
+H_{\text{int}}&=-\frac q{2mc}(2\vect A\cdot\vect P)\\
+&=-\frac q{mc}\frac B2(-YP_x+XP_y)\\
+&=-\frac q{2mc}\vect L\cdot\vect B\equiv-\bmu\cdot\vect B\tag{14.4.14}
+\end{align*}
+so that
+\[\bmu=\frac q{2mc}\vect L\tag{14.4.15}\]
+exactly as in the classical case. (We use the same symbol $\bmu$ to denote the classical variable and the quantum operator. We will occasionally violate our convention in this manner, so as to follow other widely used conventions.)
+
+If we project this relation along the $z$ axis, we get
+\[\mu_z=\frac q{2mc}L_z=\frac{q\hbar}{2mc}(0,\pm1,\pm2,\ldots)\]
+% Source PDF 408
+\origpage{389}%
+The quantity $q\hbar/2mc$ is called the \emph{Bohr magneton} of the particle. The \emph{electron Bohr magneton}, simply called the \emph{Bohr magneton}, has a magnitude
+\[\frac{e\hbar}{2mc}\simeq0.6\times10^{-8}\text{ eV/G}\tag{14.4.16}\]
+where $m$ is the mass of the electron and G stands for gauss. The \emph{nucleon Bohr magneton} is about 2000 times smaller:
+\[\frac{e\hbar}{2Mc}\simeq0.3\times10^{-11}\text{ eV/G}\tag{14.4.17}\]
+where $M$ is the nucleon (proton or neutron)\fn{Recall that these two are nearly equal: $M_pc^2=938.28$ MeV, while $M_nc^2=939.57$ MeV.} mass. (The nucleon Bohr magneton is also called the \emph{nuclear Bohr magneton}.)
+
+It may be verified, by the use of Ehrenfest's theorem, that $\langle\vect L\rangle$ precesses around the constant field $\vect B$ just as $\vect l$ would (Exercise 14.4.1).
+
+\subhead{Spin Magnetic Moment}
+
+Armed with all this knowledge, we now address the problem of how the electron interacts with an external magnetic field. We assume once again that there is a magnetic moment operator $\bmu$ associated with the spin angular momentum. Since any operator on $\Vs_s$ is a linear combination of the identity and the spin operators, and since $\bmu$ is a vector operator, we conclude that
+\[\bmu=\gamma\vect S\tag{14.4.18a}\]
+where $\gamma$ is a constant. Since $\gamma=-e/2mc$ for the orbital case, let us write
+\[\bmu=g(-e/2mc)\vect S\tag{14.4.18b}\]
+where $g$ is a constant. We also assume that
+\begin{align*}
+H_{\text{int}}&=-\bmu\cdot\vect B=\frac{ge}{2mc}\vect S\cdot\vect B\\
+&=\frac{ge\hbar}{4mc}\bsig\cdot\vect B\tag{14.4.19}
+\end{align*}
+
+The intrinsic magnetic moment due to spin is $g/2$ magnetons. Our present formalism does not tell us what $g$ is; to find it we must confront the above $H$ with experiment and hope that for some value of $g$ it gives the right physics. This happens to be the case, and the experimental value for $g$ is very close to 2. We assume
+% Source PDF 409
+\origpage{390}%
+hereafter that
+\[g=2\tag{14.4.20}\]
+Thus the gyromagnetic ratio for spin is \emph{twice as big} as for orbital angular momentum.
+
+Why is $g\simeq2$? And why isn't it exactly equal to 2, which would be much prettier? Our formalism doesn't tell us. But it is irresistible to digress and mention that the Dirac equation, which we will discuss in Chapter 20, predicts that $g=2$ exactly. Quantum electrodynamics, which we will not discuss in this book, predicts that the Dirac result will receive corrections that can be calculated in a power series in $\alpha$, the fine-structure constant. The physics behind the corrections is the following. Recall that the interaction between the electron and other charged particles is mediated by the exchange of photons. Occasionally, an electron will recapture the photon it emitted. Between the emission and reabsorption, the system that originally contained just the electron will contain an electron and the photon. If the magnetic moment of the system is probed at this time, we can get a result that corresponds to $g\ne2$, since the electron in the two-particle system has both spin and orbital angular momentum. In fact, quantum electrodynamics predicts that what we call the electron is really a superposition of states that contain one Dirac electron, a Dirac electron and a photon, a Dirac electron, several photons, and several electron--positron pairs, etc.\fn{The time-energy uncertainty relation allows the production of these particles for short times.} The reason the observed value of $g$ is so close to the Dirac value of 2 is that configurations of increasing complexity are suppressed by increasing powers of the fine-structure constant in the superposition. Thus the simplest configuration, with just the Dirac electron, will dominate the picture and the complicated states will provide smaller and smaller corrections to the result $g=2$. The corrections may be calculated in a power series in $\alpha$:
+\[g=2\left[1+\frac1{2\pi}\cdot\alpha+O(\alpha^2)+\cdots\right]\]
+which has been evaluated to order $\alpha^3$. The result is\fn{T. Kinoshita and W. B. Lindquist, \emph{Phys. Rev.} \textbf{D42}, 636, 1990.}
+\[g_{\text{theory}}=2[1.001159652140(\pm28)]\]
+where the error $\pm28$ in the last two digits is mostly due to uncertainties in the value of $\alpha$ itself and in the numerical evaluation of some of the integrals in the calculation.
+
+In addition to higher-order corrections, this result also receives corrections due to other interactions of the electron, i.e., due to its ability to exchange other quanta such as the graviton. But these effects are negligible to the accuracy considered above. The experimental value of $g$ is\fn{R. S. Van Dyck, P. B. Schwinberg, and H. G. Dehmelt, \emph{Phys. Rev. Lett.} \textbf{59}, 26, 1987.}
+\[g_{\text{exp}}=2[1.0011596521884(\pm43)]\]
+% Source PDF 410
+\origpage{391}%
+in splendid agreement with theory. Feynman has pointed out that this is equivalent to predicting and measuring the distance between New York and Los Angeles to within the width of a human hair!
+
+The theoretical situation is bad for the nucleons. The reason is that these participate in strong interactions as well, i.e., can emit and absorb pions etc., and the counterpart of $\alpha$ is large ($\simeq15$). In other words, the state with just the Dirac particle no longer dominates, and the corrections are no longer tiny. We can of course measure $g$ experimentally, and the result is (to two places)
+\begin{align*}
+\gamma_{\text{proton}}&=5.6\,(e/2Mc)\\
+\gamma_{\text{neutron}}&=-3.8\,(e/2Mc)
+\end{align*}
+Dirac theory predicts $\gamma=e/Mc$ or $g=2$ for the proton and $\gamma=0$ for the neutral neutron. The nonzero $\gamma$ of the neutron reflects the fact that the neutron can be in a state that has particles with compensating electrical charges but not necessarily compensating magnetic moments.
+
+Because of their large masses, the magnetic moments of the nucleons are negligible compared to that of the electron.\fn{End of digression.}
+
+Let us now return to the dynamics of spin in a magnetic field $\vect B$. All we need from now on is the Hamiltonian
+\[H=-\bmu\cdot\vect B=-\gamma\vect S\cdot\vect B\tag{14.4.21}\]
+where
+\[\gamma=\frac{-e\cdot2}{2mc}=\frac{-e}{mc}\tag{14.4.22}\]
+Let $\ket{\psi(0)}$ be the initial state of the electron. The state at a later time is
+\[\ket{\psi(t)}=U(t)\ket{\psi(0)}\]
+where
+\[U(t)=e^{-iHt/\hbar}=e^{+i\gamma t(\vect S\cdot\vect B)/\hbar}\tag{14.4.23}\]
+Since $\exp(-i\bm\theta\cdot\vect S/\hbar)$ is the operator that rotates by $\bm\theta$, \emph{the effect of $U(t)$ is clearly to rotate the state by an angle}
+\[\bm\theta(t)=-\gamma\vect Bt\tag{14.4.24}\]
+% Source PDF 411
+\origpage{392}%
+It follows that $\langle\vect S\rangle$ will precess around $\vect B$ at a frequency $\bm\omega_0=-\gamma\vect B$. If this seems too abstract, let us consider a concrete example. Let $\vect B$ be along the $z$ axis: $\vect B=B\vect k$. In this case
+\begin{align*}
+U(t)&=\exp(i\gamma tS_zB/\hbar)\\
+&=\exp(i\omega_0t\sigma_z/2)\qquad(\omega_0=\gamma B)
+\end{align*}
+Since $\sigma_z$ is diagonal,
+\[U(t)\to\begin{bmatrix}e^{i\omega_0t/2}&0\\0&e^{-i\omega_0t/2}\end{bmatrix}\]
+Consider an electron that starts out in the state $\ket{\hatn,+}$:
+\[\ket{\psi(0)}=\ket{\hatn,+}\to\spinor{\cos(\theta/2)\,e^{-i\phi/2}}{\sin(\theta/2)\,e^{i\phi/2}}\]
+in which case
+\[\ket{\psi(t)}=U(t)\ket{\psi(0)}\to\spinor{\cos(\theta/2)\,e^{-i(\phi-\omega_0t)/2}}{\sin(\theta/2)\,e^{i(\phi-\omega_0t)/2}}\]
+i.e., $\phi$ decreases at a rate $\omega_0$.
+
+\subhead{Paramagnetic Resonance}
+
+Consider a classical magnetic moment $\bmu$ in a field $\vect B_0=B_0\vect k$. It will precess around $\vect B_0$ at a frequency
+\[\bm\omega_0=-\gamma\vect B_0\]
+Suppose we view this process in a frame that is rotating at a frequency $\bm\omega$ parallel to $\vect B_0$. In this rotating frame, the precession frequency will be
+\[\bm\omega_r=\bm\omega_0-\bm\omega=-\gamma\vect B_0-\bm\omega=-\gamma(\vect B_0+\bm\omega/\gamma)\tag{14.4.25}\]
+Thus the effective field in this rotating frame will be
+\[\vect B_r=\vect B_0+\bm\omega/\gamma\tag{14.4.26}\]
+% Source PDF 412
+\origpage{393}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig14_03}
+  \caption{The situation in the rotating frame. The effective magnetic field is $\vect B_r$. The magnetic moment starts out along the $z$ axis (but is slightly displaced in the figure for clarity) and precesses around $\vect B_r$. The $z$ component of the moment oscillates with an amplitude $\mu\sin^2\alpha$, where $\alpha$ is the opening angle of the cone. At resonance, $\vect B_r$ lies along the $x$ axis and $\bmu$ precesses in the plane normal to it. The amplitude of the $\mu_z$ oscillation is then at its maximum value of $\mu$.}
+\end{figure}%
+This result is valid even if $\bm\omega$ and $\vect B_0$ are not parallel (Exercise 14.4.5). Consider now the problem of interest, where, in a nonrotating (lab) frame
+\[\vect B=B\cos\omega t\,\vect i-B\sin\omega t\,\vect j+B_0\vect k\qquad(B\lll B_0)\tag{14.4.27}\]
+and at $t=0$,
+\[\bmu(0)=\mu\vect k\tag{14.4.28}\]
+We would like to find out the evolution of $\bmu(t)$. Since $\vect B$ depends on time, it proves advantageous to first consider the problem in a frame that rotates at the same frequency $\bm\omega=-\omega\vect k$ as the tiny clockwise rotating field $B$. In this frame, the rotating component of $\vect B$ gets frozen (say along the $x$ axis) and the constant component $B_0\vect k$ gets reduced as per Eq.~(14.4.26) so that the effective, time-independent field is
+\[\vect B_r=B\vect i_r+(B_0-\omega/\gamma)\vect k\tag{14.4.29}\]
+where $\vect i_r$ is the unit vector in the $x$ direction in the rotating frame. ($\vect k=\vect k_r$ of course.) In this frame, $\bmu$ will precess around $\vect B_r$ at a frequency
+\[\bm\omega_r=-\gamma\vect B_r\tag{14.4.30a}\]
+where
+\[|\bm\omega_r|=\omega_r=\gamma[B^2+(B_0-\omega/\gamma)^2]^{1/2}\tag{14.4.30b}\]
+It is a simple matter to deduce from Fig.~14.3 that $\mu_z$ oscillates as follows:
+\begin{align*}
+\mu_z(t)&=\mu\cos^2\alpha+\mu\sin^2\alpha\cos\omega_rt\\
+&=\mu_z(0)\left[\frac{(\omega_0-\omega)^2}{(\omega_0-\omega)^2+\gamma^2B^2}+\frac{\gamma^2B^2\cos\omega_rt}{(\omega_0-\omega)^2+\gamma^2B^2}\right]\tag{14.4.31}
+\end{align*}
+% Source PDF 413
+\origpage{394}%
+This formula for $\mu_z(t)$ applies in the lab frame as well, since $\mu_z$ is invariant under $z$ rotations. As $\omega$ increases from 0, the $z$ component of $\vect B_r$ steadily decreases; $\alpha$, the opening angle of the cone, increases, and the amplitude of oscillation, $\mu\sin^2\alpha$, grows. At \emph{paramagnetic resonance}, $\omega=\omega_0$, $\vect B_r=B\vect i_r$, $\alpha=\pi/2$, the cone becomes a circle in the $y$--$z$ plane, and $\mu_z$ oscillates with the largest amplitude $\mu$ at a frequency $\gamma B$. The behavior for $\omega>\omega_0$ is obvious.
+
+What if we apply the rotating field at the resonance frequency, but for a time $\tau$ such that
+\[\gamma B\tau=\pi/2\text{?}\]
+Such a pulse, called a \emph{$90^\circ$ pulse}, will swing the magnetic moment into the $x$--$y$ plane (in either frame). Thereafter $\bmu$ will precess around $B_0\vect k$ at the frequency $\omega_0$ in the lab frame. If we apply a $180^\circ$ pulse, i.e., choose $\tau$ such that
+\[\gamma B\tau=\pi\]
+the pulse will reverse the sign of $\bmu$ and leave it pointing down the $z$ axis, where it will stay (in either frame).
+
+These results for the classical moment $\bmu$ apply to the expectation value $\langle\bmu\rangle$ in the quantum problem, as you may verify by doing Exercise 14.4.1, where it is proved in general, and Exercise 14.4.3, where the explicit verification in this case is discussed.
+
+\subhead{Negative Absolute Temperature (Optional Digression)}
+
+The absolute zero of temperature, 0 K, ($\simeq-273^\circ$C) is defined so that nothing can be colder, yet here we speak of negative absolute temperatures! There is no conflict, however, since we will see that negative temperatures are hotter than positive temperatures! Before you give up all faith, let us quickly sort this thing out.
+
+The absolute temperature $T$ is defined as follows:
+\[\beta=\frac1{kT}=\frac1k\pd SE=\pd{\ln\Omega(E)}E\tag{14.4.32}\]
+where $\beta$ is the \emph{thermodynamic temperature}, $k$ is Boltzmann's constant, $S=k\ln\Omega$ is the entropy and $\Omega(E)$ is the number of states available to the system as a function of its energy. ($\Omega$ depends on other variables, assumed to be fixed.) In most systems, $\beta$ is positive because adding energy only opens up more states and increases $\Omega$. For instance, if we have a box of gas molecules, they all stay in the ground state at $T=0$. So, $S=k\ln\Omega=k\ln1=0$. As we pump in energy, they can occupy higher states, and $S$ and $\Omega$ can increase without limit.
+
+Consider now a collection of $N$ spin-half particles sitting on some crystal lattice which is immersed in a field $\vect B=B_0\vect k$. Each magnetic moment (or spin) has two states only, with energies $E=\pm\mu B_0$, where $\mu$ is the magnitude of the magnetic moment. At $T=0$ K, all are in the ground state ($\bmu$ parallel to $\vect B$); $\Omega=1$, and $S=0$. The system has a magnetic moment $\vect M=N\mu\vect k$.\ednote{Printed $\vect M=n\mu\vect k$ in the original.} If we pump in energy $2\mu B_0$, one of the moments can move to the upper energy state; there are $N$ ways to pick the one that moves
+% Source PDF 414
+\origpage{395}%
+up, so that $\Omega=N$ and $S=k\ln N$. Clearly $\beta$ and $T$ are positive. As we pump in more and more energy, $S$ keeps growing until half are up and half are down. At this point, $S$ reaches a maximum, $\beta=\partial S/\partial E=0$, and $T=+\infty$. The system has no mean magnetic moment along the $z$ axis. Pumping in more energy only reduces $S$, with more and more particles piling up in the \emph{upper} state. So $\beta$ and $T$ become negative. Finally, when $E=N\mu B_0$, all moments are in the upper energy state (antiparallel to $\vect B$), $\vect M=-N\mu\vect k$, there is only one such state; $\Omega=1$ and $S=0$. This corresponds to $\beta=-\infty$, $T=0^-$. Thus the sequence of temperatures is $T=0^+,\ldots,300,\ldots,\infty,-\infty,\ldots,-300,\ldots,0^-$. In terms of $\beta$, there is more continuity: $\beta=\infty,\ldots,0^+,0^-,\ldots,-\infty$. (We should have chosen $-\beta$ as the temperature, for it rises monotonically from $-\infty$ to $+\infty$ as we heat the system.) It should be clear that negative temperatures are hotter than positive temperatures since we go from the latter to the former by pumping in energy. We can also see this by imagining a system at $T=-300$ K brought in contact with identical system at $T=+300$ K. Since the populations of the two systems are identical, except for the change, parallel $\leftrightarrow$ antiparallel, they can increase their entropies by moving toward the state with equal numbers up and down. In this process energy clearly flows from the negative temperature system to the positive temperature system, i.e., the former is hotter. Also note that the final equilibrium temperature is not 0 K but $\infty$ K.
+
+How does one prepare negative temperatures in the lab? One takes a sample at room temperature, say at $T=300$ K. It will have more moments parallel than antiparallel:
+\[\frac{N(\text{parallel})}{N(\text{antiparallel})}=\frac{e^{-(-\beta\mu B_0)}}{e^{-\beta\mu B_0}}=e^{2\beta\mu B_0}>1\tag{14.4.33}\]
+and a net magnetic moment $\vect M$ along the $z$ axis. If one applies a $180^\circ$ pulse, there will be \emph{population inversion} (parallel $\leftrightarrow$ antiparallel), which amounts to a change in the sign of $\beta$ and $T$ [see Eq.~(14.4.33)]. The spin system cannot stay in this hot state ($T=-300$ K) forever, because it is in contact with the lattice, which will eventually cool it down to room temperature.
+
+The return to thermal equilibrium is easier to observe if one applies a $90^\circ$ pulse which swings $\vect M$ into the $x$--$y$ plane. The temperature now is $T=\infty$ K, since $M_z=0\to N(\text{parallel})=N(\text{antiparallel})\to T=\infty$. Thus $\vect M$, which will initially begin to precess around $\vect B=B_0\vect k$, will eventually realign itself with $\vect B$. The decay of its rotating components in the $x$--$y$ plane may be observed as follows. Suppose the specimen is a long cylinder whose axis lies in the $x$--$y$ plane. If one winds a coil around it, the transverse ($x$--$y$) components of $\vect M$, which simulate a bar magnet rotating in the $x$--$y$ plane, will induce an oscillating voltage in the coil. The frequency of the (damped) oscillation will be $\omega_0$ and the half-life will be a time $\tau$, called the \emph{transverse relaxation time}.\fn{The transverse components of $\vect M$ decay for other reasons, besides restoration of thermal equilibrium. See R. Schumacher, \emph{Magnetic Resonance}, W. A. Benjamin, New York (1970).}
+
+\exercise{14.4.1*} Show that if $H=-\gamma\vect L\cdot\vect B$, and $\vect B$ is position independent,
+\[\frac{d\langle\vect L\rangle}{dt}=\langle\bmu\times\vect B\rangle=\langle\bmu\rangle\times\vect B\]
+% Source PDF 415
+\origpage{396}%
+Comparing this to Eq.~(14.4.8), we see that $\langle\bmu\rangle$ evolves exactly like $\bmu$. Notice that this conclusion is valid even if $\vect B$ depends on time and also if we are talking about spin instead of orbital angular momentum. A more explicit verification follows in Exercise 14.4.3.
+\exend
+
+\exercise{14.4.2} Derive (14.4.31) by studying Fig.~14.3.
+\exend
+
+\exercise{14.4.3*} We would like to study here the evolution of a state that starts out as $\bigl(\begin{smallmatrix}1\\0\end{smallmatrix}\bigr)$ and is subject to the $\vect B$ field given in Eq.~(14.4.27). This state obeys
+\[i\hbar\frac d{dt}\ket{\psi(t)}=H\ket\psi\tag{14.4.34}\]
+where $H=-\gamma\vect S\cdot\vect B$, and $\vect B$ is time dependent. Since classical reasoning suggests that in a frame rotating at frequency $(-\omega\vect k)$ the Hamiltonian should be time independent and governed by $\vect B_r$ [Eq.~(14.4.29)], consider the ket in the rotating frame, $\ket{\psi_r(t)}$, related to $\ket{\psi(t)}$ by a rotation angle $\omega t$:
+\[\ket{\psi_r(t)}=e^{-i\omega tS_z/\hbar}\ket{\psi(t)}\tag{14.4.35}\]
+Combine Eqs.~(14.4.34) and (14.4.35) to derive Schrödinger's equation for $\ket{\psi_r(t)}$ in the $S_z$ basis and verify that the classical expectation is borne out. Solve for $\ket{\psi_r(t)}=U_r(t)\ket{\psi_r(0)}$ by computing $U_r(t)$, the propagator in the rotating frame. Rotate back to the lab and show that
+\[\ket{\psi(t)}\tosz\begin{bmatrix}\left[\cos\left(\dfrac{\omega_rt}2\right)+i\dfrac{\omega_0-\omega}{\omega_r}\sin\left(\dfrac{\omega_rt}2\right)\right]e^{+i\omega t/2}\\[10pt]\dfrac{i\gamma B}{\omega_r}\sin\left(\dfrac{\omega_rt}2\right)e^{-i\omega t/2}\end{bmatrix}\tag{14.4.36}\]
+Compare this to the state $\ket{\hatn,+}$ and see what is happening to the spin for the case $\omega_0=\omega$.
+
+Calculate $\langle\mu_z(t)\rangle$ and verify that it agrees with Eq.~(14.4.31).
+\exend
+
+\exercise{14.4.4} At $t=0$, an electron is in the state with $s_z=\hbar/2$. A steady field $\vect B=B\vect i$, $B=100$ G, is turned on. How many seconds will it take for the spin to flip?
+\exend
+
+\exercise{14.4.5} We would like to establish the validity of Eq.~(14.4.26) when $\bm\omega$ and $\vect B_0$ are not parallel.
+
+(1) Consider a vector $\vect V$ in the inertial (nonrotating) frame which changes by $\Delta\vect V$ in a time $\Delta t$. Argue, using the results from Exercise 12.4.3, that the change as seen in a frame rotating at an angular velocity $\bm\omega$, is $\Delta\vect V-\bm\omega\times\vect V\Delta t$. Obtain a relation between the time derivatives of $\vect V$ in the two frames.
+
+(2) Apply this result to the case of $\vect l$ [Eq.~(14.4.8)], and deduce the formula for the effective field in the rotating frame.
+\exend
+
+% Source PDF 416
+\origpage{397}%
+\exercise{14.4.6 (A Density Matrix Problem)} (1) Show that the density matrix for an ensemble of spin-1/2 particles may be written as
+\[\rho=\tfrac12(I+\vect a\cdot\bsig)\]
+where $\vect a$ is a $c$-number vector.
+
+(2) Show that $\vect a$ is the mean polarization, $\langle\bar\bsig\rangle$.
+
+(3) An ensemble of electrons in a magnetic field $\vect B=B\vect k$, is in thermal equilibrium at temperature $T$. Construct the density matrix for this ensemble. Calculate $\langle\bar\bmu\rangle$.
+\exend
+
+\section{Return of Orbital Degrees of Freedom}
+
+Let us now put back the orbital degrees of freedom. The simplest case is when $H$ is separable:
+\[H=H_0+H_s\tag{14.5.1}\]
+so that the energy eigenstates factorize
+\[\ket\psi=\ket{\psi_0}\otimes\ket{\chi_s}\]
+An example is provided by the hydrogen atom, where the Coulomb interaction is independent of spin:
+\[H=H_0\tag{14.5.2}\]
+Here the spin is a constant in time, and all that happens is that we attach a constant spinor $\chi$ to the wave functions we found in Chapter 13. If we choose $\chi$ to be an eigenstate of $S_z$, we have\fn{We use the subscript $s$ on $m_s$ to remind us that it measures the \emph{spin} projection: $s_z=m_s\hbar$. It will be dropped whenever it is obvious that we are dealing with spin.}
+\[\begin{aligned}
+\ket{nlmm_s=1/2}&\to\psi_{nlm}(r,\theta,\phi)\chi_+\qquad\left[\chi_+=\spinor10\right]\\
+\ket{nlmm_s=-1/2}&\to\psi_{nlm}(r,\theta,\phi)\chi_-\qquad\left[\chi_-=\spinor01\right]
+\end{aligned}\tag{14.5.3}\]
+The energy levels are of course unaffected. All we have is a doubling of states, with the electron spin being up or down (the $z$ axis) in each of the orbital states $(nlm)$.
+
+Consider next the problem of the hydrogen atom in a weak magnetic field $\vect B=B\vect k$. Although both the proton and the electron couple to $\vect B$, the smallness of the ratio $m/M$ allows us to ignore, in the first approximation, the coupling of the proton's intrinsic and orbital magnetic moments [these are of order $m/M$ and $(m/M)^2$ relative
+% Source PDF 417
+\origpage{398}%
+to that of the electron; see Exercise 14.5.1]. Thus we have, from Eqs.~(14.4.14) and (14.4.19),
+\[H=H_{\text{Coulomb}}-\left(\frac{-eB}{2mc}\right)L_z-\left(\frac{-eB}{mc}\right)S_z\tag{14.5.4}\]
+Since the additional terms in $H$ commute with $H_{\text{Coulomb}}$, $L^2$, $L_z$, and $S_z$, this $H$ is diagonalized by the same states as before, namely, $\ket{nlmm_s}$. The eigenvalues are, however, different:
+\[H\ket{nlmm_s}=\left[\frac{-\Ry}{n^2}+\frac{eB\hbar}{2mc}(m+2m_s)\right]\ket{nlmm_s}\tag{14.5.5}\]
+The degeneracy is greatly reduced by the $\vect B$ field. The ground state, which was twofold degenerate, splits into two levels:
+\[E_{n=1}=-\Ry\pm\frac{e\hbar B}{2mc}\tag{14.5.6}\]
+The second, which was eightfold degenerate, splits into five levels:
+\[E_{n=2}=-\frac\Ry4+\frac{eB\hbar}{2mc}\times\left[\begin{array}{r@{}l}
+2&(m=1,m_s=1/2)\\
+1&(m=0,m_s=1/2)(l=0\text{ or }1)\\
+0&(m=1,m_s=-1/2,\text{ or }m=-1,m_s=1/2)\\
+-1&(m=0,m_s=-1/2)(l=0\text{ or }1)\\
+-2&(m=-1,m_s=-1/2)
+\end{array}\right]\tag{14.5.7}\]
+and so on. In a multielectron atom, one simply adds the contributions from all the electrons. The splitting of levels leads to an increase in the number of spectral lines; where there was one, there will now be several, and the spacing between them may be varied by varying $B$. This phenomenon is called the \emph{Zeeman effect}.
+
+Consider lastly the Hamiltonian
+\[H=H_{\text{Coulomb}}+a\vect L\cdot\vect S\tag{14.5.8}\]
+whose origin will be explained in a later chapter. For the present, we note that it is not separable, and consequently the spin and orbital degrees of freedom are coupled in their time evolution. The eigenstates of $H$ will not be simply products of orbital and spin parts, but instead superpositions of such states that diagonalize $\vect L\cdot\vect S$. The details will be explained in the next chapter.
+
+\exercise{14.5.1*} (1) Why is the coupling of the proton's intrinsic moment to $\vect B$ an order $m/M$ correction to Eq.~(14.5.4)?
+
+(2) Why is the coupling of its orbital motion an order $(m/M)^2$ correction? (You may reason classically in both parts.)
+\exend
+
+% Source PDF 418
+\origpage{399}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig14_04}
+  \caption{The Stern-Gerlach experiment. A beam of particles endowed with magnetic moments enters the inhomogeneous field. Classically the beam is expected to fan out and produce a continuous trace (A) on the screen. What one observes is a set of discrete dots (B). This implies the quantization of magnetic moment and angular momentum.}
+\end{figure}%
+\exercise{14.5.2*} (1) Estimate the relative size of the level splitting in the $n=1$ state to the unperturbed energy of the $n=1$ state, when a field $\vect B=1000$ kG is applied.
+
+(2) Recall that we have been neglecting the order $B^2$ term in $H$. Estimate its contribution in the $n=1$ state relative to the linear $(-\bmu\cdot\vect B)$ term we have kept, by assuming the electron moves on a classical orbit of radius $a_0$. Above what $|\vect B|$ does it begin to be a poor approximation?
+\exend
+
+\subhead{The Stern--Gerlach (SG) Experiment}
+
+We now consider (in simplified form) the SG experiment, which clearly displays the quantization of angular momentum (along any direction). The apparatus (Fig.~14.4) consists of north and south pole pieces, between which is an \emph{inhomogeneous} magnetic field. A beam of (particles with) magnetic moments, traveling along the $y$ axis, enters the apparatus in a region where $\vect B$ is predominantly along the $z$ axis and $\partial B_z/\partial z<0$. What do we expect will happen classically? If we pretend that the magnetic moment is due to a pair of equal and opposite (fictitious) magnetic charges, it is clear that any inhomogeneity in $\vect B$ can lead to a net force on the dipole. This expectation is confirmed if we calculate the force associated with the gradient of the interaction energy
+\[\vect F=-\bnabla\Ham=\bnabla(\bmu\cdot\vect B)=(\bmu\cdot\bnabla)\vect B=\mu_z\pd{B_z}z\vect k\tag{14.5.9}\]
+[We have used the identity $\bnabla(\bmu\cdot\vect B)=(\bmu\cdot\bnabla)\vect B+(\vect B\cdot\bnabla)\bmu+\bmu\times(\bnabla\times\vect B)+\vect B\times(\bnabla\times\bmu)$. In the present case, $\bmu$ is not a function of $\vect r$, and by Maxwell's equations, $\bnabla\times\vect B=0$.] Classically, since $\mu_z$ is continuous, the beam is expected to fan out and produce a continuous trace (A in figure) on a screen placed behind the magnet. The actual experiment performed with atoms reveals a series of discrete dots (B in figure). We understand this in semiclassical terms, by saying that $\mu_z$ in Eq.~(14.5.9) is discrete and therefore so is the angular momentum along the $z$ axis.
+
+This experiment can also be used to reveal the existence of electron spin. For example, if we send in a beam of hydrogen atoms in their ground state, the beam will split into two parts.
+
+% Source PDF 419
+\origpage{400}%
+Let us describe the above-mentioned hydrogen atom experiment in quantum mechanical terms. Suppose the initial state of a hydrogen atom is
+\[\psi_{\text{initial}}=\psi_y(\vect r_{\CM})\psi_{100}(\vect r)\spinor10\tag{14.5.10}\]
+where $\psi_y$ is a wave packet drifting along the $y$ axis that describes the CM motion, $\psi_{100}$ is the ground state wave function, and $\sspinor10$ is the electron spinor. (The proton spin is ignored, for the associated magnetic moment is too small to affect the dynamics.) Since the electron spin is up, its $\mu_z$ is down. Since $\partial B_z/\partial z<0$, the classical force on the atom is up. So by Ehrenfest's theorem\fn{Recall the warning at the end of Chapter 6. In the present case, the system follows the classical trajectory (approximately) thanks to the massive proton. If we send in just the electron, quantum fluctuations would wipe out the effect. See, for example, pages 324--330 of G. Baym, \emph{Lectures on Quantum Mechanics}, Benjamin, New York (1969).} we expect the atom to emerge from the apparatus in a state (up to a phase factor)
+\[\psi_{\text{out}}=\psi_{y,+z}(\vect r_{\CM})\psi_{100}(\vect r)\spinor10\tag{14.5.11}\]
+where $\psi_{y,+z}$ describes a wave packet that is displaced (relative to the incoming one) along the positive $z$ axis and has also a small velocity in the same direction. Likewise, if the electron spinor had initially been $\sspinor01$, the CM would have emerged in the state $\psi_{y,-z}$ (in the same notation). More generally, if
+\[\psi_{\text{initial}}=\psi_y\psi_{100}\spinor\alpha\beta=\psi_y\psi_{100}\spinor\alpha0+\psi_y\psi_{100}\spinor0\beta\tag{14.5.12}\]
+then, by the linearity of Schrödinger's equation
+\[\psi_{\text{out}}=\psi_{y,+z}\psi_{100}\spinor\alpha0+\psi_{y,-z}\psi_{100}\spinor0\beta\tag{14.5.13}\]
+Assuming $\psi_{y,\pm z}$ are narrow packets with no overlap, we see that the SG apparatus has introduced a correlation between the spin and orbital coordinates: if we catch (by placing a screen) the outgoing atom above the original line of flight (i.e., in a region where $\psi_{y,+z}$ is peaked) it will have spin up, while if we catch it below, the spin is down.
+
+The SG apparatus can be used to prepare a state of definite spin orientation: to get a pure spin up/down beam we simply block the lower/upper beam. But note that the filtering process changes the average $z$ component of linear momentum. This can be undone and the particle restored its original momentum (but filtered with respect to spin) if we place some more magnets (with $\vect B$ along the $z$ axis) behind this apparatus. With this modification (which is assumed in the following exercises) the
+% Source PDF 420
+\origpage{401}%
+only effect of the SG apparatus with one or the other beams blocked is to filter the spin without affecting the orbital motion.
+
+\exercise{14.5.3*} A beam of spin-1/2 particles moving along the $y$ axis goes through two collinear SG apparatuses, both with lower beams blocked. The first has its $\vect B$ field along the $z$ axis and the second has its $\vect B$ field along the $x$ axis (i.e., is obtained by rotating the first by an angle $\pi/2$ about the $y$ axis). What fraction of particles leaving the first will exit the second? If a third filter that transmits only spin up along the $z$ axis is introduced, what fraction of particles leaving the first will exit the third? If the middle filter transmits both spins up and down (no blocking) the $x$ axis, but the last one transmits only spin down the $z$ axis, what fraction of particles leaving the first will leave the last?
+\exend
+
+\exercise{14.5.4} A beam of spin-1 particles, moving along the $y$ axis, is incident on two collinear SG apparatuses, the first with $\vect B$ along the $z$ axis and the second with $\vect B$ along the $z'$ axis, which lies in the $x$--$z$ plane at an angle $\theta$ relative to the $z$ axis. Both apparatuses transmit only the uppermost beams. What fraction leaving the first will pass the second?
+\exend

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small,y=6.2cm]
+\draw[->] (0,-1.04)--(0,.12) node[left] {$E$};
+\draw (.08,0)--(-.08,0) node[left=1pt,yshift=2pt] {$0$};
+\foreach \e/\t in {-.25/{-1/4},-1/{-1}} \draw (.08,\e)--(-.08,\e) node[left] {$\t$};
+\draw (.08,-.1111)--(-.08,-.1111) node[left=12mm] {$-1/9$}; \draw (.08,-.0625)--(-.08,-.0625) node[left] {$-1/16$};
+\draw[thin] (-.1,-.1111)--(-1.25,-.1111);
+\foreach \x/\l/\n in {1/s/1,2.2/p/2,3.4/d/3,4.6/f/4}{\node[above] at (\x,.02) {$\l$};
+ \fill[BodyBlue] (\x-.3,-.035) rectangle (\x+.3,0);
+ \foreach \k in {\n,...,4} \draw[profile] (\x-.3,{-1/(\k*\k)})--(\x+.3,{-1/(\k*\k)});
+ \node[right] at (\x+.32,{-1/(\n*\n)}) {$n=\n$};}
+\end{tikzpicture}

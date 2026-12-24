@@ -1,0 +1,430 @@
+% Source PDF 448
+\chapter{The Variational and WKB Methods}
+\origpage{429}%
+
+\section{The Variational Method}
+
+More often than not, it is impossible to find exact solutions to the eigenvalue problem of the Hamiltonian. One then turns to approximation methods, some of which will be described in this and the following chapters. In this section we consider a few examples that illustrate the \emph{variational method}.
+
+Our starting point is the inequality
+\[E[\psi]\equiv\frac{\mel\psi H\psi}{\braket\psi\psi}\ge E_0\tag{16.1.1}\]
+where $E_0$ is the lowest eigenvalue of $H$, i.e., the ground-state energy. Although this result was proved earlier, let us recall the idea behind it. $E[\psi]$ is just the mean value of the energy in the state $\ket\psi$. The inequality states that the mean value cannot be less than the lowest value that enters the average. More formally, if $\ket\psi$ is expanded in terms of the eigenfunctions $\ket{E_n}$ of $H$,
+\[E[\psi]=\frac{\sum E_n|\braket{E_n}\psi|^2}{\sum|\braket{E_n}\psi|^2}\ge\frac{E_0\sum|\braket{E_n}\psi|^2}{\sum|\braket{E_n}\psi|^2}=E_0\tag{16.1.2}\]
+
+This inequality suggests a way (at least in principle) of determining the ground-state energy and eigenket. We take all the kets in the Hilbert space one by one and make a table of the corresponding $E[\psi]$. At the end we read off the lowest entry and the ket that goes with it. Clearly this is not a practical algorithm. What one does in practice is to consider just a subset (not necessarily a subspace) of vectors which are parametrized by some variables $(\alpha,\beta,\gamma,\ldots)$ and which have the general features one expects of the true ground-state ket. In this limited search $E[\psi]$ reduces to a function of the parameters, $E(\alpha,\beta,\ldots)$. We then find the values $(\alpha_0,\beta_0,\ldots)$ which minimize $E$. This minimum $E(\alpha_0,\beta_0,\ldots)$ provides an upper bound on $E_0$.
+% Source PDF 449
+\origpage{430}%
+The name of the game is finding the lowest upper bound for a given amount of work. If $H$ happens to be positive definite, $E_0\ge0$, and we will be able to restrict $E_0$ to the range $E(\alpha_0,\beta_0,\ldots)\ge E_0\ge0$.
+
+As an example, consider the problem of a particle in a potential $V(x)=\lambda x^4$. Here are the features we expect of the ground state. It will have definite parity, and, since the ground-state function will have no nodes (more nodes $\to$ more wiggles $\to$ more kinetic energy), it will have even parity. It will be peaked at $x=0$ so as to minimize $\langle V\rangle$. And of course it will vanish as $|x|\to\infty$. A trial function that has all these features (and is also easy to differentiate and integrate) is
+\[\psi(x,\alpha)=e^{-\alpha x^2/2}\tag{16.1.3}\]
+where $\alpha$ is a free parameter that determines the width of the Gaussian. The energy as a function of $\alpha$ is
+\[E(\alpha)=\int e^{-\alpha x^2/2}\left(-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+\lambda x^4\right)e^{-\alpha x^2/2}\,dx\bigg/\int e^{-\alpha x^2}\,dx=\frac{\hbar^2\alpha}{4m}+\frac{3\lambda}{4\alpha^2}\]
+We see here the familiar struggle between the kinetic and potential energy terms. The former would like to see $\alpha\to0$ so that the wave function is wide and has only large wavelength (small momentum) components, while the latter would like to see $\alpha\to\infty$, so that the wave function is a narrow spike near $x=0$, where the potential is a minimum. The optimal point, both effects included, is
+\[\alpha_0=\left(\frac{6m\lambda}{\hbar^2}\right)^{1/3}\tag{16.1.4}\]
+The corresponding energy is
+\[E(\alpha_0)=\frac38\left(\frac{6\hbar^4\lambda}{m^2}\right)^{1/3}\tag{16.1.5}\]
+Since $H$ is positive definite, we conclude
+\[0\le E_0\le E(\alpha_0)\tag{16.1.6}\]
+The best approximation to the wave function of the ground state (among all Gaussians) is $\psi(x,\alpha_0)=\exp(-\frac12\alpha_0x^2)$.
+
+The inequality (16.1.6) is of course rigorous, but its utility depends on how close $E(\alpha_0)$ is to $E_0$. Our calculation does not tell us this. All we know is that since we paid attention to parity, nodes, etc., our upper bound $E(\alpha_0)$ is lower than that obtained by someone whose test functions had odd parity and 15 nodes. For instance, if $V(x)$ had been $\frac12m\omega^2x^2$ instead of $\lambda x^4$, we would have found $\alpha_0=(m\omega/\hbar)^{1/2}$ and $E(\alpha_0)=\hbar\omega/2$.\ednote{The value of $\alpha_0$ is kept as printed. For the trial function (16.1.3) the exponent $\frac12$ should be absent: $\alpha_0=m\omega/\hbar$.} Although this is the exact answer, our calculation would not tell us this. The way to estimate the quality of the bound obtained is to try to lower it further by considering a trial function with more parameters. If this produces
+% Source PDF 450
+\origpage{431}%
+substantial lowering, we keep going. On the other hand, if we begin to feel a ``resistance'' to the lowering of the bound as we try more elaborate test functions, we may suspect that $E_0$ is not too far below. In the case of $V(x)=\frac12m\omega^2x^2$, it will eventually be found that there is no way of going below $E(\alpha_0)=\hbar\omega/2$.
+
+Our faith in the variational method stems from its performance in cases where the exact answer is known either analytically or experimentally. Let us consider two examples. The first is that of the electron in a Coulomb potential $V=-e^2/r$. We expect the ground-state wave function to have no angular momentum, no nodes, behave like $r^0$ as $r\to0$, and vanish as $r\to\infty$. So we choose $\psi(r,\theta,\phi,\alpha)=\exp(-\alpha r^2)$.\fn{We could also choose $e^{-\alpha r}$, which would give the exact answer. But let us not.} We find (upon ignoring the irrelevant angular variables throughout)\ednote{The exponent in the last integral of (16.1.7) is printed $-2xr^2$ in the original.}
+\begin{align*}
+E(\alpha)&=\int\left[e^{-\alpha r^2}\left(-\frac{\hbar^2}{2m}\frac1{r^2}\frac d{dr}r^2\frac d{dr}-\frac{e^2}r\right)e^{-\alpha r^2}\right]r^2\,dr\bigg/\int e^{-2\alpha r^2}r^2\,dr\tag{16.1.7}\\
+&=\frac{3\hbar^2\alpha}{2m}-\left(\frac2\pi\right)^{1/2}2e^2\alpha^{1/2}\tag{16.1.8}
+\end{align*}
+which is minimized by
+\[\alpha_0=\left(\frac{me^2}{\hbar^2}\right)^2\cdot\frac8{9\pi}\tag{16.1.9}\]
+The upper bound is then
+\[E(\alpha_0)=-\frac{me^4}{2\hbar^2}\frac8{3\pi}=-0.85\,\Ry\tag{16.1.10}\]
+which is slightly above\fn{Remember that we are dealing with negative energies here.} the true energy. The true wave function is of course not a Gaussian, but the general features are the same. For example $\psi(r,\alpha_0)=e^{-\alpha_0r^2}$ predicts an uncertainty $\Delta X=(9\pi/32)^{1/2}a_0=0.94a_0$, while the exact result is $\Delta X=a_0$ (the Bohr radius).\fn{This agreement is rather fortuitous. In general, the variational method provides much better approximations to the energies than to the wave functions. The reason follows shortly.}
+
+The second example deals with the ground state of He. Ignoring nuclear motion $(m/M\to0)$, the Hamiltonian in the coordinate basis is
+\[H\to-\frac{\hbar^2}{2m}(\nabla_1^2+\nabla_2^2)-\frac{2e^2}{r_1}-\frac{2e^2}{r_2}+\frac{e^2}{r_{12}}\tag{16.1.11}\]
+where $r_1$ and $r_2$ are the radial coordinates of the two electrons and $r_{12}$ is the radial separation between them. We have already seen that if the mutual repulsion $(e^2/r_{12})$ is ignored, the ground-state wave function is just
+\[\psi=\psi_{100}(\vect r_1)\psi_{100}(\vect r_2)\tag{16.1.12}\]
+% Source PDF 451
+\origpage{432}%
+where the singlet spin wave function is suppressed, and $\psi_{100}$ is the hydrogen-like wave function with $e^2\to Ze^2$:
+\[\psi_{100}=\left(\frac{Z^3}{\pi a_0^3}\right)^{1/2}e^{-Zr/a_0}\qquad(Z=2)\tag{16.1.13}\]
+Consequently
+\[\psi=\frac{Z^3}{\pi a_0^3}e^{-Z(r_1+r_2)/a_0}\qquad(Z=2)\tag{16.1.14}\]
+The energy that goes with this simplified picture is
+\[E=2\left(-\frac{m(2e^2)^2}{2\hbar^2}\right)=-8\,\Ry\simeq-108.8\text{ eV}\]
+which is far below the measured value of $-78.6$ eV.\fn{This is not in contradiction with Eq.~(16.1.1) since we are using the wrong Hamiltonian when we neglect the Coulomb repulsion between the electrons.} So we find that omitting the Coulomb repulsion between the electrons is a bad approximation. But if we include the $e^2/r_{12}$ term, the problem cannot be solved analytically. So we apply to it the variational method. For a trial wave function, we use just the product function in Eq.~(16.1.14) but treat $Z$ as a variable rather than setting it equal to 2. The idea is that as each electron shields the nuclear charge seen by the other, the effective $Z$ is less than 2. This is borne out by the calculation of
+\begin{align*}
+E(Z)&=\frac{\left[\begin{aligned}&\int\psi(r_1r_2Z)\left[-\frac{\hbar^2}{2m}(\nabla_1^2+\nabla_2^2)-2e^2\left(\frac1{r_1}+\frac1{r_2}\right)+\frac{e^2}{r_{12}}\right]\\&\quad\times\psi(r_1r_2Z)\,d^3\vect r_1\,d^3\vect r_2\end{aligned}\right]}{\displaystyle\int|\psi(r_1r_2Z)|^2\,d^3\vect r_1\,d^3\vect r_2}\\
+&=-2\,\Ry[4Z-Z^2-\tfrac58Z]\tag{16.1.15}
+\end{align*}
+whose minimum lies not at $Z=2$ but at $Z=2-5/16$.\ednote{In the original the last volume element in the numerator of (16.1.15) is printed $d^2\vect r_2$, and this sentence reads ``lies at $Z=2$ but at $Z=2k-5/16$.''} The corresponding energy is
+\[E(2-5/16)=-2(2-5/16)^2\,\Ry\simeq-77.5\text{ eV}\tag{16.1.16}\]
+which is much closer to the real answer. Notice also that it lies above it, as demanded by the inequality (16.1.1). By considering trial functions with more parameters, one can get closer to the exact answer, and one can also feel the ``resistance'' to further lowering.
+
+% Source PDF 452
+\origpage{433}%
+A virtue of the variational method is that even a poor approximation to the actual wave function can yield an excellent approximation to the actual energy. The reason is the following. Suppose we had chosen a trial function
+\[\ket\psi=\ket{E_0}+\tfrac1{10}\ket{E_1}\]
+which contains a 10\% contamination from the state $\ket{E_1}$. The estimated energy would have been\ednote{The last term is printed $0.01E_2$ in the original.}
+\begin{align*}
+E(\psi)&=\frac{\mel{E_0}H{E_0}+\frac1{100}\mel{E_1}H{E_1}}{1+\frac1{100}}=\frac{E_0+0.01E_1}{1.01}\\
+&\simeq0.99E_0+0.01E_1
+\end{align*}
+which is off by just 1\%. (We are assuming that $E_1$ is not anomalously large.)
+
+More generally, let
+\[\ket\psi=\ket{E_0}+\ket{\delta\psi}\tag{16.1.17a}\]
+be a trial ket. Let us decompose $\ket{\delta\psi}$ into parts parallel to and perpendicular to $\ket{E_0}$:
+\begin{align*}
+\ket{\delta\psi}&=\ket{\delta\psi_\parallel}+\ket{\delta\psi_\perp}\\
+&=\alpha\ket{E_0}+\ket{\delta\psi_\perp}\tag{16.1.17b}
+\end{align*}
+In this state
+\begin{align*}
+E[\psi]&=\frac{E_0|1+\alpha|^2+\mel{\delta\psi_\perp}H{\delta\psi_\perp}}{|1+\alpha|^2+\braket{\delta\psi_\perp}{\delta\psi_\perp}}\\
+&=E_0+O(\delta\psi_\perp)^2\tag{16.1.18}
+\end{align*}
+Thus the error in energy is of the second order in the error in the state vector. Notice that $\ket{\delta\psi_\parallel}$ produces no error in energy. This is because rescaling the normalized eigenket does not change the mean energy.
+
+All these results are true for any eigenket of $H$. If
+\[\ket{\psi_n}=\ket{E_n}+\ket{\delta\psi_n}\]
+is an approximation to $\ket{E_n}$, then by similar reasoning
+\[E[\psi_n]=E_n+O[(\delta\psi_n)^2]\]
+Thus the eigenkets of $H$ are characterized by the fact that when they are changed to first order, there is no energy change to first order: \emph{the eigenkets of $H$ are stationary points of $E[\psi]$}. (The ground state happens, in addition, to be an absolute minimum.) If we could carry out the impossible task of tabulating all the $E[\psi]$ we can then read off \emph{all} the eigenstates by looking for the stationary points. This is of course not
+% Source PDF 453
+\origpage{434}%
+a practical proposition. In practice, we use the following trick for finding the higher eigenvalues and eigenkets. Consider the case $V=\lambda x^4$. Since $H$ is parity invariant, the states will occur with alternating parity. Suppose we take a trial state with odd parity. Then in the expansion $\ket\psi=\sum C_n\ket n$, $C_n=\braket n\psi=0$ for all even $n$, because the integral of an even and an odd function is zero. Consequently the lowest energy that enters the averaging is $E_1$ and we have the inequality
+\[E[\psi]\ge E_1\tag{16.1.20}\]
+So we expect that if we take a trial state with odd parity, one node (in one dimension, there is one extra node for each upward step in energy), and the usual behavior as $|x|\to\infty$, we can get a good estimate $E_1$ and a rough picture of the corresponding wave function. What if we want to get a bound on $E_2$? The general idea is of course the same, to consider trial states in whose expansion $\ket{E_0}$ and $\ket{E_1}$ do not appear. But this cannot be done simply by choosing trial states of some definite parity. What we can do is the following. We have approximate wave functions for the first two levels from the variational energy estimates. We can choose our trial states to be orthogonal to these. The corresponding bounds are not rigorous, for we do not know $\ket{E_0}$ and $\ket{E_1}$ exactly, but they may still be useful.
+
+This general idea is easier to implement in three dimensions if $H$ is rotationally invariant. In this case the energy eigenstates have definite angular momentum. The ground state will have $l=0$. By varying spherically symmetric trial functions we can estimate the ground-state energy. If we next choose $l=1$ trial functions $[\psi=R(r)Y_1^m]$, $E[\psi]$ will obey
+\[E[\psi]\ge E_{l=1}\]
+where $E_{l=1}$ is the lowest energy level with $l=1$. We can clearly keep going up in $l$. Suppose we do this for the Coulomb problem. We know that at each $l$, the lowest energy corresponds to $n=l+1$. The variational method applied to $l=0,1,2,\ldots$ will yield energies close to those of the $n=1,2,\ldots$ levels. Of course we must pay attention to the radial part of $\psi$ as well. For instance $R(r)$ must behave like $r^l$ as $r\to0$ in the angular momentum $l$ sector. It must have the least number of nodes, namely zero, if it is to have the lowest energy for the given $l$. With these features built in, both the energy and wave function will come close to $\psi_{n,n-1,m}$.
+
+We can also use any other operator that commutes with $H$ in choosing trial functions. The angular momentum is especially convenient because its eigenfunctions are easy to write down and its eigenvalues are correlated (grow) with energy.
+
+\exercise{16.1.1*} Try $\psi=\exp(-\alpha x^2)$ for $V=\frac12m\omega^2x^2$ and find $\alpha_0$ and $E(\alpha_0)$.
+\exend
+
+\exercise{16.1.2*} For a particle in a box that extends from $-a$ to $a$, try (within the box) $\psi=(x-a)(x+a)$ and calculate $E$. There is no parameter to vary, but you still get an upper bound. Compare it to the true energy, $E_0$. (Convince yourself that the singularities in $\psi''$ at $x=\pm a$ do not contribute to the energy.)
+\exend
+
+\exercise{16.1.3*} For the attractive delta function potential $V=-aV_0\delta(x)$ use a Gaussian trial function. Calculate the upper bound on $E_0$ and compare it to the exact answer $(-ma^2V_0^2/2\hbar^2)$ (Exercise 5.2.3).
+\exend
+
+% Source PDF 454
+\origpage{435}%
+\exercise{16.1.4 (Optional)} For the oscillator choose
+\[\begin{aligned}
+\psi&=(x-a)^2(x+a)^2,&\qquad&|x|\le a\\
+&=0,&&|x|>a
+\end{aligned}\]
+Calculate $E(a)$, minimize it and compare to $\hbar\omega/2$.
+\exend
+
+\exercise{16.1.5*} Solve the variational problem for the $l=1$ states of the electron in a potential $V=-e^2/r$. In your trial function incorporate (i) correct behavior as $r\to0$, appropriate to $l=1$, (ii) correct number of nodes to minimize energy, (iii) correct behavior of wave function as $r\to\infty$ in a Coulomb potential (i.e., exponential instead of Gaussian damping). Does it matter what $m$ you choose for $Y_l^m$? Comment on the relation of the energy bound you obtain to the exact answer.
+\exend
+
+\section{The Wentzel--Kramers--Brillouin Method}
+
+Consider a particle of energy $E$ in one dimension moving in a constant potential $V$. The energy eigenfunctions are
+\[\psi(x)=\psi(0)e^{\pm ipx/\hbar},\qquad p=[2m(E-V)]^{1/2}\tag{16.2.1}\]
+where the $\pm$ signs correspond to right- and left-moving plane waves. The general solution is a combination of both waves. The real and imaginary parts of $\psi$ oscillate in space with a wavelength $\lambda=2\pi\hbar/p$ or equivalently, the phase change per unit length is a constant, $p/\hbar$. Suppose now that $V$, instead of being a constant, varies very slowly. We then expect that over a small region [small compared to the distance over which $V(x)$ varies appreciably] $\psi$ will still behave like a plane wave, with the local value of the wavelength:
+\[\lambda(x)=\frac{2\pi\hbar}{p(x)}=\frac{2\pi\hbar}{\{2m[E-V(x)]\}^{1/2}}\tag{16.2.2}\]
+Since $\lambda$ varies with $x$, the accumulated phase shift between $x=0$ and $x=x$ is given by an integral, so that
+\[\psi(x)=\psi(0)\exp\left[\pm(i/\hbar)\int_0^xp(x')\,dx'\right]\]
+or more generally
+\[\psi(x)=\psi(x_0)\exp\left[\pm(i/\hbar)\int_{x_0}^xp(x')\,dx'\right]\tag{16.2.3}\]
+Once again the $\pm$ stand for right- and left-moving waves, and the general solution is formed by taking an arbitrary linear combination of both. As mentioned above, we trust this formula only if the wavelength varies slowly. How slow is slow enough? Note that although there is a well defined function $\lambda(x)$ at each $x$, it makes no sense
+% Source PDF 455
+\origpage{436}%
+to speak of the wavelength \emph{at} a point. The wavelength is a characteristic of a repetitive phenomenon and consequently defined only over a region that contains many repetitions. Thus the statement ``a position-dependent wavelength $\lambda(x)$'' makes sense only if $\delta\lambda$ over a length $\lambda$ is negligible compared to $\lambda$:
+\[\left|\frac{\delta\lambda}\lambda\right|=\left|\frac{(d\lambda/dx)\cdot\lambda}\lambda\right|=\left|\frac{d\lambda}{dx}\right|\ll1\tag{16.2.4}\]
+
+Let us now derive all of the above results more formally. The derivation will also provide corrections to this result and clarify the nature of the approximation. Our problem is to solve the equation
+\[\left\{\frac{d^2}{dx^2}+\frac{2m}{\hbar^2}[E-V(x)]\right\}\psi(x)=0\]
+or
+\[\left[\frac{d^2}{dx^2}+\frac1{\hbar^2}p^2(x)\right]\psi(x)=0\]
+Let us write
+\[\psi(x)=\exp[i\phi(x)/\hbar]\tag{16.2.5}\]
+Since $\phi(x)$ is not assumed to be real, there is no loss of generality.\fn{In other words, any complex number $\psi=\rho e^{i\tilde\phi}=e^{i\tilde\phi+\ln\rho}=e^{i\phi}$, where $\phi=\tilde\phi-i\ln\rho$.} Feeding this form into the equation, we get
+\[-\left(\frac{\phi'}\hbar\right)^2+\frac{i\phi''}\hbar+\frac{p^2(x)}{\hbar^2}=0\tag{16.2.6}\]
+We now expand $\phi$ in a power series in $\hbar$:
+\[\phi=\phi_0+\hbar\phi_1+\hbar^2\phi_2+\cdots\tag{16.2.7}\]
+The logic is the following. If $\hbar\to0$, the wavelength $\lambda=2\pi\hbar/p$ tends to zero. Consequently any potential can be considered slowly varying in this limit and our approximation Eq.~(16.2.3) should become increasingly reliable. Conversely, any corrections to this formula can be traced to the fact that $\hbar$ isn't really zero. In situations where $\hbar$ may be treated as a small number, we hope that corrections may be computed in powers of $\hbar$.
+
+The WKB approximation (also called the \emph{semiclassical approximation}) consists of keeping just the first two terms in Eq.~(16.2.7). If we feed the truncated expansion
+% Source PDF 456
+\origpage{437}%
+into Eq.~(16.2.6) and group terms with the same $\hbar$ dependence, we get
+\[\frac{-(\phi_0')^2+p^2(x)}{\hbar^2}+\frac{i\phi_0''-2\phi_1'\phi_0'}\hbar+O(\hbar^0)=0\tag{16.2.8}\]
+In the first approximation we concentrate on just the $\hbar^{-2}$ term. This gives
+\[\phi_0'=\pm p(x)\]
+or
+\[\phi_0(x)=\pm\int^xp(x')\,dx'\tag{16.2.9}\]
+and
+\begin{align*}
+\psi(x)&=A\exp\left[\pm(i/\hbar)\int^xp(x')\,dx'\right]\\
+&=\psi(x_0)\exp\left[\pm(i/\hbar)\int_{x_0}^xp(x')\,dx'\right]\tag{16.2.10}
+\end{align*}
+where $A$ was found by setting $x=x_0$ in the first equation. All this agrees with our previous result. But we can go a step further and include the $\hbar^{-1}$ term in Eq.~(16.2.8). We still choose $\phi_0'$ so that the $\hbar^{-2}$ term continues to vanish. For the $\hbar^{-1}$ term to vanish, we need\ednote{The first line of (16.2.11) is printed $i\phi_0'=2\phi_1''\phi_0'$ in the original.}
+\[\begin{aligned}
+i\phi_0''&=2\phi_1'\phi_0'\\
+\frac{\phi_0''}{\phi_0'}&=-2i\phi_1'\\
+\ln\phi_0'&=-2i\phi_1+c\\
+\phi_1&=+i\ln(\phi_0')^{1/2}+c/2i=i\ln p^{1/2}+\tilde c
+\end{aligned}\tag{16.2.11}\]
+To this order in $\hbar$,
+\begin{align*}
+\psi(x)=e^{i\phi(x)/\hbar}&=Ae^{-\ln[p(x)]^{1/2}}\exp\left[\pm\left(\frac i\hbar\right)\int^xp(x')\,dx'\right]\\
+&=\frac A{[p(x)]^{1/2}}\exp\left[\pm(i/\hbar)\int^xp(x')\,dx'\right]\tag{16.2.12}
+\end{align*}
+% Source PDF 457
+\origpage{438}%
+or
+\[\psi(x)=\psi(x_0)\left[\frac{p(x_0)}{p(x)}\right]^{1/2}\exp\left[\pm\frac i\hbar\int_{x_0}^xp(x')\,dx'\right]\tag{16.2.13}\]
+The probability density associated with $\psi(x)$ behaves as $[p(x)]^{-1}$. This inverse dependence on the classical velocity is familiar to us from the classical probability distribution $P_{\cl}(x)$ we studied in connection with the oscillator. Conversely, we could have written down Eq.~(16.2.13) by combining classical and quantum reasoning, i.e., by semiclassical reasoning. We know classically that if a particle starts at $x_0$ with momentum $p(x_0)=\{2m[E-V(x_0)]\}^{1/2}$, it will have a momentum $p(x)=\{2m[E-V(x)]\}^{1/2}$ when it gets to $x$. Now we argue that since $p/\hbar$ is the phase change per unit length of the quantum wave function, its phase must be $(1/\hbar)\int p(x')\,dx'$. As for its amplitude, we argue that since the probability $P_{\cl}(x)\sim1/v(x)$, $|\psi|\simeq1/[v(x)]^{1/2}\simeq1/[p(x)]^{1/2}$.
+
+Whenever we do an approximate calculation, it behooves us to verify at the end that the solution we obtain is consistent with the assumptions that went into its derivation. Our fundamental assumption in the recursive approach to Eq.~(16.2.8) has been that the part of the equation with less powers of $\hbar$ is more important than the part with more powers, because $\hbar$ is so small. This is fine as long as the coefficients of the various powers of $\hbar$ are not anomalously big or small. For instance, if the coefficient of the $\hbar^{-2}$ term $[-(\phi_0')^2+p^2(x)]$ is very small, of the order of, say, $\hbar$, then it makes no sense to ignore the $\hbar^{-1}$ term in comparison. The same is true if the coefficient of the $\hbar^{-1}$ is as large as $\hbar^{-1}$. So we demand that the absolute magnitude of the first term be much bigger than that of the second. Since in the solution, $\phi_0'=p(x)$, we choose $(\phi_0'/\hbar)^2$ as a measure of the first term and for similar reasons $\phi_0''/\hbar$ as a measure of the second. The condition for the validity of the WKB approximation (to this order) is
+\[\left|\frac{\phi_0''}\hbar\right|\ll\left|\frac{\phi_0'}\hbar\right|^2\tag{16.2.14}\]
+or
+\[\hbar\left|\frac d{dx}\left(\frac1{\phi_0'}\right)\right|=\left|\frac d{dx}\left(\frac\hbar{p(x)}\right)\right|=\frac1{2\pi}\left|\frac{d\lambda}{dx}\right|\ll1\tag{16.2.15}\]
+which agrees with our heuristic expectation, Eq.~(16.2.4).
+
+\subhead{Connection with the Path Integral Formalism}
+
+Let us now rederive the semiclassical wave functions of Eq.~(16.2.10) in the path integral approach, in the semiclassical approximation, in which one writes
+\[U_{\cl}(xt,x'0)=Ae^{(i/\hbar)S_{\cl}[xt;x'0]}\tag{16.2.16}\]
+% Source PDF 458
+\origpage{439}%
+where $S_{\cl}[xt;x'0]$ is the action for the classical path connecting the end points $(x'0)$ and $(xt)$. We have chosen the initial time $t'=0$, assuming the problem has time translation invariance. The prefactor $A$ has no dependence on $x$, $x'$, or $t$ in our approximation in which the ``area'' under the functional integral is replaced by the value of the integrand at the stationary point times some constant. We will illustrate the procedure in the following situation.
+\begin{enumerate}[label=(\arabic*)]
+\item The potential is always negative and goes to a constant, chosen for convenience to be zero, as $|x|\to\infty$.
+\item The particle is in a quantum state with energy $E>0$. This means that at the classical level there are no turning points, a fact which will prove significant.
+\end{enumerate}
+
+Our strategy will be as follows. We will first show how to project out the exact wave functions from the exact propagator by performing some integrals. Then we will compute the propagator in the semiclassical approximation and project out the corresponding (approximate) wave functions of Eq.~(16.2.10).
+
+How are the wave functions to be extracted from the propagator? In general, we have
+\[U(xt;x')\equiv U(xt;x'0)=\sum\psi_n(x)\psi_n^*(x)e^{-iE_nt/\hbar}\]
+where the sum may have to be an integral if the spectrum is continuous.\ednote{In the sum the argument of $\psi_n^*$ is kept as printed; it should be $x'$.} Indeed, in the present problem this is the case. In the asymptotic region $|x|\to\infty$, the solutions must be plane waves with momentum
+\[p_\infty=\pm\sqrt{2mE}\]
+So we can use $p$ as a label for the $E>0$ eigenstates. (Hereafter the subscript on $p_\infty$ will be dropped.) At each energy $E$, there will be two solutions just as in the free particle case, with $E=p^2/2m$. The wave functions will, however, not be plane waves in the interior and these are what we are after. So let us begin with
+\[U(xt;x')=\int_{-\infty}^\infty\frac{dp}{2\pi\hbar}\psi_p(x)\psi_p^*(x')e^{-ip^2t/2m\hbar}+BS\tag{16.2.17}\]
+where $BS$ stands for the sum over bound states. These will be dropped since we will soon be projecting out the states at some positive energy. Factors like $\pi$ in the $p$-integration do not matter too much, we just want to get the right $x$-dependence of the wave functions and not their normalization.
+
+Remember that $U(t)$ has been constructed to propagate the system forward in time, i.e., it is to be used for $t>0$. Let us now define its transform
+\[U(x,x',z)=\int_0^\infty dt\,U(xt;x')e^{izt/\hbar}\qquad z=E+i\varepsilon\tag{16.2.18a}\]
+% Source PDF 459
+\origpage{440}%
+where $\varepsilon$ is a positive infinitesimal introduced to ensure convergence as $t\to\infty$. In what follows we will not distinguish between $\varepsilon$ and a finite positive factor times $\varepsilon$ and will ignore terms of higher order in $\varepsilon$.
+
+It is readily seen by combining the two equations above that
+\[U(x,x',z)=2m\int_{-\infty}^\infty\frac{dp}{2\pi i}\frac{\psi_p(x)\psi_p^*(x')}{p^2-2mE-i\varepsilon}\tag{16.2.18b}\]
+
+Writing (to order $\varepsilon$)
+\[p^2-2mE-i\varepsilon=p^2-(\sqrt{2mE}+i\varepsilon)^2\]
+we factorize as follows:
+\[\frac1{p^2-2mE-i\varepsilon}=\frac1{2\sqrt{2mE}}\left[\frac1{p-\sqrt{2mE}-i\varepsilon}-\frac1{p+\sqrt{2mE}+i\varepsilon}\right]\]
+and use the formula (derived and explained in Appendix A4)
+\[\frac1{(x-a)\mp i\varepsilon}=\mathcal P\frac1{x-a}\pm i\pi\delta(x-a)\]
+to obtain
+\[\begin{aligned}
+U(x,x',z)=\sqrt{\frac m{2E}}\int_{-\infty}^\infty\frac{dp}{2\pi i}&(\psi_p(x)\psi_p^*(x'))\\
+\times\Biggl[&\mathcal P\left(\frac1{p-\sqrt{2mE}}\right)+i\pi\delta(p-\sqrt{2mE})\\
+&-\mathcal P\left(\frac1{p+\sqrt{2mE}}\right)+i\pi\delta(p+\sqrt{2mE})\Biggr]
+\end{aligned}\]
+where $\mathcal P$ means the principal value integral is to be evaluated. As it stands, $U$ depends on the eigenfunctions not just at the energy $E$, but nearby energies also, due to the principal value integral. So we form the combination which singles out the eigenfunctions at just one energy:
+\begin{align*}
+&U(x,x',z)+[U(x',x,z)]^*\\
+&\quad=\sqrt{\frac m{2E}}\int_{-\infty}^\infty dp(\psi_p(x)\psi_p^*(x'))\left[\delta(p-\sqrt{2mE})+\delta(p+\sqrt{2mE})\right]\\
+&\quad=\sqrt{\frac m{2E}}[\psi_{\sqrt{2mE}}(x)\psi_{\sqrt{2mE}}^*(x')+\psi_{-\sqrt{2mE}}(x)\psi_{-\sqrt{2mE}}^*(x')]\tag{16.2.19}
+\end{align*}
+% Source PDF 460
+\origpage{441}%
+We now compare this with $U_{\cl}(x,x',z)$:
+\[U_{\cl}(x,x',z)=\int_0^\infty dt\,U_{\cl}(x,x',t)e^{(i/\hbar)(E+i\varepsilon)t}=\int_0^\infty dt\,e^{(i/\hbar)S_{\cl}[x,x',t]}e^{(i/\hbar)(E+i\varepsilon)t}\]
+Since $U_{\cl}$ was itself evaluated in the stationary point approximation of a functional integral (on the basis of the smallness of $\hbar$), to be consistent, we must evaluate the ordinary integral in $t$ also by stationary phase, by setting the argument of the exponent to its value at the point $t^*$ defined by
+\[\pd St+E=-E_{\cl}+E=0\tag{16.2.20}\]
+and equating the integral to the integrand at this point times some constant. For the stationary point, we have recalled Eq.~(2.8.18) and dropped the convergence factor $\varepsilon$ since it is not needed. What the stationary point does is to choose from all trajectories connecting the two given end points (with various travel times) the one whose classical energy equals the energy $E$ of the quantum state [and whose travel time is $t^*=t^*(E)$].
+
+Note that previously we were interested in trajectories that connected $x'$ to $x$ \emph{in a fixed time $t$}. Given the equations of motion are second order in time, there will be just one trajectory that can meet these requirements. But now we are asking for a trajectory with a \emph{fixed energy} connecting the two points $x'$ and $x$ with no restriction on travel time. This can generally have many solutions. For example, in a confining potential like the oscillator (or in any bound state) a particle leaving $x'$ with some energy $E$ will hit any other point $x$ (within the turning points) an infinite number of times as it rattles back and forth. Each such orbit will have a different travel time and $U_{\cl}(x,x',E)$ will receive contributions from an infinite number of stationary points obeying Eq.~(16.2.20).
+
+In the present problem with no turning points, there will be just two solutions---call them $R$ and $L$---which are moving to the right or to the left. The right mover can go from $x'$ to $x$ if $x'<x$ and the left mover if $x'>x$.
+
+Let us proceed with our calculation bearing all this in mind, and start with
+\[U_{\cl}(x,x',E)=A'\sum_{R,L}e^{(i/\hbar)[S_{\cl}(x,x',t^*)+Et^*]}\]
+where $A'$ is a new constant. We now manipulate as follows bearing in mind that $E_{\cl}=E$ is conserved on the classical path:
+\begin{align*}
+S_{\cl}[x,x',t^*]&=\int_0^{t^*}(T-V)\,dt=\int_0^{t^*}2T\,dt-Et^*\\
+&=\int_0^{t^*}p(x(t))\frac{dx}{dt}\,dt-Et^*=\int_{x'}^xp(x'')\,dx''-Et^*\\
+&\equiv W[x,x',E]-Et^*\tag{16.2.21a}
+\end{align*}
+% Source PDF 461
+\origpage{442}%
+It follows that
+\begin{align*}
+U_{\cl}(x,x',E)&=A'\sum_{R,L}\exp\left[\frac i\hbar\int_{x'}^xp(x'')\,dx''\right]\\
+&=A'\sum_{R,L}\exp\left(\frac i\hbar W[x,x',E]\right)\tag{16.2.21b}
+\end{align*}
+If $x>x'$, the classical momentum has to be positive and we set $p(x)=\sqrt{2m(E-V(x))}$ whereas if $x<x'$ we make the other choice for the square root. Thus
+\begin{align*}
+U_{\cl}(x,x',E)&=\theta(x-x')A'\exp\left(\frac i\hbar\left[\int_{x'}^x\sqrt{2m(E-V(x''))}\,dx''\right]\right)\\
+&\quad+\theta(x'-x)A'\exp\left(-\frac i\hbar\left[\int_{x'}^x\sqrt{2m(E-V(x''))}\,dx''\right]\right)\tag{16.2.22}
+\end{align*}
+We now find
+\begin{align*}
+U_{\cl}(x,x',E)+U_{\cl}^*(x',x,E)&=A'\exp\left(\frac i\hbar\left[\int_{x'}^x\sqrt{2m(E-V(x''))}\,dx''\right]\right)\\
+&\quad+A'\exp\left(-\frac i\hbar\left[\int_{x'}^x\sqrt{2m(E-V(x''))}\,dx''\right]\right)\tag{16.2.23}
+\end{align*}
+Comparing this to Eq.~(16.2.19) we find
+\[\psi_{\pm\sqrt{2mE}}(x)\psi_{\pm\sqrt{2mE}}^*(x')\simeq\exp\left(\pm\frac i\hbar\left[\int_{x'}^x\sqrt{2m(E-V(x''))}\,dx''\right]\right)\]
+It is easily seen that this may be written as
+\[\psi_\pm(x)=\psi(x_0)\exp\left(\pm\frac i\hbar\left[\int_{x_0}^x\sqrt{2m(E-V(x''))}\,dx''\right]\right)\]
+
+Several comments are in order.
+
+First, if we want to get Eq.~(16.2.13), with the factor $p^{-1/2}$, we need to do a more accurate calculation. So far we have evaluated the functional integral and the ordinary $t$ integral by setting the integral equal to the value of the integrand at the stationary point, times some constant to represent the ``area'' around this point. To get Eq.~(16.2.13) we must approximate the integrands at the stationary point by Gaussians and do the Gaussian integrals. If you are interested in the details, consult one of the works in the Bibliography at the end of Chapter 21.
+
+Second, note that in going from $U(t)$ to $U(E)$, (at fixed $x',x$), we shifted our attention from paths with a fixed time to paths with a fixed energy. Since
+% Source PDF 462
+\origpage{443}%
+$E=-\partial S_{\cl}/\partial t$, one is trading $t$ for the derivative of $S_{\cl}$ with respect to $t$. This clearly requires a Legendre transformation, as explained in Section~2.5. It is clear from Eq.~(16.2.21a) that $W(E)$ is the Legendre transform in question. This idea is pursued further in Exercise (16.2.1).\ednote{Printed ``Exercise (16.2.21)'' in the original.}
+
+Finally, let us look at the combination $U(x,x',E)+U^*(x',x,E)$ we were led to in our attempt to filter out one energy. From our discussion of time reversal you should expect that the complex conjugated version of $U$ (with initial and final points exchanged) stands for the time-reversed propagator. If so, the integral of this combination over positive times is the integral of $U$ for all times. It is now clear that such an integration done on Eq.~(16.2.17) will indeed produce a factor $\delta(E-p^2/2m)$ which projects out states at the energy $E$. This point is pursued in Exercise (16.2.3).
+
+\exercise{16.2.1} Consider the function $W(E)$ introduced in Eq.~(16.2.21a).\ednote{Printed ``Eq.\ (16.2)'' in the original.} Since $-E$ is the $t$ derivative of $S(t)$, it follows that $W(E)$, must be the Legendre transform of $S$. In this case $t$ must emerge as the derivative of $W(E)$ with respect to $E$. Verify that differentiation of the formula
+\[W(E)=\int_{x'}^x\sqrt{2m(E-V(x''))}\,dx''\]
+gives the time $t$ taken to go from start to finish at this preassigned energy.
+\exend
+
+\exercise{16.2.2} Consider the free particle problem using the approach given above. Now that you know the wave functions explicitly, evaluate the integral in Eq.~(16.2.18b) by contour integration to obtain
+\[U(x,x',t)=\theta(x-x')e^{(i/\hbar)\sqrt{2mE}(x-x')}+\theta(x'-x)e^{(-i/\hbar)\sqrt{2mE}(x-x')}.\]
+In doing the contour integrals, ask in which half-plane you can close the contour for a given sign of $x-x'$. Compare the above result to the semiclassical result and make sure it all works out. Note that there is no need to form the combination $U(x,x',t)+U^*(x,x',t)$; we can calculate both the principal part and the delta function contributions explicitly because we know the $p$-dependence of the integrand explicitly. To see this more clearly, avoid the contour integral approach and use instead the formula for $(x\pm i\varepsilon)^{-1}$ given above. Evaluate the principal value integral and the contribution from the delta function and see how they add up to the result of contour integration. Although both routes are possible here, in the problem with $V\ne0$ contour integration is not possible since the $p$-dependence of the wave function in the complex $p$ plane is not known. The advantage of the $U+U^*$ approach is that it only refers to quantities on the real axis and at just one energy.
+\exend
+
+\exercise{16.2.3} Let us take a second look at our derivation. We worked quite hard to isolate the eigenfunctions at one energy: we formed the combination $U(x,x',z)+U^*(x,x',z)$ to get rid of the principal part and filter out the delta function. Now it is clear that if in Eq.~(16.2.18a) we could integrate in the range $-\infty\le t\le\infty$, we would get the $\delta$ function we want. What kept us from doing that was the fact the $U(t)$ was constructed to be used for $t>0$. However, if we use the time evolution operator $e^{-(i/\hbar)Ht}$ for negative times, it will simply tell us what the system was doing at earlier times, assuming the same Hamiltonian. Thus we can make sense of the operator for negative times as well and define a transform that extends over all times. This is true in classical mechanics as well. For instance, if a stone is thrown straight up from a tall building and we ask when it will be at ground level, we get two answers,
+% Source PDF 463
+\origpage{444}%
+one with negative $t$ corresponding to the extrapolation of the given initial conditions to earlier times. Verify that $U(x,x',z)+U^*(x,x',z)$ is indeed the transform of $U(t)$ for all times by seeing what happens to $\mel x{e^{-(i/\hbar)Ht}}{x'}$ under complex conjugation and the exchange $x\leftrightarrow x'$. Likewise, ask what happens to $U_{\cl}$ when we transform it for all times. Now you will find that no matter what the sign of $x-x'$ a single right moving trajectory can contribute---it is just that the time of the stationary point, $t^*$, will change sign with the sign of $x-x'$. (The same goes for a left moving trajectory.)
+\exend
+
+\subhead{Tunneling Amplitudes}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig16_01}
+  \caption{A typical barrier penetration problem. The particle has energy $E>0$, but is restrained by the barrier since $V_{\max}>E$. But there is an amplitude for it to tunnel through the barrier and escape to infinity as a free particle.}
+\end{figure}%
+The WKB formula can also be used to calculate tunneling amplitudes provided $\chi(x)=\{2m[V(x)-E]\}^{1/2}$ varies slowly. As an example, consider a particle trapped in a potential shown in Fig.~16.1. If its energy is positive, there exists some probability for it to penetrate the barrier and escape to infinity as a free particle. In the first approximation, the ratio of $\psi$ at the point of escape, $x_e$ and at the outer wall of the well, $x_0$, is
+\begin{align*}
+\psi(x_e)&=\psi(x_0)\exp\left(\frac i\hbar\int_{x_0}^{x_e}i\{2m[V(x)-E]\}^{1/2}\,dx\right)\tag{16.2.24}\\
+&\equiv\psi(x_0)e^{-\gamma/2}\tag{16.2.25}
+\end{align*}
+The mean lifetime of the particle inside the well may be estimated by the following semiclassical computation. Since the particle inside the well has a kinetic energy $T=E-V=E+V_0$, its velocity is $v=[2m(E+V_0)]^{1/2}/m$ and it bangs against the outer wall at a frequency $f=v/2x_0$. Upon collision, there is a probability of escape $e^{-\gamma}$. Consequently probability of escape in 1 second is
+\[R=\frac{[2m(E+V_0)]^{1/2}}{2mx_0}e^{-\gamma}\tag{16.2.26}\]
+The mean lifetime is then $\tau=1/R$.
+
+Note that just as a particle inside can tunnel out a particle with $E<V_{\max}$ can tunnel in from outside and get captured. A standard example of tunneling and capture is provided by $\alpha$ decay in which a nucleus emits an $\alpha$ particle.\fn{The $\alpha$ particle has two protons and two neutrons in it.} At short distances, the force between the $\alpha$ particle and the nucleus is attractive (the nuclear force beats the Coulomb repulsion), while at larger distances, the Coulomb repulsion
+% Source PDF 464
+\origpage{445}%
+dominates. The sum of the two potentials is roughly described by a potential of the type shown in Fig.~16.1, with $x$ playing the role of the radial coordinate. (The centrifugal barrier must be added onto the two potentials if the $\alpha$ particle comes out with nonzero orbital angular momentum.) Thus $\alpha$ particles with $E<V_{\max}$ can tunnel out from within, or get captured from without.
+
+\exercise{16.2.4} Alpha particles of kinetic energy 4.2 MeV come tunneling out of a nucleus of charge $Z=90$ (after emission). Assume that $V_0=0$, $x_0=10^{-12}$ cm, and $V(x)$ is just Coulombic for $x\ge x_0$. (See Fig.~16.1.) Estimate the mean lifetime. \{Hint: Show $\gamma=(8Ze^2/\hbar v)[\cos^{-1}y^{1/2}-y^{1/2}(1-y)^{1/2}]$, where $y=x_0/x_e$. Show that $y\ll1$ and use $\cos^{-1}y^{1/2}\simeq\frac12\pi-y^{1/2}$ before calculating numbers.\}
+\exend
+
+The derivation of the tunneling amplitude, Eq.~(16.2.24), is not straightforward in the path integral formalism due to the fact that there exists no classical path that can take the particle across the barrier. There is, however, such a path in the ``imaginary time'' formalism. This will be detailed in Chapter 21.
+
+\subhead{Bound States}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig16_02}
+  \caption{A typical bound state problem. The WKB approximation to the wave function works nicely except in the shaded bands near the classical turning points $x_1$ and $x_2$. To join $\psi_{\mathrm{II}}$ to $\psi_{\mathrm I}$ and $\psi_{\mathrm{III}}$, one solves the Schr\"odinger equation in these bands after approximating the potential by a linear function within each band.}
+\end{figure}%
+The WKB method can be applied to approximate bound state energies and wave functions. Consider a particle (Fig.~16.2) bound by a potential $V(x)$. In the figure, $x_1$ and $x_2$ are the classical turning points for the energy $E$. Let us see how the quantization of $E$ emerges in this formalism. We know that in the classically forbidden regions I and III, the wave function will be a damped exponential. For instance
+\[\psi_{\mathrm{III}}(x)\sim\frac1{\{2m[V(x)-E]\}^{1/2}}\exp\left(-\frac1\hbar\int^x\{2m[V(x')-E]\}^{1/2}\,dx'\right)\tag{16.2.27}\]
+% Source PDF 465
+\origpage{446}%
+In the classically allowed region II, it will be oscillating. We assume it is a real function\fn{Recall Theorem 16, Sec.~5.6.} with two free parameters $A$ and $B$:\ednote{In the original the upper limit of the integral in (16.2.28), and the argument of $V$ a few lines below, are printed $z$.}
+\[\psi_{\mathrm{II}}(x)=\frac A{[p(x)]^{1/2}}\cos\left[\frac1\hbar\int^xp(x')\,dx'+B\right]\tag{16.2.28}\]
+[The two real parameters $A$ and $B$ replace the one complex parameter $\psi(x_0)$ used previously.] Unfortunately, neither Eq.~(16.2.27) nor Eq.~(16.2.28) is applicable near the turning points. Formally this is because $[p(x)]^{-1/2}$ and $\{2m[V(x)-E]\}^{-1/2}$ blow up there. Physically it is because the wavelength tends to infinity there and the requirement that $V(x)$ varies little over a wavelength becomes impossible to meet. It is therefore impossible to match the approximate $\psi_{\mathrm I}$, $\psi_{\mathrm{II}}$, and $\psi_{\mathrm{III}}$ and thereby determine the allowed energies as one does in the simple examples with piecewise constant potentials. The problem is surmounted as follows. Near each turning point, we define a \emph{transition region} (shaded bands in the figure) inside which we solve the problem by going back to Schr\"odinger's equation. If $V(x)$ is slowly varying, it may be approximated by a linear function in these regions. For instance near $x_1$
+\begin{align*}
+V(x)&\simeq V(x_1)+V'\cdot(x-x_1)\\
+&=E+V'\cdot(x-x_1)\tag{16.2.29}
+\end{align*}
+The exact solutions with this $V(x)$ are then matched to the WKB solutions outside the shaded region, that is to say, to the damped exponentials on one side and the oscillating cosine on the other.
+
+The analysis\fn{The details are omitted.} near $x_1$ would yield the following function in region II:
+\[\psi_{\mathrm{II}}(x)=\frac A{[p(x)]^{1/2}}\cos\left[\frac1\hbar\int_{x_1}^xp(x')\,dx'-\frac\pi4\right]\tag{16.2.30}\]
+while the one near $x_2$ would yield
+\[\psi_{\mathrm{II}}(x)=\frac{A'}{[p(x)]^{1/2}}\cos\left[\frac1\hbar\int_{x_2}^xp(x')\,dx'+\frac\pi4\right]\tag{16.2.31}\]
+
+For the two solutions to coincide, $A$ and $A'$ must have the same magnitude and the difference in phase between the two cosines must be a multiple of $\pi$:
+\[\frac1\hbar\int_{x_1}^xp(x')\,dx'-\frac1\hbar\int_{x_2}^xp(x')\,dx'-\frac\pi2=n\pi,\qquad n=0,1,2,\ldots\]
+% Source PDF 466
+\origpage{447}%
+or
+\[\int_{x_1}^{x_2}p(x)\,dx=(n+\tfrac12)\pi\hbar\tag{16.2.32}\]
+or
+\[\oint p(x)\,dx=(n+\tfrac12)2\pi\hbar\tag{16.2.33}\]
+where $\oint$ denotes the integral over a full cycle, from $x_1$ to $x_2$ and back. If $n$ is even, $A=A'$, if odd $A=-A'$.
+
+Equation (16.2.32) expresses the quantization of energy since the integral and limits on the left-hand side are functions of energy and the other parameters such as particle mass.
+
+As an example, consider a particle in a linear potential $V(x)=k|x|$. The turning points are
+\[x_{1,2}=\mp E/k\tag{16.2.34}\]
+and the quantization condition is
+\[\int_{-E/k}^{E/k}[2m(E-k|x|)]^{1/2}\,dx=2\int_0^{E/k}[2m(E-kx)]^{1/2}\,dx=(n+\tfrac12)\hbar\pi\tag{16.2.35}\]
+The $n,k,m,\hbar$ dependence of $E$ can be found by a scaling argument. Let us define a variable $y$ by
+\[x=(E/k)y\tag{16.2.36}\]
+in terms of which we have
+\[2\int_0^1(2mE)^{1/2}(1-y)^{1/2}\left(\frac Ek\right)dy=(n+\tfrac12)\hbar\pi\]
+or
+\[E\propto(k)^{2/3}(m)^{-1/3}(n+\tfrac12)^{2/3}\hbar^{2/3}\tag{16.2.37}\]
+The constant of proportionality may be found by carrying out the $y$ integral. The result is
+\[E_n=\left[\frac{3k\hbar\pi}{4(2m)^{1/2}}\left(n+\frac12\right)\right]^{2/3}\tag{16.2.38}\]
+% Source PDF 467
+\origpage{448}%
+If the method is applied to the potential $V(x)=\lambda x^4$, we would get, by the scaling argument,
+\[E_n=\left[\frac{c\lambda^{1/4}\hbar}{m^{1/2}}\left(n+\frac12\right)\right]^{4/3}\tag{16.2.39}\]
+where $c$ is a constant that may be found by carrying out a dimensionless integral. If the WKB energy levels are compared to the actual ones (obtained either by analytic solution or by accurate numerical integration of Schr\"odinger's equation) we would find that the agreement is excellent for all but very small $n$. In the $\lambda x^4$ case, for example,
+\begin{gather*}
+\frac{E_0(\text{WKB})}{E_0(\text{numerical})}=0.716\\
+\frac{E_1(\text{WKB})}{E_1(\text{numerical})}=0.992
+\end{gather*}
+
+The agreement gets even better as we move up in $n$. Thus the WKB method complements the variational method, which works best for the lowest levels. The improved accuracy with increasing $n$ is reasonable in view of the fact that as we move up in energy, the transitional region near the turning points (where the approximation breaks down) plays a decreasingly important role.\fn{There are some exceptional cases, such as the harmonic oscillator, where the method gives the exact energies for all $n$.}
+
+What about the WKB wave functions? They too get better at large $n$, except of course near the turning points, where they blow up due to the $[p(x)]^{-1/2}$ factor. If, however, we actually solve the Schr\"odinger equation near the turning points after approximating the potential by a linear function, the blowup can be avoided and the agreement with the true eigenfunctions greatly enhanced.
+
+The WKB wave function has another feature that agrees with the exact answer: the wave function has $n$ nodes $(n=0,1,2,\ldots)$ in the $n$th level. We see this analytically from Eq.~(16.2.30) for $\psi_{\mathrm{II}}(x)$, and Eq.~(16.2.32) for the phase integral $(1/\hbar)\int_{x_1}^xp(x')\,dx'$. As $x$ goes from $x_1$ to $x_2$, the phase $\phi$ goes from $-\pi/4$ to $n\pi+\pi/4$ and $\cos(\phi)$ vanishes $n$ times. We can in fact understand the quantization rule, Eq.~(16.2.32), as follows. If we assume, in the first approximation, that $\psi$ must vanish in the classically forbidden region, it follows that it must undergo an integral number of half-cycles (half-wavelengths) in the interval $x_1\le x\le x_2$. This leads to the \emph{Bohr--Sommerfeld quantization rule}.
+\[\int_{x_1}^{x_2}p(x)\,dx=(n+1)\hbar\pi,\qquad n=0,1,2,\ldots\tag{16.2.40}\]
+But we know that $\psi$ doesn't vanish at the turning points and has an exponential tail in the classically forbidden region. Consequently the number of half-cycles completed \emph{between $x_1$ and $x_2$} is somewhat less than $n+1$. The connection procedure tells us that
+% Source PDF 468
+\origpage{449}%
+it is in fact $n+\frac12$ and hence the usual quantization rule, Eq.~(16.2.32). If, however, $\psi$ actually vanishes at $x_1$ and $x_2$ because the potential barrier there is infinite (as in the case of a particle in a box), Eq.~(16.2.40) [and not Eq.~(16.2.32)] is relevant.\fn{The assumption that $V(x)$ may be linearized near the turning point breaks down and this invalidates Eq.~(16.2.29).}\ednote{The second equation number is printed (16.3.32) in the original.} One can also consider an intermediate case where the barrier is infinite at one turning point and not at the other. In this case the quantization rule has an $(n+3/4)$ factor in it.
+
+The WKB method may also be applied in three dimensions to solve the radial equation in a rotationally invariant problem. In the $l=0$ state, there is no centrifugal barrier, and the WKB wave function has the form
+\[U(r)\sim\frac1{[p(r)]^{1/2}}\sin\left[\frac1\hbar\int_0^rp(r')\,dr'\right],\qquad p=\{2m[E-V(r)]\}^{1/2}\tag{16.2.41}\]
+where the lower limit in the phase integral is chosen to be 0, so that $U(0)=0$. The quantization condition, bearing in mind that the barrier at $r=0$ is infinite, is
+\[\int_0^{r_{\max}}p(r)\,dr=\left(n+\frac34\right)\hbar\pi,\qquad n=0,1,2,\ldots\tag{16.2.42}\]
+where $r_{\max}$ is the turning point. This formula is valid only if $V(r)$ is regular at the origin. If it blows up there, the constant we add to $n$ is not 3/4 but something else. Also if $l\ne0$, the centrifugal barrier will alter the behavior near $r=0$ and change both the wave function and this constant.
+
+\exercise{16.2.2*} In 1974 two new particles called the $\psi$ and $\psi'$ were discovered,\ednote{From here to the end of the chapter the exercise numbers 16.2.2, 16.2.3, and 16.2.4 occur for the second time in the original. They are kept as printed.} with rest energies 3.1 and 3.7 GeV, respectively (1 GeV $=10^9$ eV). These are believed to be nonrelativistic bound states of a ``charmed'' quark of mass $m=1.5\text{ GeV}/c^2$ (i.e., $mc^2=1.5$ GeV) and an antiquark of the same mass, in a linear potential $V(r)=V_0+kr$. By assuming that these are the $n=0$ and $n=1$ bound states of zero orbital angular momentum, calculate $V_0$ using the WKB formula. What do you predict for the rest mass of $\psi''$, the $n=2$ state? (The measured value is $\simeq4.2\text{ GeV}/c^2$.) [Hints: (1) Work with GeV instead of eV. (2) There is no need to determine $k$ explicitly.]
+\exend
+
+\exercise{16.2.3} Obtain Eq.~(16.2.39) for the $\lambda x^4$ potential by the scaling trick.
+\exend
+
+\exercise{16.2.4*} Find the allowed levels of the harmonic oscillator by the WKB method.
+\exend
+
+\exercise{16.2.5} Consider the $l=0$ radial equation for the Coulomb problem. Since $V(r)$ is singular at the turning point $r=0$, we can't use $(n+3/4)$.
+
+(1) Will the additive constant be more or less than 3/4?
+
+(2) By analyzing the exact equation near $r=0$, it can be shown that the constant equals 1. Using this constant show that the WKB energy levels agree with the exact results.
+\exend

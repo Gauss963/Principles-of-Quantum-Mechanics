@@ -1,0 +1,607 @@
+% Source PDF 422
+\chapter{Addition of Angular Momenta}
+\origpage{403}%
+
+\section{A Simple Example}
+
+Consider a system of two spin-1/2 particles (whose orbital degrees of freedom we ignore). If $\vect S_1$ and $\vect S_2$\fn{In terms of the operators $\vect S_1\up1$ and $\vect S_2\up2$ which act on the one-particle spaces, $\vect S_1=\vect S_1\up1\otimes I\up2$ and $\vect S_2=I\up1\otimes\vect S_2\up2$.} are their spin operators, the two-particle Hilbert space $\Vs_{1\otimes2}$ is spanned by the four vectors
+\[\ket{s_1m_1}\otimes\ket{s_2m_2}\equiv\ket{s_1m_1,s_2m_2}\tag{15.1.1}\]
+which obey
+\begin{gather*}
+S_i^2\ket{s_1m_1,s_2m_2}=\hbar^2s_i(s_i+1)\ket{s_1m_1,s_2m_2}\tag{15.1.2a}\\
+S_{iz}\ket{s_1m_1,s_2m_2}=\hbar m_i\ket{s_1m_1,s_2m_2}\qquad(i=1,2)\tag{15.1.2b}
+\end{gather*}
+Since $s_i=1/2$, and $m_i=\pm1/2$ has freedom only in sign, let us use the compact notation $\ket{++},\ket{+-},\ket{-+},\ket{--}$ to denote the states. For instance,\ednote{The last $m$ in the next equation is printed $m_1$ in the original.}
+\[\ket{+-}=\ket{s_1=1/2\,m_1=1/2,s_2=1/2\,m_2=-1/2}\tag{15.1.3}\]
+and so on. These four vectors form the \emph{product} basis. They represent states that have well-defined values for the magnitude and $z$ component of the individual spins.
+
+Suppose now that we choose not to look at the individual spins but the system as a whole. What are the possible values for the magnitude and $z$ component of the system spin, and what are the states that go with these values? This is a problem in \emph{addition of angular momenta}, which is the topic of this chapter.
+
+% Source PDF 423
+\origpage{404}%
+Consider the operator
+\[\vect S=\vect S_1+\vect S_2\tag{15.1.4}\]
+which we call the \emph{total angular momentum operator}. That $\vect S$ is indeed the total angular momentum operator is supported by (1) our intuition; (2) the fact that it is the generator of rotation for the product kets, i.e., rotations of the whole system; (3) the fact that it obeys the commutation rules expected of a generator of rotations, namely,
+\[[S_i,S_j]=\sum_ki\hbar\varepsilon_{ijk}S_k\tag{15.1.5}\]
+as may be readily verified. \emph{Our problem is to find the eigenvalues and eigenvectors of $S^2$ and $S_z$.} Consider first
+\[S_z=S_{1z}+S_{2z}\tag{15.1.6}\]
+which commutes with $S_1^2$, $S_2^2$, $S_{1z}$, and $S_{2z}$. We expect it to be diagonal in the product basis. This is readily verified:
+\[\begin{aligned}
+S_z\ket{++}&=(S_{1z}+S_{2z})\ket{++}=\left(\frac\hbar2+\frac\hbar2\right)\ket{++}\\
+S_z\ket{+-}&=0\ket{+-}\\
+S_z\ket{-+}&=0\ket{-+}\\
+S_z\ket{--}&=-\hbar\ket{--}
+\end{aligned}\tag{15.1.7}\]
+Thus the allowed values for the total $z$ component are $\hbar$, 0, and $-\hbar$.
+
+By the method of images (or any other method)
+\[S_z\tobasis{product}\hbar\,\begin{array}{@{}c@{}}\begin{matrix}\collabel{++}&\collabel{+-}&\collabel{-+}&\collabel{--}\end{matrix}\\\begin{bmatrix}1&0&0&0\\0&0&0&0\\0&0&0&0\\0&0&0&-1\end{bmatrix}\end{array}\tag{15.1.8}\]
+Note that the eigenvalue $s_z=0$ is twofold degenerate, and the eigenspace is spanned by the vectors $\ket{+-}$ and $\ket{-+}$. If we form some linear combination, $\alpha\ket{+-}+\beta\ket{-+}$, we still get an eigenstate with $s_z=0$, but this state will not have definite values for $S_{1z}$ and $S_{2z}$ (unless $\alpha$ or $\beta=0$).
+
+Consider next the operator
+\[S^2=(\vect S_1+\vect S_2)\cdot(\vect S_1+\vect S_2)=S_1^2+S_2^2+2\vect S_1\cdot\vect S_2\tag{15.1.9}\]
+% Source PDF 424
+\origpage{405}%
+Although $S^2$ commutes with $S_1^2$ and $S_2^2$, it does not commute with $S_{1z}$ and $S_{2z}$ because of the $\vect S_1\cdot\vect S_2$ term, which has $S_{1x}$, $S_{1y}$, etc.\ in it. By explicit computation,
+\[S^2\tobasis{product}\hbar^2\,\begin{array}{@{}c@{}}\begin{matrix}\collabel{++}&\collabel{+-}&\collabel{-+}&\collabel{--}\end{matrix}\\\begin{bmatrix}2&0&0&0\\0&1&1&0\\0&1&1&0\\0&0&0&2\end{bmatrix}\end{array}\tag{15.1.10}\]
+Thus we see that although $\ket{++}$ and $\ket{--}$ are eigenstates of $S^2$ $[s(s+1)=2]$, the states of zero $S_z$, namely, $\ket{+-}$ and $\ket{-+}$, are not. However, the following linear combinations are:
+\[\begin{aligned}
+&\frac{\ket{+-}+\ket{-+}}{2^{1/2}}\qquad(s=1)\\
+&\frac{\ket{+-}-\ket{-+}}{2^{1/2}}\qquad(s=0)
+\end{aligned}\tag{15.1.11}\]
+
+\exercise{15.1.1*} Derive Eqs.~(15.1.10) and (15.1.11). It might help to use
+\[\vect S_1\cdot\vect S_2=S_{1z}S_{2z}+\tfrac12(S_{1+}S_{2-}+S_{1-}S_{2+})\tag{15.1.12}\]
+\exend
+
+This completes the solution to the problem we undertook. The allowed values for total spin are $s=1$ and 0, while the allowed values of $s_z$ are $\hbar$, 0, and $-\hbar$. The corresponding eigenstates in the product basis are
+\[\begin{aligned}
+\ket{s=1\,m=1,\;s_1=1/2\,s_2=1/2}&=\ket{++}\\
+\ket{s=1\,m=0,\;s_1=1/2\,s_2=1/2}&=2^{-1/2}[\ket{+-}+\ket{-+}]\\
+\ket{s=1\,m=-1,\;s_1=1/2\,s_2=1/2}&=\ket{--}\\
+\ket{s=0\,m=0,\;s_1=1/2\,s_2=1/2}&=2^{-1/2}[\ket{+-}-\ket{-+}]
+\end{aligned}\tag{15.1.13}\]
+These vectors represent states with well-defined total angular momentum; they form the \emph{total-s basis}. The three spin-1 states are called \emph{triplets} and the solitary spin-0 state is called the \emph{singlet}. The problem of adding angular momenta is essentially a change of basis, from one that diagonalizes $(S_1^2,S_2^2,S_{1z},S_{2z})$ to one that diagonalizes $(S^2,S_z,S_1^2,S_2^2)$. We can describe our findings symbolically as
+\[1/2\otimes1/2=1\oplus0\tag{15.1.14}\]
+which means that the direct product of two spin-1/2 Hilbert spaces is a direct sum of a spin-1 space and a spin-0 space. The way the dimensionalities work out in
+% Source PDF 425
+\origpage{406}%
+Eq.~(15.1.14) is as follows:
+\[\begin{aligned}
+&\text{left-hand side:}&&(2s_1+1)(2s_2+1)=(2\times1/2+1)(2\times1/2+1)=4\\
+&\text{right-hand side:}&&\sum_{s=0}^1(2s+1)=1+3=4
+\end{aligned}\tag{15.1.15}\]
+The decomposition of the direct product space into a sum over spaces with well-defined total spin can also be viewed this way. The rotation operators for the entire system will be $4\times4$ matrices in the product basis. These matrices are, however, reducible: by changing to the total-$s$ basis, they may be block diagonalized into a $3\times3$ block (spin-1 sector) and a $1\times1$ block (spin-0 sector). The total-$s$ basis is, however, irreducible; we cannot further subdivide the spin-1 space into parts that do not mix under rotations.
+
+The total-$s$ states have another property: they have definite symmetry under the exchange of the two particles. The triplets are symmetric and the singlet is antisymmetric. Now, the state vector for two identical spin-1/2 particles must be antisymmetric under the exchange of particle labels, i.e., under the exchange of their spin \emph{and} orbital degrees of freedom. We already know that if $\Omega$ is some orbital operator (built out of coordinates and momenta), then
+\[\ket{\omega_1\omega_2,S}=2^{-1/2}[\ket{\omega_1\omega_2}+\ket{\omega_2\omega_1}]\]
+and
+\[\ket{\omega_1\omega_2,A}=2^{-1/2}[\ket{\omega_1\omega_2}-\ket{\omega_2\omega_1}]\]
+are symmetric and antisymmetric, respectively, under the exchange of the orbital variable. To form the complete state vector, we simply multiply orbital and spin states of \emph{opposite} symmetry:
+\[\ket{\omega_1m_1,\omega_2m_2,A}=\begin{cases}
+\ket{\omega_1\omega_2,S}\otimes\dfrac{\ket{+-}-\ket{-+}}{2^{1/2}}\\[10pt]
+\ket{\omega_1\omega_2,A}\otimes\begin{cases}\ket{++}\\\dfrac{\ket{+-}+\ket{-+}}{2^{1/2}}\\\ket{--}\end{cases}
+\end{cases}\tag{15.1.16}\]
+These vectors provide a complete basis for the Hilbert space of two identical spin-1/2 particles. As an example, consider the ground state of the He atom, which has two electrons. In connection with the periodic table it was said that in this state of lowest energy, both electrons are in the lowest orbital state $\ket{n=1,l=0,m=0}$\fn{If we neglect interelectron forces, the states allowed to the electrons are hydrogenlike, in that they are labeled $\ket{n,l,m}$. But the energies and wave functions are obtained upon making the replacement $e^2\to Ze^2=2e^2$.} and
+% Source PDF 426
+\origpage{407}%
+have opposite spins. We can sharpen that statement now. The orbital part of the ground-state ket is just the direct product,
+\[\ket{\psi_o}=\ket{100}\otimes\ket{100}\tag{15.1.17}\]
+which is already symmetric. So the spin part must be
+\[\ket{\chi_s}=2^{-1/2}(\ket{+-}-\ket{-+})\tag{15.1.18}\]
+and so
+\[\ket{\psi_{\text{ground}}}=\ket{\psi_o}\otimes\ket{\chi_s}\tag{15.1.19}\]
+In this state, both the orbital and spin angular momenta are zero.
+
+Let us now return to the problem of just the two spins (and no orbital coordinates). Now that we have two bases, which one should we use? The answer depends on the Hamiltonian. For instance, if the two spins only interact with an external field $\vect B=B_0\vect k$,
+\[H=-(\gamma_1\vect S_1+\gamma_2\vect S_2)\cdot\vect B=-B_0(\gamma_1S_{1z}+\gamma_2S_{2z})\tag{15.1.20}\]
+the product basis, which diagonalizes $S_{1z}$ and $S_{2z}$ is the obvious choice. (If, however, $\gamma_1=\gamma_2$, then $H\propto S_z$, and we can use the total-$s$ basis as well.) On the other hand, if the spins are mutually interacting and, say,
+\[H=A\vect S_1\cdot\vect S_2=\tfrac12A(S^2-S_1^2-S_2^2)\tag{15.1.21}\]
+the total-$s$ basis diagonalizes $H$.
+
+\exercise{15.1.2*} In addition to the Coulomb interaction, there exists another, called the \emph{hyperfine interaction}, between the electron and proton in the hydrogen atom. The Hamiltonian describing this interaction, which is due to the magnetic moments of the two particles is,
+\[H_{hf}=A\vect S_1\cdot\vect S_2\qquad(A>0)\tag{15.1.22}\]
+(This formula assumes the orbital state of the electron is $\ket{1,0,0}$.) The total Hamiltonian is thus the Coulomb Hamiltonian plus $H_{hf}$.
+
+(1) Show that $H_{hf}$ splits the ground state into two levels:
+\[\begin{aligned}
+E_+&=-\Ry+\frac{\hbar^2A}4\\
+E_-&=-\Ry-\frac{3\hbar^2A}4
+\end{aligned}\tag{15.1.23}\]
+and that corresponding states are triplets and singlet, respectively.
+% Source PDF 427
+\origpage{408}%
+
+(2) Try to estimate the frequency of the emitted radiation as the atom jumps from the triplet to the singlet. To do so, you may assume that the electron and proton are two dipoles $\mu_e$ and $\mu_p$ separated by a distance $a_0$, with an interaction energy of the order\fn{The description here is oversimplified; both $\Ham_{hf}$ and $H_{hf}$ are rather tricky to derive. Our aim is just to estimate $|A|$ and not to get into its precise origin.}
+\[\Ham_{hf}\cong\frac{\mu_e\cdot\mu_p}{a_0^3}\]
+Show that this implies that the constant in Eq.~(15.1.22) is
+\[A\sim\frac{2e}{2mc}\frac{(5.6)e}{2Mc}\frac1{a_0^3}\]
+(where 5.6 is the $g$ factor for the proton), and that
+\[\Delta E=E_+-E_-=A\hbar^2\]
+is a correction of order $(m/M)\alpha^2$ relative to the ground-state energy. Estimate that the frequency of emitted radiation is a few tens of centimeters, using the mnemonics from Chapter 13. The measured value is 21.4 cm. This radiation, called the \emph{21-cm line}, is a way to detect hydrogen in other parts of the universe.
+
+(3) Estimate the probability ratio $P(\text{triplet})/P(\text{singlet})$ of hydrogen atoms in thermal equilibrium at room temperature.
+\exend
+
+\section{The General Problem}
+
+Consider now the general problem of adding two angular momenta $\vect J_1$ and $\vect J_2$. What are the eigenvalues and eigenkets of $J^2$ and $J_z$, where $\vect J=\vect J_1+\vect J_2$? One way to find out is to mimic the last section: construct the $(2j_1+1)\cdot(2j_2+1)$-dimensional matrices $J^2$ and $J_z$ and diagonalize them. Now, $J_z$ will be diagonal in the product basis itself, for
+\[J_z\ket{j_1m_1,j_2m_2}=\hbar(m_1+m_2)\ket{j_1m_1,j_2m_2}\tag{15.2.1}\]
+It will be a degenerate operator, for there are many ways to build up a total $m=m_1+m_2$, except when $m=\pm(j_1+j_2)$ when both angular momenta have maximal projections up/down the $z$ axis. For instance, if $m=j_1+j_2-2$, there are three product kets: $(m_1=j_1,m_2=j_2-2)$, $(m_1=j_1-1,m_2=j_2-1)$, and $(m_1=j_1-2,m_2=j_2)$. In each of the degenerate eigenspaces of $J_z$, we must choose a basis that diagonalizes $J^2$ (and undiagonalizes $J_{1z}$ and $J_{2z}$). We can do this by constructing the matrix $J^2$ and then diagonalizing it. But this can be a tedious business. (If you have done Exercise 15.1.1 you will know that the construction of $S^2$ is quite tedious even in this four-dimensional case.) There is, however, a more efficient alternative to be described now.
+
+As a first step, we need to know the allowed values for $j$. Our intuition and our experience from the last section suggest that $j$ can take on values $j_1+j_2$,
+% Source PDF 428
+\origpage{409}%
+$j_1+j_2-1,\ldots,j_1-j_2$ (assuming $j_1\ge j_2$).\fn{There is no loss of generality, for we can always call the larger one $j_1$.} Let us check this. The number of product kets is $(2j_1+1)\cdot(2j_2+1)$. This must equal the number of total-$j$ kets. According to our conjecture, this number is
+\[\sum_{j=j_1-j_2}^{j_1+j_2}(2j+1)=\sum_{j=0}^{j_1+j_2}(2j+1)-\sum_{j=0}^{j_1-j_2-1}(2j+1)=(2j_1+1)(2j_2+1)\tag{15.2.2}\]
+using the formula
+\[\sum_{n=0}^Nn=\frac{N(N+1)}2\]
+We take this to be proof of our conjecture:
+\[j_1\otimes j_2=(j_1+j_2)\oplus(j_1+j_2-1)\oplus\cdots\oplus(j_1-j_2)\tag{15.2.3}\]
+In other words, the total-$j$ kets are
+\[\ket{jm,j_1j_2}\quad\text{with}\quad j_1+j_2\ge j\ge j_1-j_2,\qquad j\ge m\ge-j\tag{15.2.4}\]
+Let us write them in the form of an array:
+\[\begin{array}{@{}r|l@{\quad}l@{\quad}c@{\quad}l@{}}
+\multicolumn{1}{r}{}&\multicolumn{4}{l}{\xrightarrow{\;\;j\;\;}}\\[-3pt]
+m&j_1+j_2&j_1+j_2-1&\cdots&j_1-j_2\\
+\downarrow&\ket{j_1+j_2,j_1+j_2}\\
+&\ket{j_1+j_2,j_1+j_2-1}&\ket{j_1+j_2-1,j_1+j_2-1}\\
+&\ket{j_1+j_2,j_1+j_2-2}&\ket{j_1+j_2-1,j_1+j_2-2}&&\ket{j_1-j_2,j_1-j_2}\\
+&\qquad\vdots&\qquad\vdots&\cdots&\qquad\vdots\\
+&\ket{j_1+j_2,-(j_1+j_2-2)}&\ket{j_1+j_2-1,-(j_1+j_2-2)}&&\ket{j_1-j_2,-(j_1-j_2)}\\
+&\ket{j_1+j_2,-(j_1+j_2-1)}&\ket{j_1+j_2-1,-(j_1+j_2-1)}\\
+&\ket{j_1+j_2,-(j_1+j_2)}
+\end{array}\tag{15.2.5}\]
+(Note that the labels $j_1j_2$ are suppressed on the total-$j$ kets. We shall do so frequently to simplify the notation.)
+
+Our problem is to express each of these kets as a linear combination of product kets. To get an idea of how one goes about doing this, let us consider the problem
+% Source PDF 429
+\origpage{410}%
+solved in the last section ($j_1=j_2=1/2$). In this case the states are
+\[\begin{array}{@{}r|l@{\qquad}l@{}}
+\multicolumn{1}{r}{}&\multicolumn{2}{l}{\xrightarrow{\;\;j\;\;}}\\[-3pt]
+m&1&0\\
+\downarrow&\ket{1,1}\\
+&\ket{1,0}&\ket{0,0}\\
+&\ket{1,-1}
+\end{array}\]
+Consider the \emph{top state} in the first column, $\ket{1,1}$, which has the largest possible $z$ component. There is only one product state with the right value of $m$, namely, both spins up. So by inspection,
+\[\ket{1,1}=\ket{++}\]
+We can multiply the right-hand side by a phase factor, but we follow the convention, called the \emph{Condon--Shortley convention}, in which the coefficient of this top state is chosen to be unity. Consider next the state below this one, namely, $\ket{1,0}$. There are two product states with $m=0$, namely, $\ket{+-}$ and $\ket{-+}$; and $\ket{1,0}$ must be a linear combination of these. We find the combination as follows. We know that\fn{Recall $J_\pm\ket{j,m}=\hbar[(j\mp m)(j\pm m+1)]^{1/2}\ket{j,m\pm1}$.}
+\[S_-\ket{1,1}=2^{1/2}\hbar\ket{1,0}\]
+so that
+\[\ket{1,0}=\frac1{2^{1/2}\hbar}S_-\ket{1,1}\]
+But we do not want $\ket{1,0}$ in terms of $\ket{1,1}$, we want it in terms of the product kets.\ednote{The ``not'' is missing in the original.} So we rewrite the right-hand side as
+\[=\frac1{2^{1/2}\hbar}(S_{1-}+S_{2-})\ket{++}=\frac1{2^{1/2}\hbar}(\hbar\ket{-+}+\hbar\ket{+-})\]
+so that
+\[\ket{1,0}=2^{-1/2}(\ket{+-}+\ket{-+})\]
+in accordance with our earlier result.
+
+The next state $\ket{1,-1}$ can be obtained by lowering this one more step in the above sense, or more simply by noting that there is only one ket with $m$ maximally negative, namely, $\ket{--}$. So
+\[\ket{1,-1}=\ket{--}\]
+Our phase convention is such that this is what you would get if you lowered $\ket{1,0}$.
+
+% Source PDF 430
+\origpage{411}%
+This takes care of the $j=1$ states. Consider next $j=0$. The state $\ket{0,0}$ has $m=0$ and is also a linear combination of $\ket{+-}$ and $\ket{-+}$. We find the combination using two constraints: (1) The combination must be orthogonal to the one that forms the other state with $m=0$, namely, $\ket{1,0}$ and have real coefficients.\fn{This is a matter of convention.} (2) The combination is normalized to unity. If we call the combination $\alpha\ket{+-}+\beta\ket{-+}$, these constraints tell us that
+\begin{gather*}
+\alpha+\beta=0\\
+\alpha^2+\beta^2=1
+\end{gather*}
+It follows that
+\[\ket{0,0}=2^{-1/2}(\ket{+-}-\ket{-+})\]
+Note that we could still have multiplied the state by $(-1)$. Our convention is as follows: in each column in Eq.~(15.2.5) the top state is given the overall sign which makes the coefficient of the product ket with $m_1=j_1$ positive.
+
+Let us now turn to the general problem, Eq.~(15.2.5). Once again the top state in the first column, with $m$ equal to its maximum value of $j_1+j_2$, can be built out of only one product ket, the one in which both angular momenta take on maximum possible projections along the $z$ axis:
+\[\ket{j_1+j_2,j_1+j_2}=\ket{j_1j_1,j_2j_2}\tag{15.2.6}\]
+The other $m$ states at this value of $j$ are obtained by lowering. Let us consider going down just one step. Since
+\[J_-\ket{j_1+j_2,j_1+j_2}=\hbar[2(j_1+j_2)]^{1/2}\ket{j_1+j_2,j_1+j_2-1}\]
+we have, as in the spin-$(1/2\otimes1/2)$ problem
+\begin{align*}
+&\ket{j_1+j_2,j_1+j_2-1}\\
+&\quad=\frac1{[2(j_1+j_2)]^{1/2}\hbar}\cdot(J_{1-}+J_{2-})\ket{j_1j_1,j_2j_2}\\
+&\quad=\frac1{[2(j_1+j_2)]^{1/2}\hbar}[\hbar(2j_1)^{1/2}\ket{j_1(j_1-1),j_2j_2}+\hbar(2j_2)^{1/2}\ket{j_1j_1,j_2(j_2-1)}]\\
+&\quad=\left(\frac{j_1}{j_1+j_2}\right)^{1/2}\ket{j_1(j_1-1),j_2j_2}+\left(\frac{j_2}{j_1+j_2}\right)^{1/2}\ket{j_1j_1,j_2(j_2-1)}\tag{15.2.7}
+\end{align*}
+Proceeding in this manner we can get to the bottom state in the first column.\fn{In practice one goes only to $m=0$. The states of negative $m$ can be found using special properties of the expansion, to be discussed shortly.}
+
+Now for the top state in the second column. Since it has $m=j_1+j_2-1$, there are two product kets that are eligible to enter the linear combination; they are
+% Source PDF 431
+\origpage{412}%
+$\ket{j_1j_1,j_2(j_2-1)}$ and $\ket{j_1(j_1-1),j_2j_2}$. The combination must be normalized to unity, be orthogonal to the other state formed out of these kets, namely, $\ket{j_1+j_2,j_1+j_2-1}$ [see Eq.~(15.2.7)], and by convention have real coefficients. The answer is, by inspection,
+\begin{align*}
+\ket{j_1+j_2-1,j_1+j_2-1}&=\left(\frac{j_1}{j_1+j_2}\right)^{1/2}\ket{j_1j_1,j_2(j_2-1)}\\
+&\quad-\left(\frac{j_2}{j_1+j_2}\right)^{1/2}\ket{j_1(j_1-1),j_2j_2}\tag{15.2.8}
+\end{align*}
+The overall sign is fixed by requirement that the coefficient of the product ket with $m_1=j_1$ be positive. Given the top state, the rest of the second column may be obtained by lowering. Let us go just one more column. The top state in the third column, $\ket{j_1+j_2-2,j_1+j_2-2}$, can be a superposition of three product kets. The three (real) coefficients are determined by these three requirements: orthogonality to the two preceding total-$j$ kets of the same $m$, and unit normalization. It is clear that there are always enough constraints to determine the top states of each column, and once the top states are known, the rest follow by lowering.
+
+\exercise{15.2.1} (1) Verify that $\ket{j_1j_1,j_2j_2}$ is indeed a state of $j=j_1+j_2$ by letting $J^2=J_1^2+J_2^2+2J_{1z}J_{2z}+J_{1+}J_{2-}+J_{1-}J_{2+}$ act on it.
+
+(2) (optional) Verify that the right-hand side of Eq.~(15.2.8) indeed has angular momentum $j=j_1+j_2-1$.
+\exend
+
+\subhead{Clebsch--Gordan (CG) Coefficients}
+
+The completeness of the product kets allows us to write the total-$j$ kets as
+\[\ket{jm,j_1j_2}=\mathop{\sum\sum}_{m_1,m_2}\ket{j_1m_1,j_2m_2}\braket{j_1m_1,j_2m_2}{jm,j_1j_2}\]
+The coefficients of the expansion
+\[\braket{j_1m_1,j_2m_2}{jm,j_1j_2}\equiv\braket{j_1m_1,j_2m_2}{jm}\]
+are called \emph{Clebsch--Gordan coefficients} or \emph{vector addition coefficients}. (Since the labels $j_1j_2$ appear in the bra, we suppress them in the ket.) Here are some properties of these coefficients:
+\[(1)\quad\braket{j_1m_1,j_2m_2}{jm}\ne0\quad\text{only if}\quad j_1-j_2\le j\le j_1+j_2\tag{15.2.9}\]
+(This is called the \emph{triangle inequality}, for geometrically it means that we must be able to form a triangle with sides $j_1$, $j_2$, and $j$).
+\[(2)\quad\braket{j_1m_1,j_2m_2}{jm}\ne0\quad\text{only if}\quad m_1+m_2=m\tag{15.2.10}\]
+
+(3) they are real (conventional)
+% Source PDF 432
+\origpage{413}%
+
+(4) $\braket{j_1j_1,j_2(j-j_1)}{jj}$ is positive (conventional)
+
+(This condition fixes the overall sign in the expansion of each top state and was invoked in the preceding discussion.)
+\[(5)\quad\braket{j_1m_1,j_2m_2}{jm}=(-1)^{j_1+j_2-j}\braket{j_1(-m_1),j_2(-m_2)}{j(-m)}\tag{15.2.11}\]
+This relation halves the work we have to do: we start at the top state and work our way down to $m=0$ (or 1/2 if $j$ is half-integral). The coefficients for the negative $m$ states are then determined by this relation.
+
+\exercise{15.2.2*} Find the CG coefficients of
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\frac12\otimes1=\frac32\oplus\frac12$
+\item $1\otimes1=2\oplus1\oplus0$
+\end{enumerate}
+\exend
+
+\exercise{15.2.3} Argue that $\frac12\otimes\frac12\otimes\frac12=\frac32\oplus\frac12\oplus\frac12$.
+\exend
+
+If we assemble the CG coefficients into a matrix, we find it is orthogonal (real and unitary). This follows from the fact that it relates one orthonormal basis to another. If we invert the matrix, we can write the product kets in terms of total-$j$ kets. The coefficients in this expansion are also CG coefficients:
+\[\braket{jm}{j_1m_1,j_2m_2}=\braket{j_1m_1,j_2m_2}{jm}^*=\braket{j_1m_1,j_2m_2}{jm}\]
+because the CG coefficients are real. As an example, consider the $\frac12\otimes\frac12$ problem. There we have
+\[\begin{array}{@{}c@{}}\ket{jm}\\\begin{bmatrix}\ket{1,1}\\\ket{1,0}\\\ket{1,-1}\\\ket{0,0}\end{bmatrix}\end{array}=\begin{array}{@{}c@{}}\\\begin{bmatrix}1&0&0&0\\0&1/2^{1/2}&1/2^{1/2}&0\\0&0&0&1\\0&1/2^{1/2}&-1/2^{1/2}&0\end{bmatrix}\end{array}\begin{array}{@{}c@{}}\ket{m_1m_2}\\\begin{bmatrix}\ket{++}\\\ket{+-}\\\ket{-+}\\\ket{--}\end{bmatrix}\end{array}\]
+(Notice that the columns contain not the components of vectors, but the basis vectors themselves.) We can invert this relation to get
+\[\begin{bmatrix}\ket{++}\\\ket{+-}\\\ket{-+}\\\ket{--}\end{bmatrix}=\begin{bmatrix}1&0&0&0\\0&1/2^{1/2}&0&1/2^{1/2}\\0&1/2^{1/2}&0&-1/2^{1/2}\\0&0&1&0\end{bmatrix}\begin{bmatrix}\ket{1,1}\\\ket{1,0}\\\ket{1,-1}\\\ket{0,0}\end{bmatrix}\]
+% Source PDF 433
+\origpage{414}%
+Thus we can write
+\[\ket{+-}=2^{-1/2}(\ket{1,0}+\ket{0,0})\]
+etc. In practice one uses CG coefficients to go both ways, from the product to the total-$j$ basis and vice versa.
+
+\subhead{Addition of \texorpdfstring{$\vect L$}{L} and \texorpdfstring{$\vect S$}{S}}
+
+Consider an electron bound to a proton in a state of orbital angular momentum $l$. Since the electron has spin 1/2, its total angular momentum $\vect J=\vect L+\vect S$ can have values of $j=l\pm1/2$. We wish to express the total-$j$ states in terms of product states $\ket{lm_o,sm_s}$.\fn{Here, $m_o$, $m_s$, and $m$ stand for orbital, spin, and total projections along the $z$ axis.} Since $m_s=\pm1/2$, at each $m$ there will be at the most two eligible product kets.\fn{It might help to construct the table as in Eq.~(15.2.5). It will contain just two columns, one for $j=l+1/2$ and one for $j=l-1/2$.} Let
+\begin{gather*}
+\ket{j=l+1/2,m}=\alpha\ket{l,m-1/2;1/2,1/2}+\beta\ket{l,m+1/2;1/2,-1/2}\tag{15.2.12}\\
+\ket{j=l-1/2,m}=\alpha'\ket{l,m-1/2;1/2,1/2}+\beta'\ket{l,m+1/2;1/2,-1/2}\tag{15.2.13}
+\end{gather*}
+The requirement that these states be orthonormal tells us that
+\begin{gather*}
+\alpha^2+\beta^2=1\tag{15.2.14}\\
+\alpha'^2+\beta'^2=1\tag{15.2.15}\\
+\alpha\alpha'+\beta\beta'=0\tag{15.2.16}
+\end{gather*}
+So we only need one more constraint, say the ratio $\alpha/\beta$. We find it by demanding that
+\[J^2\ket{j=l+1/2,m}=\hbar^2(l+1/2)(l+3/2)\ket{j=l+1/2,m}\tag{15.2.17}\]
+Writing
+\[J^2=L^2+S^2+2L_zS_z+L_-S_++L_+S_-\tag{15.2.18}\]
+we can deduce that
+\[\frac\beta\alpha=\left(\frac{l+1/2-m}{l+1/2+m}\right)^{1/2}\tag{15.2.19}\]
+% Source PDF 434
+\origpage{415}%
+Given this, and our convention for the overall sign,
+\begin{align*}
+\ket{j=l\pm1/2,m}&=\frac1{(2l+1)^{1/2}}[\pm(l+1/2\pm m)^{1/2}\ket{l,m-1/2;1/2,1/2}\\
+&\quad+(l+1/2\mp m)^{1/2}\ket{l,m+1/2;1/2,-1/2}]\tag{15.2.20}
+\end{align*}
+[Notice that if $j=l+1/2$, $m=\pm(l+1/2)$; only one term survives with unit coefficient.] If the Hamiltonian contains just the Coulomb interaction, or, in addition, an interaction with a weak constant magnetic field, the product basis is adequate. The total-$j$ basis will come in handy when we study the spin--orbit interaction [which involves the operator $\vect L\cdot\vect S=\frac12(J^2-L^2-S^2)$] in Chapter 17.
+
+\exercise{15.2.4} Derive Eqs.~(15.2.19) and (15.2.20).
+\exend
+
+\exercise{15.2.5*} (1) Show that $\Pj_1=\frac34I+(\vect S_1\cdot\vect S_2)/\hbar^2$ and $\Pj_0=\frac34I-(\vect S_1\cdot\vect S_2)/\hbar^2$ are projection operators, i.e., obey $\Pj_i\Pj_j=\delta_{ij}\Pj_j$ [use Eq.~(14.3.39)].\ednote{$\Pj_0$ is kept as printed. Since $\vect S_1\cdot\vect S_2$ equals $-\frac34\hbar^2$ in the singlet and $\frac14\hbar^2$ in the triplet, the coefficient of $I$ in $\Pj_0$ should be $\frac14$.}
+
+(2) Show that these project into the spin-1 and spin-0 spaces in $\frac12\otimes\frac12=1\oplus0$.
+\exend
+
+\exercise{15.2.6} Construct the projection operators $\Pj_\pm$ for the $j=l\pm1/2$ subspaces in the addition $\vect L+\vect S=\vect J$.
+\exend
+
+\exercise{15.2.7} Show that when we add $j_1$ to $j_1$, the states with $j=2j_1$ are symmetric. Show that the states with $j=2j_1-1$ are antisymmetric.\ednote{Printed $j=2j_1=1$ in the original.} (Argue for the symmetry of the top states and show that lowering does not change symmetry.) This pattern of alternating symmetry continues as $j$ decreases, but is harder to prove.
+\exend
+
+\subhead{The Modified Spectroscopic Notation}
+
+In the absence of spin, it is sufficient to use a single letter such as $s,p,d,\ldots$ to denote the (orbital) angular momentum of a particle. In the presence of spin one changes the notation as follows:
+\begin{enumerate}[label=(\arabic*)]
+\item Use capital letters $S,P,D,\ldots$ (let us call a typical letter $L$), to indicate the value of the orbital angular momentum.
+\item Append a \emph{sub}script $J$ to the right of $L$ to indicate the $j$ value.
+\item Append a \emph{super}script $2S+1$ to the left of $L$ to indicate the multiplicity due to spin projections.
+\end{enumerate}
+
+Thus, for example
+\[{}^{2S+1}L_J={}^2P_{3/2}\]
+denotes a state with $l=1$, $s=1/2$, $j=3/2$. For a single electron the $2S+1$ label is redundant and always equals 2. For a multielectron system, $S$ and $L$ stand
+% Source PDF 435
+\origpage{416}%
+for total spin and total orbital angular momentum, and $J$ for their sum. Thus in the ground state of He,
+\[{}^{2S+1}L_J={}^1S_0\]
+
+\section{Irreducible Tensor Operators}
+
+We have already discussed scalar and vector operators. A scalar operator $S$ transforms like a scalar under rotations, i.e., remains invariant:
+\[S\to S'=U^\dagger[R]SU[R]=S\tag{15.3.1}\]
+By considering arbitrary infinitesimal rotations we may deduce that
+\[[J_i,S]=0\]
+or in a form that will be used later
+\[\begin{aligned}
+[J_\pm,S]&=0\\
+[J_z,S]&=0
+\end{aligned}\tag{15.3.2}\]
+Examples of $S$ are rotationally invariant Hamiltonians such as the Coulomb or isotropic oscillator Hamiltonian. A vector operator $\vect V$ was defined as a collection of three operators $(V_x,V_y,V_z)$ which transform as the components of a vector in $\Vs^3(R)$:
+\[V_i\to V_i'=U^\dagger[R]V_iU[R]=\sum_jR_{ij}V_j\tag{15.3.3}\]
+where $R$ is the usual $3\times3$ rotation matrix. By considering infinitesimal rotations, we may deduce that [Eq.~(12.4.14)]:
+\[[V_i,J_j]=i\hbar\sum_k\varepsilon_{ijk}V_k\tag{15.3.4}\]
+Let us rewrite Eq.~(15.3.3) in an equivalent form. Replace $R$ by $R^{-1}=R^T$ everywhere to get
+\[U[R]V_iU^\dagger[R]=\sum_jR_{ji}V_j\tag{15.3.5}\]
+Notice that we are summing now over the first index of $R$. This seems peculiar, for we are accustomed to the likes of Eq.~(15.3.3) where the sum is over the second index. The relation of Eq.~(15.3.3) to Eq.~(15.3.5) is the following. Let $\ket1$, $\ket2$, and $\ket3$ be basis kets in $\Vs^3(R)$ and $R$ a rotation operator on it. If $\ket V$ is some vector
+% Source PDF 436
+\origpage{417}%
+with components $v_i=\braket iV$, its rotated version $\ket{V'}=R\ket V$ has components
+\[v_i'=\mel iRV=\sum_j\mel iRj\braket jV=\sum_jR_{ij}v_j\tag{15.3.6}\]
+If instead we ask what $R$ does to the basis, we find $\ket i\to\ket{i'}=R\ket i$ where
+\[\ket{i'}=R\ket i=\sum_j\ket j\mel jRi=\sum_jR_{ji}\ket j\tag{15.3.7}\]
+Since $R_{ji}=(R^{-1})_{ij}$, we see that vector components and the basis vectors transform in ``opposite'' ways. Equation (15.3.3) defines a vector operator as one whose components transform under $V_i\to U^\dagger V_iU$ as do \emph{components} of a vector $\ket V$ under $\ket V\to R\ket V$, while Eq.~(15.3.5) defines it as one whose components $V_i$ transform under $V_i\to UV_iU^\dagger$ as do the \emph{kets} $\ket i$ under $\ket i\to R\ket i$. Both definitions are of course equivalent. The first played a prominent role in the past and the second will play a prominent role in what follows.
+
+\subhead{Tensor Operators}
+
+We know that a vector $\ket V$ is an element of $\Vs^3(R)$, i.e., may be written as
+\[\ket V=\sum_{i=1}^3v_i\ket i\tag{15.3.8}\]
+in terms of its components $v_i$ and the basis kets $\ket i$. A \emph{second-rank tensor} $\ket{T\up2}$ is an element of the direct product space $\Vs^3(R)\otimes\Vs^3(R)$, spanned by the nine kets $\ket i\otimes\ket j$:
+\[\ket{T\up2}=\sum_{i=1}^3\sum_{j=1}^3t_{ij}\ket i\otimes\ket j\tag{15.3.9}\]
+One refers to $t_{ij}$ as the components of $\ket{T\up2}$ in the basis $\ket i\otimes\ket j$.
+
+As in the case of vectors, a tensor operator of rank 2 is a collection of nine operators $T_{ij}$ which, under $T_{ij}\to U^\dagger T_{ij}U$, respond as do the tensor components $t_{ij}$, or, equivalently, under $T_{ij}\to UT_{ij}U^\dagger$, respond as do the basis kets $\ket i\otimes\ket j$. Tensors and tensor operators of rank $n>2$ are defined in a similar way. (Note that a vector may be viewed as a tensor of rank 1.) We shall call these tensors \emph{Cartesian tensors}.
+
+Of greater interest to us are objects called \emph{spherical tensor operators}. \emph{A spherical tensor operator of rank $k$} has $2k+1$ components $T_k^q$, $q=+k,(k-1),\ldots,-k$, which,
+% Source PDF 437
+\origpage{418}%
+under $T_k^q\to UT_k^qU^\dagger$ respond like the angular momentum eigenkets $\ket{j=k,m=q}=\ket{kq}$:\fn{Recall that
+\begin{align*}
+\ket{kq}\to U[R]\ket{kq}&=\sum_{k'}\sum_{q'}\ket{k'q'}\mel{k'q'}{U[R]}{kq}\\
+&=\sum_{q'}D_{q'q}\up k\ket{kq'}
+\end{align*}}
+\[U[R]T_k^qU^\dagger[R]=\sum_{q'}D_{q'q}\up kT_k^{q'}\tag{15.3.10}\]
+Since the $2k+1$ kets $\ket{kq}$ transform irreducibly, so do the operators $T_k^q$. For this reason, they are also called \emph{irreducible tensor operators}.
+
+By considering infinitesimal rotations, we may deduce from Eq.~(15.3.10) that (Exercise 15.3.1):
+\[\begin{aligned}
+[J_\pm,T_k^q]&=\pm\hbar[(k\mp q)(k\pm q+1)]^{1/2}T_k^{q\pm1}\\
+[J_z,T_k^q]&=\hbar qT_k^q
+\end{aligned}\tag{15.3.11}\]
+Notice that commuting a $J$ with $T_k^q$ is like letting $J$ act on the ket $\ket{kq}$.\ednote{The sign $\pm$ in front of $\hbar$ in the first line of (15.3.11) is kept as printed. By the rule just stated, and with the components (15.3.15), the factor should be $+\hbar$ in both cases.}
+
+Why are irreducible tensor operators interesting? Consider the effect of acting on a state $\ket{\alpha jm}$ with $T_k^q$.\ednote{Printed $\ket{\alpha lm}$ in the original.} (Here $\alpha$ denotes labels besides angular momentum.) Let us rotate the resulting state and see what happens:
+\begin{align*}
+U[R]T_k^q\ket{jm}&=U[R]T_k^qU^\dagger[R]U[R]\ket{jm}\\
+&=\sum_{q'}D_{q'q}\up kT_k^{q'}\sum_{m'}D_{m'm}\up j\ket{jm'}\\
+&=\sum_{q'}\sum_{m'}D_{q'q}\up kD_{m'm}\up jT_k^{q'}\ket{jm'}\tag{15.3.12}
+\end{align*}
+We find that $T_k^q\ket{jm}$ responds to rotations like the product ket $\ket{kq}\otimes\ket{jm}$. \emph{Thus, when we act on a state with $T_k^q$, we add angular momentum $(k,q)$ to the state.} In other words, an irreducible tensor operator $T_k^q$ imparts a definite amount of angular momentum $(k,q)$ to the state it acts on. This allows us to say the following about matrix elements of $T_k^q$ between angular momentum eigenstates:
+\[\mel{\alpha'j'm'}{T_k^q}{\alpha jm}=0\quad\text{unless}\quad k+j\ge j'\ge|k-j|,\qquad m'=m+q\tag{15.3.13}\]
+This is because $T_k^q\ket{\alpha jm}$ contains only those angular momenta that can be obtained by adding $(k,q)$ and $(j,m)$; so $\ket{\alpha'j'm'}$ is orthogonal to $T_k^q\ket{jm}$ unless $(j',m')$ is one of the possible results of adding $(k,q)$ and $(j,m)$. Equation (15.3.13) is an example of a \emph{selection rule}.
+
+Let us consider some examples, starting with the tensor operator of rank 0. It has only one component $T_0^0$, which transforms like $\ket{00}$, i.e., remains invariant.
+% Source PDF 438
+\origpage{419}%
+Thus $T_0^0$ is just a scalar operator $S$, discussed earlier. Our selection rule tells us that
+\[\mel{\alpha'j'm'}{T_0^0}{\alpha jm}=0\quad\text{unless}\quad j=j',\qquad m=m'\tag{15.3.14}\]
+
+Consider next $T_1^q$ $(q=1,0,-1)$.\ednote{Printed $T_k^q$, here and at the end of the paragraph, in the original.} Here we have three objects that go into each other under rotations. Since a vector operator $\vect V$ also has three components that transform irreducibly (why?) into each other, we conjecture that some linear combinations of the vector operator components should equal each $T_1^q$. In fact\fn{In the special case $\vect V=\vect J$, $J_1^{\pm1}=\mp(J_x\pm iJ_y)/2^{1/2}=\mp J_\pm/2^{1/2}$ and $J_1^0=J_z$. (The $i$ in front of $J_y$ is missing in the original.)}
+\[\begin{aligned}
+T_1^{\pm1}&=\mp\frac{V_x\pm iV_y}{2^{1/2}}\equiv V_1^{\pm1}\\
+T_1^0&=V_z\equiv V_1^0
+\end{aligned}\tag{15.3.15}\]
+Given Eq.~(15.3.4) and the above definitions, it may be readily verified that $V_1^{\pm1}$ and $V_1^0$ obey Eq.~(15.3.11) with $k=1$, $q=\pm1,0$. The selection rule for, say, $V_x$ is
+\begin{align*}
+\mel{\alpha'j'm'}{V_x}{\alpha jm}&=\bra{\alpha'j'm'}\frac{V_1^{-1}-V_1^1}{2^{1/2}}\ket{\alpha jm}\\
+&=0\quad\text{unless}\quad j+1\ge j'\ge|j-1|,\qquad m'=m\pm1\tag{15.3.16a}
+\end{align*}
+and likewise
+\begin{align*}
+\mel{\alpha'j'm'}{V_z}{\alpha jm}&=\mel{\alpha'j'm'}{V_1^0}{\alpha jm}\\
+&=0\quad\text{unless}\quad j+1\ge j'\ge|j-1|,\qquad m'=m\tag{15.3.16b}
+\end{align*}
+
+Once we go beyond rank 1, it is no longer possible to express Cartesian and spherical tensors \emph{of the same rank} in terms of each other. A Cartesian tensor of rank $n$ has $3^n$ components, whereas a spherical tensor of rank $k$ has $(2k+1)$ components. For $n=0$ and $n=1$, the Cartesian tensors happened to have the same number of components as spherical tensors of rank $k=0$ and 1, respectively, and \emph{also transformed irreducibly}. But consider higher ranks, say rank 2. The tensor $T_2^q$ has \emph{five} components that transform irreducibly. The tensor $T_{ij}$ has \emph{nine} components which transform reducibly, i.e., it is possible to form combinations of $T_{ij}$ such that some of them never mix with others under rotations. There is one combination that is invariant, i.e., transforms like $T_0^0$; there are three combinations that transform like a vector or in light of Eq.~(15.3.15) like $T_1^q$; and finally there are five that transform like $T_2^q$. We will see what these combinations are when we study the degeneracy of the isotropic oscillator a few pages hence. Cartesian tensors of higher rank are likewise reducible. Let us now return to the selection rule, Eq.~(15.3.13).
+
+We can go a step further and relate the nonvanishing matrix elements. Consider the concrete example of $R_1^q$, the position operator in spherical form. We have
+% Source PDF 439
+\origpage{420}%
+(assuming no spin, so $\vect J=\vect L$)\fn{Note that $R_1^q$ is the tensor operator and $R_{\alpha l}(r)$ is the radial part of the wave function. We have also used Eq.~(12.5.42) to obtain $R_1^q$. (This note is attached to the number of the equation in the original.)}
+\begin{align*}
+&\mel{\alpha_2l_2m_2}{R_1^q}{\alpha_1l_1m_1}\\
+&\quad=\int R_{\alpha_2l_2}^*(r)Y_{l_2}^{m_2*}(\theta,\phi)r\left(\frac{4\pi}3\right)^{1/2}Y_1^qR_{\alpha_1l_1}(r)Y_{l_1}^{m_1}(\theta,\phi)r^2\,dr\,d\Omega\\
+&\quad=\left(\frac{4\pi}3\right)^{1/2}\int R_{\alpha_2l_2}^*rR_{\alpha_1l_1}r^2\,dr\cdot\int Y_{l_2}^{m_2*}Y_1^qY_{l_1}^{m_1}\,d\Omega\\
+&\quad=\redmel{\alpha_2l_2}{R_1}{\alpha_1l_1}\cdot\braket{l_2m_2}{1q,l_1m_1}\tag{15.3.17}
+\end{align*}
+where the radial integral $\equiv\redmel{\alpha_2l_2}{R_1}{\alpha_1l_1}$ is called the \emph{reduced matrix element}. Note that the reduced element is independent of $m_2$, $m_1$, \emph{and} $q$; the dependence on these variables is contained in the CG coefficient.
+
+Having seen a concrete example, we now generalize the result. In general,
+\[\mel{\alpha_2j_2m_2}{T_k^q}{\alpha_1j_1m_1}=\redmel{\alpha_2j_2}{T_k}{\alpha_1j_1}\cdot\braket{j_2m_2}{kq,j_1m_1}\tag{15.3.18}\]
+This is called the \emph{Wigner--Eckart} theorem. It separates the dependence of the matrix element on spatial orientation (on $m_2$, $m_1$, and $q$) from the rest. The former is expressed entirely in terms of the CG coefficients.
+
+\exercise{15.3.1} (1) Show that Eq.~(15.3.11) follows from Eq.~(15.3.10) when one considers infinitesimal rotations. (Hint: $D_{q'q}\up k=\mel{kq'}{I-(i\delta\bm\theta\cdot\vect J)/\hbar}{kq}$. Pick $\delta\bm\theta$ along, say, the $x$ direction and then generalize the result to the other directions.)
+
+(2) Verify that the spherical tensor $V_1^q$ constructed out of $\vect V$ as in Eq.~(15.3.15) obeys Eq.~(15.3.11).
+\exend
+
+\exercise{15.3.2} It is claimed that $\sum_q(-1)^qS_k^qT_k\up{-q}$ is a scalar operator.
+
+(1) For $k=1$, verify that this is just $\vect S\cdot\vect T$.
+
+(2) Prove it in general by considering its response to a rotation. [Hint: $D_{-m,-m'}\up j=(-1)^{m-m'}(D_{m,m'}\up j)^*$.]
+\exend
+
+\exercise{15.3.3} (1) Using $\braket{jj}{jj,10}=[j/(j+1)]^{1/2}$ show that
+\[\redmel{\alpha j}{J_1}{\alpha'j'}=\delta_{\alpha\alpha'}\delta_{jj'}\hbar[j(j+1)]^{1/2}\]
+
+(2) Using $\vect J\cdot\vect A=J_zA_z+\frac12(J_-A_++J_+A_-)$ (where $A_\pm=A_x\pm iA_y$) argue that
+\[\mel{\alpha'jm'}{\vect J\cdot\vect A}{\alpha jm}=c\redmel{\alpha'j}A{\alpha j}\]
+where $c$ is a constant independent of $\alpha$, $\alpha'$ and $\vect A$. Show that $c=\hbar[j(j+1)]^{1/2}\delta_{m,m'}$.
+
+(3) Using the above, show that
+\[\mel{\alpha'jm'}{A^q}{\alpha jm}=\frac{\mel{\alpha'jm}{\vect J\cdot\vect A}{\alpha jm}}{\hbar^2j(j+1)}\mel{jm'}{J^q}{jm}\tag{15.3.19}\]
+\exend
+
+% Source PDF 440
+\origpage{421}%
+\exercise{15.3.4*} (1) Consider a system whose angular momentum consists of two parts $\vect J_1$ and $\vect J_2$ and whose magnetic moment is
+\[\bmu=\gamma_1\vect J_1+\gamma_2\vect J_2\]
+In a state $\ket{jm,j_1j_2}$ show, using Eq.~(15.3.19), that
+\begin{gather*}
+\langle\mu_x\rangle=\langle\mu_y\rangle=0\\
+\langle\mu_z\rangle=m\hbar\left[\frac{\gamma_1+\gamma_2}2+\frac{(\gamma_1-\gamma_2)}2\frac{j_1(j_1+1)-j_2(j_2+1)}{j(j+1)}\right]
+\end{gather*}
+
+(2) Apply this to the problem of a proton ($g=5.6$) in a ${}^2P_{1/2}$ state and show that $\langle\mu_z\rangle=\pm0.26$ nuclear magnetons.
+
+(3) For an electron in a ${}^2P_{1/2}$ state show that $\langle\mu_z\rangle=\pm\frac13$ Bohr magnetons.
+\exend
+
+\exercise{15.3.5*} Show that $\mel{jm}{T_k^q}{jm}=0$ if $k>2j$.
+\exend
+
+\section{Explanation of Some ``Accidental'' Degeneracies}
+
+In this section the degeneracy of states of different $l$ at a given value of $n$ in the hydrogen atom and the isotropic oscillator (see Section~12.6) will be explained. But first let us decide what it means to explain any degeneracy. Consider for example the $(2l+1)$-fold degeneracy of the different $m$ states at a given $l$ in both these problems. We explain it in terms of the rotational invariance of the Hamiltonian as follows:
+
+(1) For every rotation $R(\bm\theta)$ on $\Vs^3(R)$ there exists a unitary operator $U[R]$ which rotates the vector operators
+\[U^\dagger V_iU=\sum_jR_{ij}V_j\tag{15.4.1}\]
+If the Hamiltonian depends only on the ``lengths'' of various vector operators like $\vect P$, $\vect R$, $\vect L$ etc., then it is rotationally invariant:
+\[U^\dagger HU=H\tag{15.4.2}\]
+i.e., rotations are symmetries of $H$. This is the case for the two problems in question.
+
+(2) If we write this relation in infinitesimal form, we find
+\[[H,L_i]=0,\qquad i=1,2,3\tag{15.4.3}\]
+where $L_i$ are the generators of rotation. For every free parameter that defines a rotation ($\theta_x$, $\theta_y$, and $\theta_z$) there is a corresponding generator. They are all conserved.
+% Source PDF 441
+\origpage{422}%
+
+(3) From the three generators we construct the operator
+\[L_-=L_x-iL_y\tag{15.4.4}\]
+which lowers the $m$ value:
+\[L_-\ket{l,m}=c\ket{l,m-1}\tag{15.4.5}\]
+Since $[L,H]=0$, the lowering operation does not change the energy.
+
+This explains the degeneracy in $m$, for, starting with the state of highest $m$ at a given $l$, we can go down all the way to the lowest $m$ without changing the energy. (We can equally well work with $L_+$.)
+
+Let us try to do the same for the two problems in question. We follow these steps:
+\begin{enumerate}[label=Step (\arabic*):,leftmargin=*]
+\item Identify symmetries of $H$ besides rotational invariance.
+\item Find the generators of the symmetry transformations.
+\item Construct an operator from these generators that can change $l$ by one unit in the case of hydrogen and two units in the case of the oscillator.
+\end{enumerate}
+
+\subhead{Hydrogen}
+
+Steps (1) and (2). Unfortunately the only obvious symmetry of the Coulomb Hamiltonian is rotational invariance. The additional symmetry, the one we are after, is very subtle and clearest in momentum space. We will not discuss it. But how then do we go to step (2)? The answer lies in the fact that the generators of the symmetry are conserved quantities. Now we have seen that the Coulomb problem admits an extra conserved quantity, the Runge--Lenz vector. Thus the three components of
+\[\vect N=\frac1{2m}(\vect P\times\vect L-\vect L\times\vect P)-\frac{e^2\vect R}{(X^2+Y^2+Z^2)^{1/2}}\tag{15.4.6}\]
+must be the generators of the additional symmetry transformations (or linear combinations thereof).
+
+Step (3). Since we wish to talk about angular momentum let us write $\vect N$ in spherical form:
+\[\begin{aligned}
+N_1^{\pm1}&=\mp\frac{N_x\pm iN_y}{2^{1/2}}\\
+N_1^0&=N_z
+\end{aligned}\tag{15.4.7}\]
+Consider the state $\ket{nll}$ of the H-atom. Acting on it with $N_1^1$, we get another state of the same energy or same $n$ (since $[H,N_1^1]=0$) but with higher angular momentum: $N_1^1\ket{nll}$ behaves as $\ket{11}\otimes\ket{ll}=\ket{l+1,l+1}$. So
+\[N_1^1\ket{n,l,l}=c\ket{n,l+1,l+1}\tag{15.4.8}\]
+% Source PDF 442
+\origpage{423}%
+(It will turn out that $c$ vanishes when $l=l_{\max}=n-1$.) Using $N_1^1$ we can connect all the different $l$ states at a given $n$, and using $L_-$ we can connect all the $m$ states at a given $l$. For example, at $n=3$ the network that connects degenerate states is as follows:
+\begin{center}
+\input{figures/sk15_01}
+\end{center}
+
+\subhead{The Oscillator}
+
+Step (1). To find the extra symmetry of $H$, let us look at it again:
+\[H=\frac{P_x^2+P_y^2+P_z^2}{2\mu}+\frac12\mu\omega^2(X^2+Y^2+Z^2)\tag{15.4.9}\]
+We say $H$ is rotationally invariant because it depends only on the lengths squared of the (real) vectors $\vect P$ and $\vect R$. Let us now rewrite $H$ in a way that reveals the extra symmetry. Define a \emph{complex vector} (operator) whose real and imaginary parts are proportional to $\vect R$ and $\vect P$:
+\[\vect a=\frac1{(2\mu\omega\hbar)^{1/2}}(\mu\omega\vect R+i\vect P)\tag{15.4.10}\]
+and its adjoint, whose components are complex conjugates of those of $\vect a$:
+\[\vect a^\dagger=\frac1{(2\mu\omega\hbar)^{1/2}}(\mu\omega\vect R-i\vect P)\tag{15.4.11}\]
+The components of $\vect a$ and $\vect a^\dagger$ are just the lowering and raising operators for the $x$, $y$, and $z$ oscillators. They obey
+\[[a_i,a_j^\dagger]=\delta_{ij}\]
+% Source PDF 443
+\origpage{424}%
+In terms of $\vect a$ and $\vect a^\dagger$,
+\[H=\hbar\omega(\vect a^\dagger\cdot\vect a+3/2)\tag{15.4.12}\]
+Thus we find that $H$ is a function of the length squared of a \emph{complex} three-dimensional vector $\vect a$. So it is invariant under ``rotations'' in $\Vs^3(C)$, i.e., under unitary transformations in $\Vs^3(C)$. Just as we denoted the rotations in $\Vs^3(R)$ by $R$, let us call these $C$.\fn{We should really be calling these $U$. But that will complicate the notation.} For every ``rotation'' $C$ (unitary transformation) in $\Vs^3(C)$, there will exist Hilbert space operators $U[C]$ which rotate the complex vector operator $\vect a$:
+\[a_i\to a_i'=U^\dagger[C]a_iU[C]=\sum_jC_{ij}a_j\tag{15.4.13}\]
+where $C_{ij}$ are matrix elements of the unitary operator $C$ in $\Vs^3(C)$. Since $H$ depends only on the norm squared of $\vect a$,
+\[U^\dagger[C]HU[C]=H\tag{15.4.14}\]
+
+Step (2). How many generators of $U[C]$ are there and what are they? The answer to the first part is the number of parameters that define a rotation in $\Vs^3(C)$, i.e., the number of independent parameters in a $3\times3$ unitary matrix $C$. Now any such matrix can be written as
+\[C=e^{i\Omega}\tag{15.4.15}\]
+where $\Omega$ is a $3\times3$ Hermitian matrix. It is easy to see that $\Omega$ has three real diagonal elements and three independent complex off-diagonal elements. Thus it depends on nine real parameters. So there are nine conserved generators. What are they? Rather than deduce them (as we did the $L$'s by considering the effect of infinitesimal rotations on $\psi$) we write down the nine conserved quantities by inspection. It is clear that in the oscillator case, the nine operators
+\[T_{ij}=a_i^\dagger a_j\qquad(i,j=x,y,\text{ or }z)\tag{15.4.16}\]
+are conserved. The proof is simple: $a_j$ destroys a $j$ quantum and $a_i^\dagger$ creates an $i$ quantum and this leaves the energy invariant since the $x$, $y$, and $z$ oscillators have the same $\omega$ (isotropy). To see what impact $T_{ij}$ has on $l$ degeneracy, we must decompose $T_{ij}$ into its irreducible parts.
+
+Consider first the combination
+\[\Tr T=T_{xx}+T_{yy}+T_{zz}=a_x^\dagger a_x+a_y^\dagger a_y+a_z^\dagger a_z=\vect a^\dagger\cdot\vect a\tag{15.4.17}\]
+This is clearly a scalar, i.e., transforms like $T_0^0$. The fact that it commutes with $H$ does not explain the degeneracy in $l$ because it ``carries'' no angular momentum. In fact $\vect a^\dagger\cdot\vect a$ is just $H$ up to a scale factor and an additive constant.
+
+% Source PDF 444
+\origpage{425}%
+Consider next the three antisymmetric combinations
+\[\begin{aligned}
+T_{xy}-T_{yx}&=a_x^\dagger a_y-a_y^\dagger a_x=(\vect a^\dagger\times\vect a)_z\\
+T_{yz}-T_{zy}&=(\vect a^\dagger\times\vect a)_x\\
+T_{zx}-T_{xz}&=(\vect a^\dagger\times\vect a)_y
+\end{aligned}\tag{15.4.18}\]
+These clearly transform as a vector $\vect V=\vect a^\dagger\times\vect a$. There seems to be a problem here. Suppose we form the operator $V_1^1=-(V_x+iV_y)/2^{1/2}$. Then we expect
+\[V_1^1\ket{nll}=c\ket{n,l+1,l+1}\tag{15.4.19}\]
+as in Eq.~(15.4.8). This would mean that states differing by \emph{one} unit in $l$ are degenerate. But we know from Section~12.6 that states differing by \emph{two} units in $l$ are degenerate. So how do we get out of the fix? To find out, you must work out any one of the components of the operator $\vect V=\vect a^\dagger\times\vect a$ in terms of $\vect R$ and $\vect P$. If you do, you will see that $c$ in Eq.~(15.4.19) is really zero, and the paradox will be resolved.
+
+We are now left with $9-1-3=5$ degrees of freedom out of the original nine $T_{ij}$'s. We argue that these must transform \emph{irreducibly}. Why? Suppose the contrary is true. Then it must be possible to form irreducible tensors with fewer than five components out of these residual degrees of freedom. The only possibilities are tensors with 1 or 3 components, that is to say, scalars or vectors. But we know that given two vectors $\vect a^\dagger$ and $\vect a$ we can form only one scalar, $\vect a^\dagger\cdot\vect a$ and only one vector $\vect a^\dagger\times\vect a$, both of which we have already used up. So we are driven to the conclusion that the five residual degrees of freedom are linear combinations of some $T_2^q$. One usually refers to this object as the \emph{quadrupole tensor} $Q_2^q$. All we need here is the component $Q_2^2$, since\ednote{The label $n$ of the ket on the right of (15.4.20) is missing in the original.}
+\[Q_2^2\ket{nll}=c\ket{n,l+2,l+2}\tag{15.4.20}\]
+which explains the degeneracy in $l$ at each $n$. (When $l=n=l_{\max}$, $c$ vanishes.)
+
+Let us explicitly construct the operator $Q_2^2$ in terms of $a_i^\dagger a_j$ to gain some experience. Now $\vect a$ and $\vect a^\dagger$ are vector operators from which we can form the tensor operators $a_1^q$ and $(a^\dagger)_1^q$ which behave like $\ket{1,q}$. The product $a_i^\dagger a_j$ then behaves like the direct product of (linear combinations) of two spin-1 objects. Since $Q_2^2$ behaves like $\ket{22}$ and since $\ket{22}=\ket{11}\otimes\ket{11}$, we deduce that
+\begin{align*}
+Q_2^2&=(a^\dagger)_1^1(a_1^1)\\
+&=\left(\frac{a_x^\dagger+ia_y^\dagger}{2^{1/2}}\right)\left(\frac{a_x+ia_y}{2^{1/2}}\right)\\
+&=\tfrac12[a_x^\dagger a_x-a_y^\dagger a_y+i(a_x^\dagger a_y+a_y^\dagger a_x)]\tag{15.4.21}
+\end{align*}
+Other components of $Q_2^q$ may be constructed by similar techniques. (It is just a matter of adding angular momenta $1\otimes1$ to get 2.) Starting with the smallest value
+% Source PDF 445
+\origpage{426}%
+of $l$ at each $n$ (namely, 0 or 1), we can move up in steps of 2 until we reach $l=n$, at which point $c$ in Eq.~(15.4.20) will vanish. The network for $n=4$ is shown below:
+\begin{center}
+\input{figures/sk15_02}
+\end{center}
+This completes the explanation of the degeneracy of the oscillator.
+
+\subhead{The Free-Particle Solutions}
+
+We examine the free-particle solutions from Section~12.6 in the light of the preceding discussion. Here again we have a case where states with different $l$, in fact an infinite number of them, are degenerate at each energy $E=\hbar^2k^2/2\mu$. This degeneracy is, however, not ``accidental,'' since the extra symmetry of the free-particle Hamiltonian, namely, translational invariance, is obvious. We therefore have a conserved vector operator $\vect P$ from which we can form $P_+$,\fn{$P_+=P_x+iP_y$ is, up to a scale factor $(-2^{1/2})$ which does not change its rotational properties, just $P_1^1$.} which can raise $l$ and $m$ by one unit. Thus, given the state with $l=m=0$, we can move up in $l$ using
+\[\ket{kll}=c(P_+)^l\ket{k00}\tag{15.4.22}\]
+where $c$ is some normalization constant.
+
+Recall that in the coordinate basis it was easy to find
+\[\ket{k00}\to\psi_{k00}=\frac{U_0(\rho)}\rho Y_0^0\tag{15.4.23}\]
+where $\rho=kr$, and $U_0(\rho)$ is $\sin\rho$ or $-\cos\rho$ (regular or irregular solutions). It is easy to verify that
+\begin{align*}
+P_+\ket{k00}&\tobasis{coordinate}-i\hbar(x+iy)\frac1r\cdot\frac d{dr}\left[\frac{U_0(\rho)}\rho\right]Y_0^0\\
+&=C_1(x+iy)\frac1\rho\frac d{d\rho}\left[\frac{U_0(\rho)}\rho\right]\tag{15.4.24}
+\end{align*}
+% Source PDF 446
+\origpage{427}%
+where $C_1$ has absorbed all the factors that have no $\rho$ dependence. If we operate once again with $P_+$ and use $[P_+,R_+]=0$ (where $R_+=R_x+iR_y\propto R_1^1$), we get
+\[(P_+)^2\ket{k00}\to C_2(x+iy)^2\left(\frac1\rho\pd{}\rho\right)^2\frac{U_0(\rho)}\rho\tag{15.4.25}\]
+and so finally
+\begin{align*}
+(P_+)^l\ket{k00}\to\psi_{kll}&=C_l(x+iy)^l\left(\frac1\rho\frac d{d\rho}\right)^l\frac{U_0(\rho)}\rho\\
+&=\tilde C_l(\sin\theta)^l\,e^{il\phi}\rho^l\left(\frac1\rho\frac d{d\rho}\right)^l\frac{U_0(\rho)}\rho\\
+&=\tilde{\tilde C}_lY_l^l\rho^l\left(\frac1\rho\frac d{d\rho}\right)^l\frac{U_0(\rho)}\rho\\
+&=R_lY_l^l\tag{15.4.26}
+\end{align*}
+where
+\[R_l=\tilde{\tilde C}_l\rho^l\left(\frac1\rho\frac d{d\rho}\right)^l\frac{U_0(\rho)}\rho=\tilde{\tilde C}_l\rho^l\left(\frac1\rho\frac d{d\rho}\right)^lR_0(\rho)\tag{15.4.27}\]
+This agrees with Eq.~(12.6.29) if we set $\tilde{\tilde C}_l=(-1)^l$.

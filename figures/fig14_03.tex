@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\coordinate (O) at (0,0);
+\draw[->] (O)--(0,5.2) node[left] {$B_0\vect k$}; \draw[->] (O)--(2.5,0) node[below] {$\vect i_r$};
+\draw[direction] (O)--(2.35,4.1) node[right,black] {$\vect B_r$};
+\draw[->] (.35,5.1)--(.35,4.1) node[pos=.12,right] {$-\dfrac\omega\gamma\vect k$}; \draw[->] (.35,4.1)--(2.35,4.1) node[midway,below] {$B\vect i_r$};
+% cone about B_r, half angle ~ 22 deg; axis direction 60.2 deg
+\begin{scope}[rotate=60.2]
+\draw[profile] (2.75,0) ellipse[x radius=.45,y radius=1.12];
+\draw[profile,-{Latex}] (2.75,0)++({.45*cos(80)},{1.12*sin(80)}) arc[start angle=80,end angle=-10,x radius=.45,y radius=1.12];
+\coordinate (M) at ({2.75+.45*cos(100)},{1.12*sin(100)}); \coordinate (L) at ({2.75+.45*cos(-100)},{-1.12*sin(100)}); \coordinate (K) at (2.75,0);
+\end{scope}
+\draw[load arrow] (O)--(M) node[above,black] {$\bmu(0)$}; \draw[construction] (O)--(L);
+\draw[construction] (M)--(M-|O) (K)--(K-|O);
+\draw[angle arc,<->] (82:.95) arc[start angle=82,end angle=60.2,radius=.95]; \node at (71:1.2) {$\alpha$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (-.12,0)--(-.12,0|-K) node[midway,left=5pt] {$\mu\cos^2\alpha$};
+\draw[decorate,decoration={brace,amplitude=3pt}] (-.12,0|-K)--(-.12,0|-M) node[midway,left=5pt] {$\mu\sin^2\alpha$};
+\end{tikzpicture}

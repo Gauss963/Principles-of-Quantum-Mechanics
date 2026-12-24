@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\newcommand{\lev}[3]{\draw[profile] (#1,#2)--++(1.4,0) node[midway,above,black] {$#3$};}
+\draw[profile] (0,0)--(1.1,0) node[midway,below,black] {$(4\;\;0\;\;0)$};
+\draw[load arrow] (1.15,.05)--(1.95,.85) node[midway,above left=-2pt,black] {$Q_2^2$};
+\lev{2}{1}{4\;\;2\;\;2}\lev{2}{0}{4\;\;2\;\;1}\lev{2}{-1}{4\;\;2\;(-2)}
+\draw[direction] (2.7,.93)--(2.7,.45) node[midway,right,black] {$L_-$}; \node at (2.7,-.22) {$\vdots$};
+\draw[load arrow] (3.45,1.05)--(4.25,1.85) node[midway,above left=-2pt,black] {$Q_2^2$};
+\lev{4.3}{2}{4\;\;4\;\;4}\lev{4.3}{-1}{4\;\;4\;(-4)}
+\draw[direction] (5,1.9)--(5,.1) node[midway,right,black] {$L_-$}; \node at (5,-.15) {$\vdots$};
+\draw[load arrow] (5.8,2.05)--(6.6,2.85) node[midway,below right=-2pt,black] {$Q_2^2$} node[above right=-1pt,black] {$0$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[->] (0,0)--(5.6,0) node[right] {$x$}; \draw[->] (0,0)--(0,3) node[above] {$y$};
+\draw[construction] (0,0)--(18:2.7) coordinate (A); \draw[construction] (0,0)--(38:2.9) coordinate (B);
+\draw[angle arc,<->] (18:1.3) arc[start angle=18,end angle=38,radius=1.3]; \node at (28:1.62) {$\varepsilon_z$};
+\fill (A) circle (1.4pt) node[below=2pt] {$(x,y)$}; \draw[load arrow] (A)--++(1.5,0) node[right,black] {$\bm\psi$};
+\fill (B) circle (1.4pt) node[below right=1pt and -4pt] {$(x',y')$}; \draw[thin] (B)--++(2.4,0); \draw[load arrow] (B)--++(20:1.6) node[right,black] {$\bm\psi'$};
+\draw[angle arc,->] (B)++(.95,0) arc[start angle=0,end angle=20,radius=.95]; \path (B)++(10:1.25) node {$\varepsilon_z$};
+\end{tikzpicture}

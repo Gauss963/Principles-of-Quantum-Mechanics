@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,line join=round,font=\small,brk/.style={thick},dm/.style={<->,thin}]
+\node at (-3.1,1) {$D\up j[R]\xrightarrow[\ket{jm}\text{ basis}]{}$};
+\draw[profile] (0,0) rectangle (2,2);
+\draw[brk] (-.05,-.1)--(-.2,-.1)--(-.2,2.1)--(-.05,2.1) (2.05,-.1)--(2.2,-.1)--(2.2,2.1)--(2.05,2.1);
+\draw[dm] (0,2.3)--node[above] {$2j+1$}(2,2.3); \draw[dm] (-.6,0)--node[left] {$2j+1$}(-.6,2);
+\begin{scope}[xshift=6.6cm]
+\node at (-2.1,1) {$\xrightarrow[\text{new basis}]{}$};
+\draw[profile] (0,1.2) rectangle (.8,2) (.8,0) rectangle (2,1.2); \node at (1.4,1.6) {$0$}; \node at (.4,.6) {$0$};
+\draw[brk] (-.05,-.1)--(-.2,-.1)--(-.2,2.1)--(-.05,2.1) (2.05,-.1)--(2.2,-.1)--(2.2,2.1)--(2.05,2.1);
+\draw[dm] (0,2.3)--node[above] {$d_1$}(.8,2.3); \draw[dm] (.8,2.3)--node[above] {$d_2$}(2,2.3);
+\draw[dm] (-.45,1.2)--node[left] {$d_1$}(-.45,2); \draw[dm] (-.45,0)--node[left] {$d_2$}(-.45,1.2);
+\end{scope}
+\end{tikzpicture}

@@ -29,7 +29,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{caption}
-\usepackage{array,booktabs}
+\usepackage{array,booktabs,arydshln}
 \usepackage{enumitem}
 \usepackage{needspace,multicol}
 \usepackage{titlesec}
@@ -109,6 +109,18 @@
 \newcommand{\collabel}[1]{\makebox[.5em]{$\scriptstyle #1$}}
 \newcommand{\labelmatrix}[3]{% matrix with row and column labels
   \begin{array}{@{}c@{}c@{}}&\begin{matrix}#1\end{matrix}\\[2pt]\begin{matrix}#2\end{matrix}&\begin{bmatrix}#3\end{bmatrix}\end{array}}
+\newcommand{\tobasis}[1]{\xrightarrow[\substack{\text{#1}\\\text{basis}}]{}} % "goes to, in the ... basis"
+\newcommand{\hpt}{\hat\theta}
+\newcommand{\hatn}{\hat n}
+\newcommand{\lambar}{{\mkern2mu\mathchar'26\mkern-11mu\lambda}} % reduced wavelength
+\newcommand{\Ry}{\mathrm{Ry}}
+\newcommand{\tosz}{\xrightarrow[S_z\text{ basis}]{}}
+\newcommand{\torsz}{\xrightarrow[\vect R,S_z\text{ basis}]{}}
+\newcommand{\bsig}{\bm\sigma}
+\newcommand{\bmu}{\bm\mu}
+\newcommand{\spinor}[2]{\begin{bmatrix}#1\\#2\end{bmatrix}}
+\newcommand{\sspinor}[2]{\bigl[\begin{smallmatrix}#1\\#2\end{smallmatrix}\bigr]}
+\newcommand{\redmel}[3]{\langle #1\Vert #2\Vert #3\rangle} % reduced matrix element
 \newcommand{\Lag}{\mathscr{L}}
 \newcommand{\Ham}{\mathscr{H}}
 \newcommand{\D}{\mathscr{D}}
@@ -200,5 +212,10 @@ To\\[1ex]\textbf{My Parents}\\[1ex]and to\\[1ex]\textbf{Uma, Umesh, Ajeet, Meera
 \input{chapter9}
 \input{chapter10}
 \input{chapter11}
+\input{chapter12}
+\input{chapter13}
+\input{chapter14}
+\input{chapter15}
+\input{chapter16}
 
 \end{document}
