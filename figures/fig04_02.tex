@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\node at (-.6,2.2) {(a)};
+\draw[thin] (-.3,0)--(3.6,0) node[below] {$x$} (0,-.2)--(0,2.1) node[below right] {$|\psi(x)|$};
+\draw[profile,domain=.3:3.3,samples=70] plot (\x,{1.25*exp(-((\x-1.8)/.5)^2)});
+\draw[thin] (1.8,.08)--(1.8,-.08) node[below] {$a$};
+\begin{scope}[xshift=7cm]
+\node at (-1.8,2.2) {(b)};
+\draw[thin] (-1.8,0)--(1.9,0) node[below] {$p$} (0,-.08) node[below] {$0$}--(0,2.1) node[below right] {$|\psi(p)|$};
+\draw[profile,domain=-1.5:1.5,samples=70] plot (\x,{1.25*exp(-(\x/.5)^2)});
+\end{scope}
+\end{tikzpicture}

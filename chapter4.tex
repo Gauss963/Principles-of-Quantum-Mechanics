@@ -1,1 +1,780 @@
-% pending
+% Source PDF 134
+\chapter{The Postulates---a General Discussion}
+\origpage{115}%
+
+Having acquired the necessary mathematical training and physical motivation, you are now ready to get acquainted with the postulates of quantum mechanics. In this chapter the postulates will be stated and discussed in broad terms to bring out the essential features of quantum theory. The subsequent chapters will simply be applications of these postulates to the solution of a variety of physically interesting problems. Despite your preparation you may still find the postulates somewhat abstract and mystifying on this first encounter. These feelings will, however, disappear after you have worked with the subject for some time.
+
+\section{The Postulates}
+
+The following\fn{Recall the discussion in the Preface regarding the sense in which the word is used here. [This note is attached to the section title in the original.]} are the postulates of nonrelativistic quantum mechanics. We consider first a system with one degree of freedom, namely, a single particle in one space dimension. The straightforward generalization to more particles and higher dimensions will be discussed towards the end of the chapter. In what follows, the quantum postulates are accompanied by their classical counterparts (in the Hamiltonian formalism) to provide some perspective.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}r@{\enspace}p{.43\linewidth}@{\hspace{1.5em}}r@{\enspace}p{.43\linewidth}@{}}
+\multicolumn{2}{c}{Classical Mechanics}&\multicolumn{2}{c}{Quantum Mechanics}\\[4pt]
+I.&The state of a particle at any given time is specified by the two variables $x(t)$ and $p(t)$, i.e., as a point in a two-dimensional phase space.&
+I.&The state of the particle is represented by a vector $\ket{\psi(t)}$ in a Hilbert space.\\[8pt]
+II.&Every dynamical variable $\omega$ is a function of $x$ and $p$: $\omega=\omega(x,p)$.&
+II.&The independent variables $x$ and $p$ of classical mechanics are represented
+% Source PDF 135
+\origpage{116}%
+by Hermitian operators $X$ and $P$ with the following matrix elements in the eigenbasis of $X$\footnotemark
+\[\begin{gathered}\mel xX{x'}=x\delta(x-x')\\\mel xP{x'}=-i\hbar\delta'(x-x')\end{gathered}\]
+The operators corresponding to dependent variables $\omega(x,p)$ are given Hermitian operators
+\[\Omega(X,P)=\omega(x\to X,p\to P)\footnotemark\]\\[-6pt]
+III.&If the particle is in a state given by $x$ and $p$, the measurement\footnotemark\ of the variable $\omega$ will yield a value $\omega(x,p)$. The state will remain unaffected.&
+III.&If the particle is in a state $\ket\psi$, measurement\footnotemark[\value{footnote}] of the variable (corresponding to) $\Omega$ will yield one of the eigenvalues $\omega$ with probability $P(\omega)\propto|\braket\omega\psi|^2$. The state of the system will change from $\ket\psi$ to $\ket\omega$ as a result of the measurement.\\[8pt]
+IV.&The state variables change with time according to Hamilton's equations:
+\[\begin{gathered}\dot x=\pd\Ham p\\\dot p=-\pd\Ham x\end{gathered}\]&
+IV.&The state vector $\ket{\psi(t)}$ obeys the \emph{Schr\"odinger equation}
+\[i\hbar\frac{d}{dt}\ket{\psi(t)}=H\ket{\psi(t)}\]
+where $H(X,P)=\Ham(x\to X,\,p\to P)$ is the quantum Hamiltonian operator and $\Ham$ is the Hamiltonian for the corresponding classical problem.
+\end{tabular}
+\end{center}
+\addtocounter{footnote}{-2}%
+\footnotetext{Note that the $X$ operator is the same one discussed at length in Section~1.10. Likewise $P=\hbar K$, where $K$ was also discussed therein. You may wish to go over that section now to refresh your memory.}%
+\stepcounter{footnote}%
+\footnotetext{By this we mean that $\Omega$ is the same function of $X$ and $P$ as $\omega$ is of $x$ and $p$.}%
+\stepcounter{footnote}%
+\footnotetext{That is, in an ideal experiment consistent with the theory. It is assumed you are familiar with the ideal classical measurement which can determine the state of the system without disturbing it in any way. A discussion of ideal quantum measurements follows.}
+
+\section{Discussion of Postulates I--III}
+
+The postulates (of classical and quantum mechanics) fall naturally into two sets: the first three, which tell us how the system is depicted at a given time, and the last, which specifies how this picture changes with time. We will confine our attention to the first three postulates in this section, leaving the fourth for the next.
+
+The first postulate states that a particle is described by a ket $\ket\psi$ in a Hilbert space which, you will recall, contains \emph{proper vectors} normalizable to unity as well as
+% Source PDF 136
+\origpage{117}%
+\emph{improper vectors}, normalizable only to the Dirac delta functions.\fn{The status of the two classes will be clarified later in this chapter.} Now, a ket in such a space has in general an infinite number of components in a given basis. One wonders why a particle, which had only two independent degrees of freedom, $x$ and $p$, in classical mechanics, now needs to be specified by an infinite number of variables. What do these variables tell us about the particle? To understand this we must go on to the next two postulates, which answer exactly this question. For the present let us note that the double-slit experiment has already hinted to us that a particle such as the electron needs to be described by a wave function $\psi(x)$. We have seen in Section~1.10 that a function $f(x)$ may be viewed as a ket $\ket f$ in a Hilbert space. The ket $\ket\psi$ of quantum mechanics is none other than the vector representing the probability amplitude $\psi(x)$ introduced in the double-slit experiment.
+
+When we say that $\ket\psi$ is an element of a vector space we mean that if $\ket\psi$ and $\ket{\psi'}$ represent possible states of a particle so does $\alpha\ket\psi+\beta\ket{\psi'}$. This is called the \emph{principle of superposition}. The principle by itself is not so new: we know in classical physics, for example, that if $f(x)$ and $g(x)$ [with $f(0)=f(L)=g(0)=g(L)=0$] are two possible displacements of a string, so is the superposition $\alpha f(x)+\beta g(x)$. What \emph{is} new is the interpretation of the superposed state $\alpha\ket\psi+\beta\ket{\psi'}$. In the case of the string, the state $\alpha f+\beta g$ has very different attributes from the states $f$ and $g$: it will look different, have a different amount of stored elastic energy, and so on. In quantum theory, on the other hand, the state $\alpha\ket\psi+\beta\ket{\psi'}$ will, loosely speaking, have attributes that sometimes resemble that of $\ket\psi$ and at other times those of $\ket{\psi'}$. There is, however, no need to speak loosely, since we have postulates II and III to tell us exactly how the state vector $\ket\psi$ is to be interpreted in quantum theory. Let us find out.
+
+In classical mechanics when a state $(x,p)$ is given, one can say that any dynamical variable $\omega$ has a value $\omega(x,p)$, in the sense that if the variable is measured the result $\omega(x,p)$ will obtain. What is the analogous statement one can make in quantum mechanics given that the particle is in a state $\ket\psi$? The answer is provided by Postulates II and III, in terms of the following steps:
+
+\medskip
+Step 1. Construct the corresponding quantum operator $\Omega=\omega(x\to X,\,p\to P)$, where $X$ and $P$ are the operators defined in postulate II.
+
+Step 2. Find the orthonormal eigenvectors $\ket{\omega_i}$ and eigenvalues $\omega_i$ of $\Omega$.
+
+Step 3. Expand $\ket\psi$ in this basis:
+\[\ket\psi=\sum_i\ket{\omega_i}\braket{\omega_i}\psi\]
+
+Step 4. The probability $P(\omega)$ that the result $\omega$ will obtain is proportional to the modulus squared of the projection of $\ket\psi$ along the eigenvector $\ket\omega$, that is $P(\omega)\propto|\braket\omega\psi|^2$. In terms of the projection operator $\Pj_\omega=\ket\omega\bra\omega$, $P(\omega)\propto|\braket\omega\psi|^2=\braket\psi\omega\braket\omega\psi=\mel\psi{\Pj_\omega}\psi=\mel\psi{\Pj_\omega\Pj_\omega}\psi=\braket{\Pj_\omega\psi}{\Pj_\omega\psi}$.
+\medskip
+
+There is a tremendous amount of information contained in these steps. Let us note, for the present, the following salient points.
+
+% Source PDF 137
+\origpage{118}%
+(1) The theory makes only probabilistic predictions for the result of a measurement of $\Omega$. Further, it assigns (relative) probabilities only for obtaining some eigenvalue $\omega$ of $\Omega$. \emph{Thus the only possible values of $\Omega$ are its eigenvalues.} Since postulate II demands that $\Omega$ be Hermitian, these eigenvalues are all real.
+
+(2) Since we are told that $P(\omega_i)\propto|\braket{\omega_i}\psi|^2$, the quantity $|\braket{\omega_i}\psi|^2$ is only the relative probability. To get the absolute probability, we divide $|\braket{\omega_i}\psi|^2$ by the sum of all relative probabilities:
+\[P(\omega_i)=\frac{|\braket{\omega_i}\psi|^2}{\sum_j|\braket{\omega_j}\psi|^2}=\frac{|\braket{\omega_i}\psi|^2}{\braket\psi\psi}\tag{4.2.1}\]
+It is clear that if we had started with a normalized state
+\[\ket{\psi'}=\frac{\ket\psi}{\braket\psi\psi^{1/2}}\]
+we would have had
+\[P(\omega_i)=|\braket{\omega_i}{\psi'}|^2\tag{4.2.2}\]
+
+If $\ket\psi$ is a proper vector, such a rescaling is possible and will be assumed hereafter. The probability interpretation breaks down if $\ket\psi$ happens to be one of the improper vectors in the space, for in this case $\braket\psi\psi=\delta(0)$ is the only sensible normalization. The status of such vectors will be explained in Example 4.2.2 below.
+
+Note that the condition $\braket\psi\psi=1$ is a matter of convenience and not a physical restriction on the proper vectors. (In fact the set of all normalized vectors does not even form a vector space. If $\ket\psi$ and $\ket{\psi'}$ are normalized, then an arbitrary linear combination, $\alpha\ket\psi+\beta\ket{\psi'}$, is not.)
+
+Note that the relative probability distributions corresponding to the states $\ket\psi$ and $\alpha\ket\psi$, when they are renormalized to unity, reduce to the same absolute probability distribution. Thus, corresponding to each physical state, there exists not one vector, but a \emph{ray} or ``direction'' in Hilbert space. When we speak of the state of the particle, we usually mean the ket $\ket\psi$ with unit norm. Even with the condition $\braket\psi\psi=1$, we have the freedom to multiply the ket by a number of the form $e^{i\theta}$ without changing the physical state. This freedom will be exploited at times to make the components of $\ket\psi$ in some basis come out real.
+
+(3) If $\ket\psi$ is an eigenstate $\ket{\omega_i}$, the measurement of $\Omega$ is guaranteed to yield the result $\omega_i$. A particle in such a state may be said to have a value $\omega_i$ for $\Omega$ in the classical sense.
+
+(4) When two states $\ket{\omega_1}$ and $\ket{\omega_2}$ are superposed to form a (normalized) state, such as
+\[\ket\psi=\frac{\alpha\ket{\omega_1}+\beta\ket{\omega_2}}{(|\alpha|^2+|\beta|^2)^{1/2}}\]
+one gets the state, which upon measurement of $\Omega$, can yield either $\omega_1$ or $\omega_2$ with probabilities $|\alpha|^2/(|\alpha|^2+|\beta|^2)$ and $|\beta|^2/(|\alpha|^2+|\beta|^2)$, respectively. This is the peculiar
+% Source PDF 138
+\origpage{119}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig04_01}
+  \caption{(a) The normalized ket in $\Vs^3(R)$ representing the state of the particle. (b) The $\Omega$ basis, $\ket{\omega_1}$, $\ket{\omega_2}$, and $\ket{\omega_3}$. (c) The $\Omega$ and the $\Lambda$ bases. To get the statistical information on a variable, we find the eigenvectors of the corresponding operator and project $\ket\psi$ on that basis.}\label{fig:4.1}
+\end{figure}
+consequence of the superposition principle in quantum theory, referred to earlier. It has no analog in classical mechanics. For example, if a dynamical variable of the string in the state $\alpha f+\beta g$ is measured, one does not expect to get the value corresponding to $f$ some of the time and that corresponding to $g$ the rest of the time; instead, one expects a unique value generally distinct from both. Likewise, the functions $f$ and $\alpha f$ ($\alpha$ real) describe two distinct configurations of the string and are not physically equivalent.
+
+(5) When one wants information about another variable $\Lambda$, one repeats the whole process, finding the eigenvectors $\ket{\lambda_i}$ and the eigenvalues $\lambda_i$. Then
+\[P(\lambda)=|\braket\lambda\psi|^2\]
+The bases of $\Omega$ and $\Lambda$ will of course be different in general. In summary, we have a single ket $\ket\psi$ representing the state of the particle in Hilbert space, and it contains the statistical prediction for all observables. To extract this information for any observable, we must determine the eigenbasis of the corresponding operator and find the projection of $\ket\psi$ along all its eigenkets.
+
+(6) As our interest switches from one variable $\Omega$, to another, $\Lambda$, so does our interest go from the kets $\ket\omega$, to the kets $\ket\lambda$. There is, however, no need to change the basis each time. Suppose for example we are working in the $\Omega$ basis in which
+\[\ket\psi=\sum_i\ket{\omega_i}\braket{\omega_i}\psi\]
+and $P(\omega_i)=|\braket{\omega_i}\psi|^2$. If we want $P(\lambda_i)$ we take the operator $\Lambda$ (which is some given matrix with elements $\Lambda_{ij}=\mel{\omega_i}\Lambda{\omega_j}$); find its eigenvectors $\ket{\lambda_i}$ (which are column vectors with components $\braket{\omega_j}{\lambda_i}$), and take the inner product $\braket{\lambda_i}\psi$ in this basis:
+\[\braket{\lambda_i}\psi=\sum_j\braket{\lambda_i}{\omega_j}\braket{\omega_j}\psi\]
+
+\example{4.2.1} Consider the following example from a fictitious Hilbert space $\Vs^3(R)$ (Fig.~4.1). In Fig.~4.1a we have the normalized state $\ket\psi$, with no reference
+% Source PDF 139
+\origpage{120}%
+to any basis. To get predictions on $\Omega$, we find its eigenbasis and express the state vector $\ket\psi$ in terms of the orthonormal eigenvectors $\ket{\omega_1}$, $\ket{\omega_2}$, and $\ket{\omega_3}$ (Fig.~4.1b). Let us suppose\ednote{The left-hand side is printed $\ket\omega$ in the original.}
+\[\ket\psi=\frac12\ket{\omega_1}+\frac12\ket{\omega_2}+\frac{1}{2^{1/2}}\ket{\omega_3}\]
+This means that the values $\omega_1$, $\omega_2$, and $\omega_3$ are expected with probabilities $\frac14$, $\frac14$, and $\frac12$, respectively, \emph{and other values of $\omega$ are impossible}. If instead $\ket\psi$ were some eigenvector, say $\ket{\omega_1}$, then the result $\omega_1$ would obtain with unit probability. Only a particle in a state $\ket\psi=\ket{\omega_i}$ has a well-defined value of $\Omega$ in the classical sense. If we want $P(\lambda_i)$ we construct the basis $\ket{\lambda_1}$, $\ket{\lambda_2}$, and $\ket{\lambda_3}$, which can in general be distinct from the $\Omega$ basis. In our example (Fig.~4.1c) there is just one common eigenvector $\ket{\omega_3}=\ket{\lambda_3}$. \exdone
+
+Returning to our main discussion, there are a few complications that could arise as one tries to carry out the steps 1--4. We discuss below the major ones and how they are to be surmounted.
+
+\medskip
+\emph{Complication 1: The Recipe $\Omega=\omega(x\to X,\,p\to P)$ Is Ambiguous.} If, for example, $\omega=xp$, we don't know if $\Omega=XP$ or $PX$ since $xp=px$ classically. There is no universal recipe for resolving such ambiguities. In the present case, the rule is to use the symmetric sum: $\Omega=(XP+PX)/2$. Notice incidentally that symmetrization also renders $\Omega$ Hermitian. Symmetrization is the answer as long as $\Omega$ does not involve products of two or more powers of $X$ with two or more powers of $P$. If it does, only experiment can decide the correct prescription. We will not encounter such cases in this book.
+
+\medskip
+\emph{Complication 2: The Operator $\Omega$ Is Degenerate.} Let us say $\omega_1=\omega_2=\omega$. What is $P(\omega)$ in this case? We select some orthonormal basis $\ket{\omega,1}$ and $\ket{\omega,2}$ in the eigenspace $\Vs_\omega$ with eigenvalue $\omega$. Then
+\[P(\omega)=|\braket{\omega,1}\psi|^2+|\braket{\omega,2}\psi|^2\]
+which is the modulus squared of the projection of $\ket\psi$ in the degenerate eigenspace. This is the result we will get if we assume that $\omega_1$ and $\omega_2$ are infinitesimally distinct and ask for $P(\omega_1\text{ or }\omega_2)$. In terms of the projection operator for the \emph{eigenspace},
+\[\Pj_\omega=\ket{\omega,1}\bra{\omega,1}+\ket{\omega,2}\bra{\omega,2}\tag{4.2.3a}\]
+we have
+\[P(\omega)=\mel\psi{\Pj_\omega}\psi=\braket{\Pj_\omega\psi}{\Pj_\omega\psi}\tag{4.2.3b}\]
+In general, one can replace in Postulate III
+\[P(\omega)\propto\mel\psi{\Pj_\omega}\psi\]
+% Source PDF 140
+\origpage{121}%
+where $\Pj_\omega$ is the projection operator for the eigenspace with eigenvalue $\omega$. Then postulate III as stated originally would become a special case in which there is no degeneracy and each eigenspace is simply an eigenvector.
+
+In our example from $\Vs^3(R)$, if $\omega_1=\omega_2=\omega$ (Fig.~4.1b) then $P(\omega)$ is the square of the component of $\ket\psi$ in the ``$x-y$'' plane.
+
+\medskip
+\emph{Complication 3: The Eigenvalue Spectrum of $\Omega$ Is Continuous.} In this case one expands $\ket\psi$ as
+\[\ket\psi=\int\ket\omega\braket\omega\psi\,d\omega\]
+One expects that as $\omega$ varies continuously, so will $\braket\omega\psi$, that is to say, one expects $\braket\omega\psi$ to be a smooth function $\psi(\omega)$. To visualize this function one introduces an auxiliary one-dimensional space, called the $\omega$ space, the points in which are labeled by the coordinate $\omega$. In this space $\psi(\omega)$ will be a smooth function of $\omega$ and is called the \emph{wave function in the $\omega$ space}. We are merely doing the converse of what we did in Section~1.10 wherein we started with a function $f(x)$ and tried to interpret it as the components of an infinite-dimensional ket $\ket\psi$ in the $\ket x$ basis. As far as the state vector $\ket\psi$ is concerned, there is just one space, the Hilbert space, in which it resides. The $\omega$ space, the $\lambda$ space, etc.\ are auxiliary manifolds introduced for the purpose of visualizing the components of the infinite-dimensional vector $\ket\psi$ in the $\Omega$ basis, the $\Lambda$ basis, and so on. The wave function $\psi(\omega)$ is also called the \emph{probability amplitude} for finding the particle with $\Omega=\omega$.
+
+Can we interpret $|\braket\omega\psi|^2$ as the probability for finding the particle with a value $\omega$ for $\Omega$? No. Since the number of possible values for $\omega$ is infinite and the total probability is unity, each single value of $\omega$ can be assigned only an infinitesimal probability. One interprets $P(\omega)=|\braket\omega\psi|^2$ to be the \emph{probability density} at $\omega$, by which one means that $P(\omega)\,d\omega$ is the probability of obtaining a result between $\omega$ and $\omega+d\omega$. This definition meets the requirement that the total probability be unity, since
+\begin{align*}
+\int P(\omega)\,d\omega&=\int|\braket\omega\psi|^2\,d\omega=\int\braket\psi\omega\braket\omega\psi\,d\omega\\
+&=\mel\psi I\psi=\braket\psi\psi=1\tag{4.2.4}
+\end{align*}
+If $\braket\psi\psi=\delta(0)$ is the only sensible normalization possible, the state cannot be normalized to unity and $P(\omega)$ must be interpreted as the \emph{relative probability density}. We will discuss such improper states later.
+
+An important example of a continuous spectrum is that of $X$, the operator corresponding to the position $x$. The wave function in the $X$ basis (or the $x$ space), $\psi(x)$, is usually referred to as just the wave function, since the $X$ basis is almost always what one uses. In our discussions in the last chapter, $|\psi(x)|^2$ was referred to as the probability for finding the particle \emph{at} a given $x$, rather than as the probability density, in order to avoid getting into details. Now the time has come to become precise!
+
+% Source PDF 141
+\origpage{122}%
+Earlier on we were wondering why it was that a classical particle defined by just two numbers $x$ and $p$ now needs to be described by a ket which has an infinite number of components. The answer is now clear. A classical particle has, at any given time, a definite position. One simply has to give this value of $x$ in specifying the state. A quantum particle, on the other hand, can take on any value of $x$ upon measurement and one must give the relative probabilities for \emph{all possible outcomes}. This is part of the information contained in $\psi(x)=\braket x\psi$, the components of $\ket\psi$ in the $X$ basis. Of course, in the case of the classical particle, one needs also to specify the momentum $p$ as well. In quantum theory one again gives the odds for getting different values of momenta, but one doesn't need a new vector for specifying this; the same ket $\ket\psi$ when expanded in terms of the eigenkets $\ket p$ of the momentum operator $P$ gives the odds through the wave function in $p$ space, $\psi(p)=\braket p\psi$.
+
+\medskip
+\emph{Complication 4: The Quantum Variable $\Omega$ Has No Classical Counterpart.} Even ``point'' particles such as the electron are now known to carry ``spin,'' which is an internal angular momentum, that is to say, angular momentum unrelated to their motion through space. Since such a degree of freedom is absent in classical mechanics, our postulates do not tell us which operator is to describe this variable in quantum theory. As we will see in Chapter 14, the solution is provided by a combination of intuition and semi-classical reasoning. It is worth bearing in mind that no matter how diligently the postulates are constructed, they must often be supplemented by intuition and classical ideas.
+
+Having discussed the four-step program for extracting statistical information from the state vector, we continue with our study of what else the postulates of quantum theory tell us.
+
+\subhead{Collapse of the State Vector}
+
+We now examine another aspect of postulate III, namely, that the measurement of the variable $\Omega$ changes the state vector, which is in general some superposition of the form
+\[\ket\psi=\sum_\omega\ket\omega\braket\omega\psi\]
+into the eigenstate $\ket\omega$ corresponding to the eigenvalue $\omega$ obtained in the measurement. This phenomenon is called the \emph{collapse or reduction of the state vector}.
+
+Let us first note that any definitive statement about the impact of the measurement process presupposes that the measurement process is of a definite kind. For example, the classical mechanics maxim that any dynamical variable can be measured without changing the state of the particle, assumes that the measurement is an ideal measurement (consistent with the classical scheme). But one \emph{can} think up \emph{nonideal} measurements which \emph{do} change the state; imagine trying to locate a chandelier in a dark room by waving a broom till one makes contact. What makes Postulate III profound is that the measurement process referred to there is an \emph{ideal quantum measurement}, which in a sense is the best one can do. We now illustrate the notion of an ideal quantum measurement and the content of this postulate by an example.
+
+% Source PDF 142
+\origpage{123}%
+Consider a particle in a momentum eigenstate $\ket p$. The postulate tells us that if the momentum in this state is measured we are assured a result $p$, and that the state will be the same after the measurement (since $\ket\psi=\ket p$ is already an eigenstate of the operator $P$ in question). One way to measure the momentum of the particle is by \emph{Compton scattering}, in which a photon of definite momentum bounces off the particle.
+
+Let us assume the particle is forced to move along the $x$-axis and that we send in a right-moving photon of energy $\hbar\omega$ that bounces off the particle and returns as a left-moving photon of energy $\hbar\omega'$. (How do we know what the photon energies are? We assume we have atoms that are known to emit and absorb photons of any given energy.) Using momentum and energy conservation:
+\begin{gather*}
+cp'=cp+\hbar(\omega+\omega')\\
+E'=E+\hbar(\omega-\omega')
+\end{gather*}
+it is now possible from this data to reconstruct the initial and final momenta of the particle:
+\begin{align*}
+cp&=-\frac{(\hbar\omega+\hbar\omega')}{2}+\sqrt{1+\frac{m^2c^4}{\hbar^2\omega\omega'}}\;\frac{\hbar\omega-\hbar\omega'}{2}\\
+cp'&=\frac{(\hbar\omega+\hbar\omega')}{2}+\sqrt{1+\frac{m^2c^4}{\hbar^2\omega\omega'}}\;\frac{\hbar\omega-\hbar\omega'}{2}
+\end{align*}
+Since the photon always loses energy to the particle (as is clear in the particle rest frame) $\omega'<\omega$ and by sending $\omega\to0$, we can make the change in momentum $p'-p$ arbitrarily small. Hereafter, when we speak of a momentum measurement, this is what we will mean. We will also assume that to each dynamical variable there exists a corresponding ideal measurement. We will discuss, for example, the ideal position measurement, which, when conducted on a particle in state $\ket x$, will give the result $x$ with unit probability and leave the state vector unchanged.
+
+Suppose now that we measure the \emph{position} of a particle in a \emph{momentum} eigenstate $\ket p$. Since $\ket p$ is a sum of position eigenkets $\ket x$,
+\[\ket p=\int\ket x\braket xp\,dx\]
+the measurement will force the system into some state $\ket x$. Thus even the \emph{ideal} position measurement will change the state which is not a position eigenstate. Why does a position measurement alter the state $\ket p$, while momentum measurement does not? The answer is that an ideal position measurement uses photons of infinitely high momentum (as we will see) while an ideal momentum measurement uses photons of infinitesimally low momentum (as we have seen).
+
+This then is the big difference between classical and quantum mechanics: an ideal measurement of any variable $\omega$ in classical mechanics leaves any state invariant,
+% Source PDF 143
+\origpage{124}%
+whereas the ideal measurement of $\Omega$ in quantum mechanics leaves only the eigenstates of $\Omega$ invariant.
+
+The effect of measurement may be represented schematically as follows:
+\[\ket\psi\xrightarrow[\Omega\text{ measured, }\omega\text{ obtained}]{}=\frac{\Pj_\omega\ket\psi}{\braket{\Pj_\omega\psi}{\Pj_\omega\psi}^{1/2}}\]
+where $\Pj_\omega$ is the projection operator associated with $\ket\omega$, and the state after measurement has been normalized. If $\omega$ is degenerate,
+\[\ket\psi\to\frac{\Pj_\omega\ket\psi}{\braket{\Pj_\omega\psi}{\Pj_\omega\psi}^{1/2}}\]
+where $\Pj_\omega$ is the projection operator for the eigenspace $\Vs_\omega$. Special note should be taken of the following point: if the initial state $\ket\psi$ were unknown, and the measurement yielded a degenerate eigenvalue $\omega$, we could not say what the state was after the measurement, except that it was some state in the eigenspace with eigenvalue $\omega$. On the other hand, if the initial state $\ket\psi$ were known, and the measurement yielded a degenerate value $\omega$, the state after measurement is known to be $\Pj_\omega\ket\psi$ (up to normalization). Consider our example from $\Vs^3(R)$ (Fig.~4.1b). Say we had $\omega_1=\omega_2=\omega$. Let us use an orthonormal basis $\ket{\omega,1}$, $\ket{\omega,2}$, $\ket{\omega_3}$, where, as usual, the extra labels 1 and 2 are needed to distinguish the basis vectors in the degenerate eigenspace. If in this basis we know, for example, that
+\[\ket\psi=\tfrac12\ket{\omega,1}+\tfrac12\ket{\omega,2}+(\tfrac12)^{1/2}\ket{\omega_3}\]
+and the measurement gives a value $\omega$, the normalized state after measurement is known to us to be
+\[\ket\psi=2^{-1/2}(\ket{\omega,1}+\ket{\omega,2})\]
+If, on the other hand, the initial state were unknown and a measurement gave a result $\omega$, we could only say
+\[\ket\psi=\frac{\alpha\ket{\omega,1}+\beta\ket{\omega,2}}{(\alpha^2+\beta^2)^{1/2}}\]
+where $\alpha$ and $\beta$ are arbitrary real numbers.
+
+Note that although \emph{we} do not know what $\alpha$ and $\beta$ are from the measurement, they are not arbitrary. In other words, the system had a well-defined state vector $\ket\psi$ before the measurement, though \emph{we} did not know $\ket\psi$, and has a well-defined state vector $\Pj_\omega\ket\psi$ after the measurement, although all \emph{we} know is that it lies within a subspace $\Vs_\omega$.
+
+% Source PDF 144
+\subhead{How to Test Quantum Theory}
+\origpage{125}%
+
+One of the outstanding features of classical mechanics is that it makes fully deterministic predictions. It may predict for example that a particle leaving $x=x_i$ with momentum $p_i$ in some potential $V(x)$ will arrive 2 seconds later at $x=x_f$ with momentum $p=p_f$. To test the prediction we release the particle at $x=x_i$ with $p=p_i$ at $t=0$ and wait at $x=x_f$ and see if the particle arrives there with $p=p_f$ at $t=2$ seconds.
+
+Quantum theory, on the other hand, makes statistical predictions about a particle in a state $\ket\psi$ and claims that this state evolves in time according to Schr\"odinger's equation. To test these predictions we must be able to
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item Create particles in a well-defined state $\ket\psi$.
+\item Check the probabilistic predictions at any time.
+\end{enumerate}
+
+The collapse of the state vector provides us with a good way of preparing definite states: we begin with a particle in an arbitrary state $\ket\psi$ and measure a variable $\Omega$. If we get a nondegenerate eigenvalue $\omega$, we have in our hands the state $\ket\omega$. (If $\omega$ is degenerate, further measurement is needed. We are not ready to discuss this problem.) Notice how in quantum theory, measurement, instead of telling us what the system was doing \emph{before} the measurement, tells us what it is doing just \emph{after} the measurement. (Of course it does tell us that the original state had some projection on the state $\ket\omega$ obtained after measurement. But this information is nothing compared to the complete specifications of the state just \emph{after} measurement.)
+
+Anyway, assume we have prepared a state $\ket\omega$. If we measure some variable $\Lambda$, immediately thereafter, so that the state could not have changed from $\ket\omega$, and if say,
+\[\ket\omega=\frac{1}{3^{1/2}}\ket{\lambda_1}+\left(\frac23\right)^{1/2}\ket{\lambda_2}+0\cdot(\text{others})\]
+the theory predicts that $\lambda_1$ and $\lambda_2$ will obtain with probabilities 1/3 and 2/3, respectively. If our measurement gives a $\lambda_i$, $i\ne1,2$ (or worse still a $\lambda\ne$ any eigenvalue!) that is the end of the theory. So let us assume we get one of the allowed values, say $\lambda_1$. This is consistent with the theory but does not fully corroborate it, since the odds for $\lambda_1$ could have been 1/30 instead of 1/3 and we could still get $\lambda_1$. Therefore, we must repeat the experiment many times. But we cannot repeat the experiment with \emph{this} particle, since after the measurement the state of the particle is $\ket{\lambda_1}$. We must start afresh with another particle in $\ket\omega$. For this purpose we require a \emph{quantum ensemble}, which consists of a large number $N$ of particles \emph{all in the same state} $\ket\omega$. If a measurement of $\Lambda$ is made on every one of these particles, approximately $N/3$ will yield a value $\lambda_1$ and end up in the state $\ket{\lambda_1}$ while approximately $2N/3$ will yield a value $\lambda_2$ and end up in a state $\ket{\lambda_2}$. For sufficiently large $N$, the deviations from the fractions 1/3 and 2/3 will be negligible. The chief difference between a classical ensemble, of the type one encounters in, say, classical statistical mechanics, and the quantum ensemble referred to above, is the following. If in a classical ensemble of $N$ particles $N/3$ gave a result $\lambda_1$ and $2N/3$ a result $\lambda_2$, one can think of the ensemble as having contained $N/3$ particles with $\lambda=\lambda_1$ and the others with $\lambda=\lambda_2$ \emph{before} the
+% Source PDF 145
+\origpage{126}%
+measurement. In a quantum ensemble, on the other hand, every particle is assumed to be in the same state $\ket\omega$ prior to measurement (i.e., every particle is potentially capable of yielding \emph{either} result $\lambda_1$ or $\lambda_2$). Only after that measurement are a third of them forced into the state $\ket{\lambda_1}$ and the rest into $\ket{\lambda_2}$.
+
+Once we have an ensemble, we can measure any other variable and test the expectations of quantum theory. We can also prepare an ensemble, let it evolve in time, and study it at a future time to see if the final state is what the Schr\"odinger equation tells us it should be.
+
+\example{4.2.2} An example of an ensemble being used to test quantum theory was encountered in the double-slit experiment, say with photons. A given photon of momentum $p$ and energy $E$ was expected to hit the detectors with a probability density given by the oscillating function $|\psi(x)|^2$. One could repeat the experiment $N$ times, sending one such photon at a time to see if the final number distribution indeed was given by $|\psi(x)|^2$. One could equally well send in a macroscopic, monochromatic beam of light of frequency $\omega=E/\hbar$ and wave number $k=p/\hbar$, which consists of a large number of photons of energy $E$ and momentum $p$. If one makes the assumption (correct to a high degree) that the photons are noninteracting, sending in the beam is equivalent to experimenting with the ensemble. In this case the intensity pattern will take the shape of the probability density $|\psi(x)|^2$, the instant the beam is turned on. \exdone
+
+\example{4.2.3} The following example is provided to illustrate the distinction between the probabilistic descriptions of systems in classical mechanics and in quantum mechanics.
+
+We choose as our classical system a six-faced die for which the probabilities $P(n)$ of obtaining a number $n$ have been empirically determined. As our quantum system we take a particle in a state
+\[\ket\psi=\sum_{i=1}^6C_i\ket{\omega_i}\]
+Suppose we close our eyes, toss the die, and cover it with a mug. Its statistical description has many analogies with the quantum description of the state $\ket\psi$:
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item The state of the die is described by a probability function $P(n)$ before the mug is lifted.
+\item The only possible values of $n$ are 1, 2, 3, 4, 5, and 6.
+\item If the mug is lifted, and some value---say $n=3$---is obtained, the function $P(n)$ collapses to $\delta_{n3}$.
+\item If an ensemble of $N$ such dice are thrown, $NP(n)$ of them will give the result $n$ (as $N\to\infty$).
+\end{enumerate}
+
+The corresponding statements for the particle in the state $\ket\psi$ are no doubt known to you. Let us now examine some of the key differences between the statistical descriptions in the two cases.
+
+% Source PDF 146
+\origpage{127}%
+(1) It is possible, \emph{at least in principle}, to predict exactly which face of the die will be on top, given the mass of the die, its position, orientation, velocity, and angular velocity at the time of release, the viscosity of air, the elasticity of the table top, and so on. The statistical description is, however, the only possibility in the quantum case, \emph{even in principle}.
+
+(2) If the result $n=3$ was obtained upon lifting the mug, it is consistent to assume that the die was in such a state \emph{even prior to measurement}. In the quantum case, however, the state after measurement, say $\ket{\omega_3}$, is not the state before measurement, namely $\ket\psi$.
+
+(3) If $N$ such dice are tossed and covered with $N$ mugs, there will be $NP(1)$ dice with $n=1$, $NP(2)$ dice with $n=2$, etc.\ in the ensemble \emph{before and after the measurement}. In contrast, the quantum ensemble corresponding to $\ket\psi$ will contain $N$ particles all of which are in the same state $\ket\psi$ (that is, each can yield any of the values $\omega_1,\ldots,\omega_6$) before the measurement, and $NP(\omega_i)$ particles in $\ket{\omega_i}$ \emph{after} the measurement. Only the ensemble before the measurement represents the state $\ket\psi$. The ensemble after measurement is a mixture of six ensembles representing the states $\ket{\omega_1},\ldots,\ket{\omega_6}$.\fn{This is an example of a \emph{mixed} ensemble. These will be discussed in the digression on density matrices, which follows in a while.} \exdone
+
+Having seen the utility of the ensemble concept in quantum theory, we now define and discuss the two statistical variables that characterize an ensemble.
+
+\subhead{Expectation Value}
+
+Given a large ensemble of $N$ particles in a state $\ket\psi$, quantum theory allows us to predict what fraction will yield a value $\omega$ if the variable $\Omega$ is measured. This prediction, however, involves solving the eigenvalue problem of the operator $\Omega$. If one is not interested in such detailed information on the state (or the corresponding ensemble) one can calculate instead an average over the ensemble, called the \emph{expectation value}, $\langle\Omega\rangle$. The expectation value is just the mean value defined in statistics:
+\begin{align*}
+\langle\Omega\rangle&=\sum_iP(\omega_i)\omega_i=\sum_i|\braket{\omega_i}\psi|^2\omega_i\\
+&=\sum_i\braket\psi{\omega_i}\braket{\omega_i}\psi\omega_i\tag{4.2.5}
+\end{align*}
+But for the factors $\omega_i$ multiplying each projection operator $\ket{\omega_i}\bra{\omega_i}$, we could have used $\sum_i\ket{\omega_i}\bra{\omega_i}=I$. To get around this, note that $\omega_i\ket{\omega_i}=\Omega\ket{\omega_i}$. Feeding this in and continuing, we get
+\[\langle\Omega\rangle=\sum_i\mel\psi\Omega{\omega_i}\braket{\omega_i}\psi\]
+Now we can use $\sum_i\ket{\omega_i}\bra{\omega_i}=I$ to get
+\[\langle\Omega\rangle=\mel\psi\Omega\psi\tag{4.2.6}\]
+% Source PDF 147
+\origpage{128}%
+There are a few points to note in connection with this formula.
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item To calculate $\langle\Omega\rangle$, one need only be given the state vector and the operator $\Omega$ (say as a column vector and a matrix, respectively, in some basis). There is no need to find the eigenvectors or eigenvalues of $\Omega$.
+\item If the particle is in an eigenstate of $\Omega$, that is $\Omega\ket\psi=\omega\ket\psi$, then $\langle\Omega\rangle=\omega$.
+\item By the average value of $\Omega$ we mean the average over the ensemble. A given particle will of course yield only one of the eigenvalues upon measurement. The mean value will generally be an inaccessible value for a single measurement unless it accidentally equals an eigenvalue. [A familiar example of this phenomenon is that of the mean number of children per couple, which may be 2.12, although the number in a given family is restricted to be an integer.]
+\end{enumerate}
+
+\subhead{The Uncertainty}
+
+In any situation described probabilistically, another useful quantity to specify besides the mean is the \emph{standard deviation}, which measures the average fluctuation around the mean. It is defined as
+\[\Delta\Omega=\langle(\Omega-\langle\Omega\rangle)^2\rangle^{1/2}\tag{4.2.7}\]
+and often called the root-mean-squared deviation. In quantum mechanics, it is referred to as the \emph{uncertainty in $\Omega$}. If $\Omega$ has a discrete spectrum
+\[(\Delta\Omega)^2=\sum_iP(\omega_i)(\omega_i-\langle\Omega\rangle)^2\tag{4.2.8}\]
+and if it has a continuous spectrum,
+\[(\Delta\Omega)^2=\int P(\omega)(\omega-\langle\Omega\rangle)^2\,d\omega\tag{4.2.9}\]
+Notice that $\Delta\Omega$, just like $\langle\Omega\rangle$, is also calculable given just the state and the operator, for Eq.~(4.2.7) means just
+\[\Delta\Omega=[\mel\psi{(\Omega-\langle\Omega\rangle)^2}\psi]^{1/2}\tag{4.2.10}\]
+
+Usually the expectation value and the uncertainty provide us with a fairly good description of the state. For example, if we are given that a particle has $\langle X\rangle=a$ and $\Delta X=\Delta$, we know that the particle is likely to be spotted near $x=a$, with deviations of order $\Delta$.
+
+So far, we have concentrated on the measurement of a single variable at a time. We now turn our attention to the measurement of more than one variable at a time. (Since no two independent measurements can really be performed at the same time, we really mean the measurement of two or more dynamical variables in rapid succession.)
+
+% Source PDF 148
+\origpage{129}%
+\exercise{4.2.1 \textup(Very Important\textup)} Consider the following operators on a Hilbert space $\Vs^3(C)$:
+\[L_x=\frac{1}{2^{1/2}}\begin{bmatrix}0&1&0\\1&0&1\\0&1&0\end{bmatrix},\quad L_y=\frac{1}{2^{1/2}}\begin{bmatrix}0&-i&0\\i&0&-i\\0&i&0\end{bmatrix},\quad L_z=\begin{bmatrix}1&0&0\\0&0&0\\0&0&-1\end{bmatrix}\]
+
+(1) What are the possible values one can obtain if $L_z$ is measured?
+
+(2) Take the state in which $L_z=1$. In this state what are $\langle L_x\rangle$, $\langle L_x^2\rangle$, and $\Delta L_x$?
+
+(3) Find the normalized eigenstates and the eigenvalues of $L_x$ in $L_z$ basis.
+
+(4) If the particle is in the state with $L_z=-1$, and $L_x$ is measured, what are the possible outcomes and their probabilities?
+
+(5) Consider the state
+\[\ket\psi=\begin{bmatrix}1/2\\1/2\\1/2^{1/2}\end{bmatrix}\]
+in the $L_z$ basis. If $L_z^2$ is measured in this state and a result $+1$ is obtained, what is the state after the measurement? How probable was this result? If $L_z$ is measured, what are the outcomes and respective probabilities?
+
+(6) A particle is in a state for which the probabilities are $P(L_z=1)=1/4$, $P(L_z=0)=1/2$, and $P(L_z=-1)=1/4$. Convince yourself that the most general, normalized state with this property is
+\[\ket\psi=\frac{e^{i\delta_1}}{2}\ket{L_z=1}+\frac{e^{i\delta_2}}{2^{1/2}}\ket{L_z=0}+\frac{e^{i\delta_3}}{2}\ket{L_z=-1}\]
+It was stated earlier on that if $\ket\psi$ is a normalized state then the state $e^{i\theta}\ket\psi$ is a physically equivalent normalized state. Does this mean that the factors $e^{i\delta_i}$ multiplying the $L_z$ eigenstates are irrelevant? [Calculate for example $P(L_x=0)$.]
+\exend
+
+\subhead{Compatible and Incompatible Variables}
+
+A striking feature of quantum theory is that given a particle in a state $\ket\psi$, one cannot say in general that the particle has a definite value for a given dynamical variable $\Omega$: a measurement can yield any eigenvalue $\omega$ for which $\braket\omega\psi$ is not zero. The exceptions are the states $\ket\omega$. A particle in one of these states can be said, as in classical mechanics, to have a value $\omega$ for $\Omega$, since a measurement is assured to give this result. To produce such states we need only take an arbitrary state $\ket\psi$ and measure $\Omega$. The measurement process acts as a filter that lets through just one component of $\ket\psi$, along some $\ket\omega$. The probability that this will happen is $P(\omega)=|\braket\omega\psi|^2$.
+
+We now wish to extend these ideas to more than one variable. We consider first the question of two operators. The extension to more than two will be
+% Source PDF 149
+\origpage{130}%
+straightforward. We ask:
+
+\medskip
+\emph{Question 1.} Is there some multiple filtering process by which we can take an ensemble of particles in some state $\ket\psi$ and produce a state with well-defined values $\omega$ and $\lambda$ for two variables $\Omega$ and $\Lambda$?
+
+\emph{Question 2.} What is the probability that the filtering will give such a state if we start with the state $\ket\psi$?
+\medskip
+
+To answer these questions, let us try to devise a multiple filtering scheme. Let us first measure $\Omega$ on the ensemble described by $\ket\psi$ and take the particles that yield a result $\omega$. These are in a state that has a well-defined value for $\Omega$. We \emph{immediately} measure $\Lambda$ and pick those particles that give a result $\lambda$. Do we have now an ensemble that is in a state with $\Omega=\omega$ and $\Lambda=\lambda$? Not generally. The reason is clear. After the first measurement, we had the system in the state $\ket\omega$, which assured a result $\omega$ for $\Omega$, but nothing definite for $\Lambda$ (since $\ket\omega$ need not be an eigenstate of $\Lambda$). Upon performing the second measurement, the state was converted to
+\[\ket{\psi'}=\ket\lambda\]
+and we are now assured a result $\lambda$ for $\Lambda$, but nothing definite for $\Omega$ (since $\ket\lambda$ need not be an eigenstate of $\Omega$).
+
+In other words, the second filtering generally alters the state produced by the first. This change is just the collapse of the state vector $\ket\omega=\sum\ket\lambda\braket\lambda\omega$ into the eigenstate $\ket\lambda$.
+
+An exception occurs when the state produced after the first measurement is unaffected by the second. This in turn requires that $\ket\omega$ also be an eigenstate of $\Lambda$. The answer to the first question above is then in the affirmative only for the simultaneous eigenstates $\ket{\omega\lambda}$. The means for producing them are just as described above. These kets satisfy the equations
+\begin{gather*}
+\Omega\ket{\omega\lambda}=\omega\ket{\omega\lambda}\tag{4.2.11}\\
+\Lambda\ket{\omega\lambda}=\lambda\ket{\omega\lambda}\tag{4.2.12}
+\end{gather*}
+
+The question that arises naturally is: When will two operators admit simultaneous eigenkets? A necessary (but not sufficient) condition is obtained by operating Eq.~(4.2.12) with $\Omega$, Eq.~(4.2.11) with $\Lambda$, and taking the difference:
+\[(\Omega\Lambda-\Lambda\Omega)\ket{\omega\lambda}=0\tag{4.2.13}\]
+Thus $[\Omega,\Lambda]$ must have eigenkets with zero eigenvalue if simultaneous eigenkets are to exist. A pair of operators $\Omega$ and $\Lambda$ will fall into one of the three classes:
+\begin{enumerate}[nosep,label=\Alph*.]
+\item Compatible: $[\Omega,\Lambda]=0$
+\item Incompatible: $[\Omega,\Lambda]=$ something that obviously has no zero eigenvalue
+\item Others
+\end{enumerate}
+
+% Source PDF 150
+\origpage{131}%
+Class A. If two operators commute, we know a complete basis of simultaneous eigenkets can be found. Each element $\ket{\omega\lambda}$ of this basis has well-defined values for $\Omega$ and $\Lambda$.
+
+Class B. The most famous example of this class is provided by the position and momentum operators $X$ and $P$, which obey the \emph{canonical commutation rule}
+\[[X,P]=i\hbar\tag{4.2.14}\]
+Evidently we cannot ever have $i\hbar\ket\psi=0\ket\psi$ for any nontrivial $\ket\psi$. \emph{This means there doesn't exist even a single ket for which both $X$ and $P$ are well defined.} Any attempt to filter $X$ is ruined by a subsequent filtering for $P$ and vice versa. This is the origin of the famous \emph{Heisenberg uncertainty principle}, which will be developed as we go along.
+
+Class C. In this case there are \emph{some} states that are simultaneous eigenkets. There is nothing very interesting we can say about this case except to emphasize that even if two operators don't commute, one can still find a few common eigenkets, though not a full basis. (Why?)
+
+Let us now turn to the second question of the probability of obtaining a state $\ket{\omega\lambda}$ upon measurement of $\Omega$ and $\Lambda$ in a state $\ket\psi$. We will consider just case A; the question doesn't arise for case B, and case C is not very interesting. (You should be able to tackle case C yourself after seeing the other two cases.)
+
+\medskip
+\emph{Case A.} Let us first assume there is no degeneracy. Thus, to a given eigenvalue $\lambda$, there is just one ket and this must be a simultaneous eigenket $\ket{\omega\lambda}$. Suppose we measured $\Omega$ first. We get $\omega$ with a probability $P(\omega)=|\braket{\omega\lambda}\psi|^2$. After the measurement, the particle is in a state $\ket{\omega\lambda}$. The measurement of $\Lambda$ is certain to yield the result $\lambda$. The probability for obtaining $\omega$ for $\Omega$ and $\lambda$ for $\Lambda$ is just the product of the two probabilities
+\[P(\omega,\lambda)=|\braket{\omega\lambda}\psi|^2\cdot1=|\braket{\omega\lambda}\psi|^2\]
+Notice that if $\Lambda$ were measured first and $\Omega$ next, the probability is the same for getting the results $\lambda$ and $\omega$. Thus if we expand $\ket\psi$ in the complete common eigenbasis as
+\[\ket\psi=\sum\ket{\omega\lambda}\braket{\omega\lambda}\psi\tag{4.2.15a}\]
+then
+\[P(\omega,\lambda)=|\braket{\omega\lambda}\psi|^2=P(\lambda,\omega)\tag{4.2.15b}\]
+
+The reason for calling $\Omega$ and $\Lambda$ compatible if $[\Omega,\Lambda]=0$ is that the measurement of one variable followed by the other doesn't alter the \emph{eigenvalue} obtained in the first measurement and we have in the end a state with a well-defined value for both observables. Note the emphasis on the invariance of the \emph{eigenvalue} under the second measurement. In the non-degenerate case, this implies the invariance of the state vector as well. In the degenerate case, the state vector can change due to the second
+% Source PDF 151
+\origpage{132}%
+measurement, though the eigenvalue will not, as the following example will show. Consider two operators $\Lambda$ and $\Omega$ on $\Vs^3(R)$. Let $\ket{\omega_3\lambda_3}$ be one common eigenvector. Let $\lambda_1=\lambda_2=\lambda$. Let $\omega_1\ne\omega_2$ be the eigenvalues of $\Omega$ in this degenerate space. Let us use as a basis $\ket{\omega_1\lambda}$, $\ket{\omega_2\lambda}$, and $\ket{\omega_3\lambda_3}$. Consider a normalized state
+\[\ket\psi=\alpha\ket{\omega_3\lambda_3}+\beta\ket{\omega_1\lambda}+\gamma\ket{\omega_2\lambda}\tag{4.2.16}\]
+Let us say we measure $\Omega$ first and get $\omega_3$. The state becomes $\ket{\omega_3\lambda_3}$ and the subsequent measurement of $\Lambda$ is assured to give a value $\lambda_3$ and to leave the state alone. Thus $P(\omega_3,\lambda_3)=|\braket{\omega_3\lambda_3}\psi|^2=\alpha^2$. Evidently $P(\omega_3,\lambda_3)=P(\lambda_3,\omega_3)$.
+
+Suppose that the measurement of $\Omega$ gave a value $\omega_1$. The resulting state is $\ket{\omega_1\lambda}$ and the probability for this outcome is $|\braket{\omega_1\lambda}\psi|^2$. The subsequent measurement of $\Lambda$ will leave the state alone and yield the result $\lambda$ with unit probability. Thus $P(\omega_1,\lambda)$ is the product of the probabilities:
+\[P(\omega_1,\lambda)=|\braket{\omega_1\lambda}\psi|^2\cdot1=|\braket{\omega_1\lambda}\psi|^2=\beta^2\tag{4.2.17}\]
+
+Let us now imagine the measurements carried out in reverse order. Let the result of the measurement be $\lambda$. The state $\ket{\psi'}$ after measurement is the projection of $\ket\psi$ in the degenerate $\lambda$ eigenspace:
+\[\ket{\psi'}=\frac{\Pj_\lambda\ket\psi}{|\braket{\Pj_\lambda\psi}{\Pj_\lambda\psi}|^{1/2}}=\frac{\beta\ket{\omega_1\lambda}+\gamma\ket{\omega_2\lambda}}{(\beta^2+\gamma^2)^{1/2}}\tag{4.2.18}\]
+where, in the expression above, the projected state has been normalized. The probability for this outcome is $P(\lambda)=\beta^2+\gamma^2$, the square of the projection of $\ket\psi$ in the eigenspace. If $\Omega$ is measured now, both results $\omega_1$ and $\omega_2$ are possible. The probability for obtaining $\omega_1$ is $|\braket{\omega_1\lambda}{\psi'}|^2=\beta^2/(\beta^2+\gamma^2)$. Thus, the probability for the result $\Lambda=\lambda$, $\Omega=\omega_1$, is the product of the probabilities:
+\[P(\lambda,\omega_1)=(\beta^2+\gamma^2)\cdot\frac{\beta^2}{\beta^2+\gamma^2}=\beta^2=P(\omega_1,\lambda)\tag{4.2.19}\]
+Thus $P(\omega_1,\lambda)=P(\lambda,\omega_1)$ independent of the degeneracy. \emph{But this time the state suffered a change due to the second measurement} (unless by accident $\ket{\psi'}$ has no component along $\ket{\omega_2\lambda}$). Thus compatibility generally implies the invariance under the second measurement of the \emph{eigenvalue} measured in the first. Therefore, the state can only be said to remain in the same eigenspace after the second measurement. If the first eigenvalue is non-degenerate, the eigenspace is one dimensional and the state vector itself remains invariant.
+
+In our earlier discussion on how to produce well-defined states $\ket\psi$ for testing quantum theory, it was observed that the measurement process could itself be used as a preparation mechanism: if the measurement of $\Omega$ on an arbitrary, unknown initial state given a result $\omega$, we are sure we have the state $\ket\psi=\ket\omega$. But this presumes $\omega$ is not a degenerate eigenvalue. If it is degenerate, we cannot nail down the state, except to within an eigenspace. It was therefore suggested that we stick to variables with a nondegenerate spectrum. We can now lift that restriction. Let us
+% Source PDF 152
+\origpage{133}%
+say a degenerate eigenvalue $\omega$ for the variable $\Omega$ was obtained. We have then some vector in the $\omega$ eigenspace. We now measure another compatible variable $\Lambda$. If we get a result $\lambda$, we have a definite state $\ket{\omega\lambda}$, unless the value $(\omega,\lambda)$ itself is degenerate. We must then measure a third variable $\Gamma$ compatible with $\Omega$ and $\Lambda$ and so on. Ultimately we will get a state that is unique, given all the simultaneous eigenvalues: $\ket{\omega,\lambda,\gamma,\ldots}$. It is presumed that such a set of compatible observables, called a \emph{complete set of commuting observables}, exists. To prepare a state for studying quantum theory then, we take an arbitrary initial state and filter it by a sequence of compatible measurements till it is down to a unique, known vector. Any nondegenerate operator, all by itself, is a ``complete set.''
+
+Incidentally, even if the operators $\Omega$ and $\Lambda$ are incompatible, we can specify the probability $P(\omega,\lambda)$ that the measurement of $\Omega$ followed by that of $\Lambda$ on a state $\ket\psi$ will give the results $\omega$ and $\lambda$, respectively. However, the following should be noted:
+
+(1) $P(\omega,\lambda)\ne P(\lambda,\omega)$ in general.
+
+(2) The probability $P(\omega,\lambda)$ is not the probability for producing a final state that has well-defined values $\omega$ and $\lambda$ for $\Omega$ and $\Lambda$. (Such a state doesn't exist by the definition of incompatibility.) The state produced by the two measurements is just the eigenstate of the second operator with the measured eigenvalue.
+
+\subhead{The Density Matrix---a Digression}
+
+So far\fn{This digression may be omitted or postponed without loss of continuity. [This note is attached to the heading in the original.]} we have considered ensembles of $N$ systems all in the same state $\ket\psi$. They are hard to come by in practice. More common are ensembles of $N$ systems, $n_i$ $(i=1,2,\ldots,k)$ of which are in the state $\ket i$. (We restrict ourselves to the case where $\ket i$ is an element of an orthonormal basis.) Thus the ensemble is described by $k$ kets $\ket1,\ket2,\ldots,\ket k$, and $k$ \emph{occupancy numbers} $n_1,\ldots,n_k$. A convenient way to assemble all this information is in the form of the \emph{density matrix} (which is really an operator that becomes a matrix in some basis):
+\[\rho=\sum_ip_i\ket i\bra i\tag{4.2.20}\]
+where $p_i=n_i/N$ is the probability that a system picked randomly out of the ensemble is in the state $\ket i$. The ensembles we have dealt with so far are said to be \emph{pure}; they correspond to all $p_i=0$ except one. A general ensemble is \emph{mixed}.
+
+Consider now the ensemble average of $\Omega$. It is
+\[\langle\bar\Omega\rangle=\sum_ip_i\mel i\Omega i\tag{4.2.21}\]
+The bar on $\langle\bar\Omega\rangle$ reminds us that two kinds of averaging have been carried out: a quantum average $\mel i\Omega i$ for each system in $\ket i$ and a classical average over the
+% Source PDF 153
+\origpage{134}%
+systems in different states $\ket i$. Observe that\ednote{The first sum is printed as a sum over $i$ in the original.}
+\begin{align*}
+\Tr(\Omega\rho)&=\sum_j\mel j{\Omega\rho}j\\
+&=\sum_j\sum_i\mel j\Omega i\braket ijp_i=\sum_i\sum_j\braket ij\mel j\Omega ip_i\\
+&=\sum_i\mel i\Omega ip_i\\
+&=\langle\bar\Omega\rangle\tag{4.2.22}
+\end{align*}
+The density matrix contains all the statistical information about the ensemble. Suppose we want, not $\langle\bar\Omega\rangle$, but instead $\overline{P(\omega)}$, the probability of obtaining a particular value $\omega$. We first note that, for a pure ensemble,
+\[P(\omega)=|\braket\omega\psi|^2=\braket\psi\omega\braket\omega\psi=\mel\psi{\Pj_\omega}\psi=\langle\Pj_\omega\rangle\]
+which combined with Eq.~(4.2.22) tells us that
+\[\overline{P(\omega)}=\Tr(\Pj_\omega\rho)\]
+The following results may be easily established:
+\[\begin{array}{@{}l@{\;}l@{\qquad}l@{}}
+(1)&\rho^\dagger=\rho\\
+(2)&\Tr\rho=1\\
+(3)&\rho^2=\rho&\text{for a pure ensemble}\\
+(4)&\rho=(1/k)I&\text{for an ensemble uniformly distributed over $k$ states}\\
+(5)&\Tr\rho^2\le1&\text{(equality holds for a pure ensemble)}
+\end{array}\tag{4.2.23}\]
+You are urged to convince yourself of these relations.
+
+\example{4.2.4} To gain more familiarity with quantum theory let us consider an infinite-dimensional ket $\ket\psi$ expanded in the basis $\ket x$ of the position operator $X$:
+\[\ket\psi=\int_{-\infty}^\infty\ket x\braket x\psi\,dx=\int_{-\infty}^\infty\ket x\psi(x)\,dx\]
+We call $\psi(x)$ the wave function (in the $X$ basis). Let us assume $\psi(x)$ is a Gaussian, that is, $\psi(x)=A\exp[-(x-a)^2/2\Delta^2]$ (Fig.~4.2a). We now try to extract information about this state by using the postulates. Let us begin by normalizing the state:
+\begin{align*}
+1=\braket\psi\psi&=\int_{-\infty}^\infty\braket\psi x\braket x\psi\,dx=\int_{-\infty}^\infty|\psi(x)|^2\,dx\\
+&=\int_{-\infty}^\infty A^2e^{-(x-a)^2/\Delta^2}\,dx=A^2(\pi\Delta^2)^{1/2}\quad\text{(see Appendix A.2)}
+\end{align*}
+% Source PDF 154
+\origpage{135}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig04_02}
+  \caption{(a) The modulus of the wave function, $|\braket x\psi|=|\psi(x)|$. (b) The modulus of the wave function, $|\braket p\psi|=|\psi(p)|$.}\label{fig:4.2}
+\end{figure}
+So the normalized state is
+\[\psi(x)=\frac{1}{(\pi\Delta^2)^{1/4}}e^{-(x-a)^2/2\Delta^2}\]
+The probability for finding the particle between $x$ and $x+dx$ is
+\[P(x)\,dx=|\psi(x)|^2\,dx=\frac{1}{(\pi\Delta^2)^{1/2}}e^{-(x-a)^2/\Delta^2}\,dx\]
+which looks very much like Fig.~4.2a. Thus the particle is most likely to be found around $x=a$, and chances of finding it away from this point drop rapidly beyond a distance $\Delta$. We can quantify these statements by calculating the expectation value and uncertainty for $X$. Let us do so.
+
+Now, the operator $X$ defined in postulate II is the same one we discussed at length in Section~1.10. Its action in the $X$ basis is simply to multiply by $x$, i.e., if
+\[\braket x\psi=\psi(x)\]
+then,
+\begin{align*}
+\mel xX\psi&=\int_{-\infty}^\infty\mel xX{x'}\braket{x'}\psi\,dx'=\int_{-\infty}^\infty x\delta(x-x')\psi(x')\,dx'\\
+&=x\psi(x)
+\end{align*}
+Using this result, the mean or expectation value of $X$ is
+\begin{align*}
+\langle X\rangle=\mel\psi X\psi&=\int_{-\infty}^\infty\braket\psi x\mel xX\psi\,dx\\
+&=\int_{-\infty}^\infty\psi^*(x)x\psi(x)\,dx\\
+&=\frac{1}{(\pi\Delta^2)^{1/2}}\int_{-\infty}^\infty e^{-(x-a)^2/\Delta^2}x\,dx
+\end{align*}
+% Source PDF 155
+\origpage{136}%
+If we define $y=x-a$,
+\begin{align*}
+\langle X\rangle&=\frac{1}{(\pi\Delta^2)^{1/2}}\int_{-\infty}^\infty(y+a)\,e^{-y^2/\Delta^2}\,dy\\
+&=a
+\end{align*}
+We should have anticipated this result of course, since the probability density is symmetrically distributed around $x=a$.
+
+Next, we calculate the fluctuations around $\langle X\rangle=a$, i.e., the uncertainty
+\begin{align*}
+\Delta X&=[\mel\psi{(X-\langle X\rangle)^2}\psi]^{1/2}\\
+&=[\mel\psi{X^2-2X\langle X\rangle+\langle X\rangle^2}\psi]^{1/2}\\
+&=[\mel\psi{X^2-\langle X\rangle^2}\psi]^{1/2}\qquad(\text{since }\mel\psi X\psi=\langle X\rangle)\\
+&=[\langle X^2\rangle-\langle X\rangle^2]^{1/2}\\
+&=[\langle X^2\rangle-a^2]^{1/2}
+\end{align*}
+Now
+\begin{align*}
+\langle X^2\rangle&=\frac{1}{(\pi\Delta^2)^{1/2}}\int_{-\infty}^\infty e^{-(x-a)^2/2\Delta^2}\cdot x^2\cdot e^{-(x-a)^2/2\Delta^2}\,dx\\
+&=\frac{1}{(\pi\Delta^2)^{1/2}}\int_{-\infty}^\infty e^{-y^2/\Delta^2}(y^2+2ya+a^2)\,dy=\frac{\Delta^2}{2}+0+a^2
+\end{align*}
+So
+\[\Delta X=\frac{\Delta}{2^{1/2}}\]
+
+So much for the information on the variable $X$. Suppose we next want to know the probability distribution for different values of another dynamical variable, say the momentum $P$.
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item First we must construct the operator $P$ in this basis.
+\item Then we must find its eigenvalues $p$, and eigenvectors $\ket p$.
+\item Finally, we must take the inner product $\braket p\psi$.
+\item If $p$ is discrete, $|\braket{p_i}\psi|^2=P(p_i)$, and if $p$ is continuous, $|\braket p\psi|^2=P(p)$, the probability density.
+\end{enumerate}
+Now, the $P$ operator is just the $K$ operator discussed in Section~1.10 multiplied by $\hbar$ and has the action of $-i\hbar\,d/dx$ in the $X$ basis, for if
+\[\braket x\psi=\psi(x)\]
+% Source PDF 156
+\origpage{137}%
+then
+\begin{align*}
+\mel xP\psi&=\int_{-\infty}^\infty\mel xP{x'}\braket{x'}\psi\,dx'\\
+&=\int_{-\infty}^\infty[-i\hbar\delta'(x-x')]\psi(x')\,dx'\qquad\text{(Postulate II)}\\
+&=-i\hbar\frac{d\psi}{dx}
+\end{align*}
+Thus, if we project the eigenvalue equation
+\[P\ket p=p\ket p\]
+onto the $X$ basis, we get
+\[\mel xPp=p\braket xp\]
+or
+\[-i\hbar\frac{d\psi_p(x)}{dx}=p\psi_p(x)\]
+where $\psi_p(x)=\braket xp$. The solutions, normalized to the Dirac delta function\fn{Here we want $\braket p{p'}=\delta(p-p')=\delta(k-k')/\hbar$, where $p=\hbar k$. This explains the $(2\pi\hbar)^{-1/2}$ normalization factor.} are (from Section~1.10)
+\[\psi_p(x)=\frac{1}{(2\pi\hbar)^{1/2}}e^{ipx/\hbar}\]
+Now we can compute
+\begin{align*}
+\braket p\psi&=\int\braket px\braket x\psi\,dx=\int\psi_p^*(x)\psi(x)\,dx\\
+&=\int_{-\infty}^\infty\frac{e^{-ipx/\hbar}}{(2\pi\hbar)^{1/2}}\frac{e^{-(x-a)^2/2\Delta^2}}{(\pi\Delta^2)^{1/4}}\,dx=\left(\frac{\Delta^2}{\pi\hbar^2}\right)^{1/4}e^{-ipa/\hbar}\,e^{-p^2\Delta^2/2\hbar^2}
+\end{align*}
+The modulus of $\psi(p)$ is a Gaussian (Fig.~4.2b) of width $\hbar/2^{1/2}\Delta$. It follows that $\langle P\rangle=0$, and $\Delta P=\hbar/2^{1/2}\Delta$. Since $\Delta X=\Delta/2^{1/2}$; we get the relation
+\[\Delta X\cdot\Delta P=\hbar/2\]
+% Source PDF 157
+\origpage{138}%
+The Gaussian happens to saturate the lower bound of the uncertainty relation (to be formally derived in chapter 9):
+\[\Delta X\cdot\Delta P\ge\hbar/2\]
+
+The uncertainty relation is a consequence of the general fact that anything narrow in one space is wide in the transform space and vice versa. So if you are a 110-lb weakling and are taunted by a 600-lb bully, just ask him to step into momentum space! \exdone
+
+This is a good place to point out that the plane waves $e^{ipx/\hbar}$ (and \emph{all improper vectors}, i.e., vectors that can't be normalized to unity but only to the Dirac delta function) are introduced into the formalism as purely mathematical entities. Our inability to normalize them to unity translates into our inability to associate with them a sensible absolute probability distribution, so essential to the physical interpretation of the wave function. In the present case we have a particle whose relative probability density is uniform in all of space. Thus the absolute probability of finding it in any finite volume, even as big as our solar system, is zero. Since any particle that we are likely to be interested in will definitely be known to exist in some finite volume of such large dimensions, it is clear that no physically interesting state will be given by a plane wave. But, since the plane waves are eigenfunctions of $P$, does it mean that states of well-defined momentum do not exist? Yes, in the strict sense. However, there do exist states that are both normalizable to unity (i.e., correspond to \emph{proper} vectors) and come arbitrarily close to having a precise momentum. For example, a wave function that behaves as $e^{ip_0x/\hbar}$ over a large region of space and tapers off to zero beyond, will be normalizable to unity and will have a Fourier transform so sharply peaked at $p=p_0$ that momentum measurements will only give results practically indistinguishable from $p_0$. Thus there is no conflict between the fact that plane waves are unphysical, while states of well-defined momentum exist, for ``well defined'' never means ``mathematically exact,'' but only ``exact to any measurable accuracy.'' Thus a particle coming out of some accelerator with some advertised momentum, say $500$ GeV$/c$, is in a proper normalizable state (since it is known to be located in our laboratory) and not in a plane wave state corresponding to $\ket{p=500\text{ GeV}/c}$.
+
+But despite all this, we will continue to use the eigenkets $\ket p$ as basis vectors and to speak of a particle being the state $\ket p$, because these vectors are so much more convenient to handle mathematically than the proper vectors. It should, however, be borne in mind that when we say a particle is (coming out of the accelerator) in a state $\ket{p_0}$, it is really in a proper state with a momentum space wave function so sharply peaked at $p=p_0$ that it may be replaced by a delta function $\delta(p-p_0)$.
+
+The other set of improper kets we will use in the same spirit are the position eigenkets $\ket x$, which also form a convenient basis. Again, when we speak of a particle being in a state $\ket{x_0}$ we shall mean that its wave function is so sharply peaked at $x=x_0$ that it may be treated as a delta function to a good accuracy.\fn{Thus, by the physical Hilbert space, we mean the space of interest to physicists, not one whose elements all correspond to physically realizable states.}
+
+% Source PDF 158
+\origpage{139}%
+Occasionally, the replacement of a proper wave function by its improper counterpart turns out to be a poor approximation. Here is an example from Chapter 19: Consider the probability that a particle coming out of an accelerator with a nearly exact momentum scatters off a target and enters a detector placed far away, and not in the initial direction. Intuition says that the answer must be zero if the target is absent. This reasonable condition is violated if we approximate the initial state of the particle by a plane wave (which is nonzero everywhere). So we proceed as follows. In the vicinity of the target, we use the plane wave to approximate the initial wave function, for the two are indistinguishable over the (finite and small) range of influence of the target. At the detector, however, we go back to the proper wave (which has tapered off) to represent the initial state.
+
+\exercise{4.2.2*} Show that for a real wave function $\psi(x)$, the expectation value of momentum $\langle P\rangle=0$. (Hint: Show that the probabilities for the momenta $\pm p$ are equal.) Generalize this result to the case $\psi=c\psi_r$, where $\psi_r$ is real and $c$ an arbitrary (real or complex) constant. (Recall that $\ket\psi$ and $\alpha\ket\psi$ are physically equivalent.)
+
+\exercise{4.2.3*} Show that if $\psi(x)$ has mean momentum $\langle P\rangle$, $e^{ip_0x/\hbar}\psi(x)$ has mean momentum $\langle P\rangle+p_0$.
+\exend
+
+\example{4.2.5} The collapse of the state vector and the uncertainty principle play a vital role in explaining the following extension of the double slit experiment. Suppose I say, ``I don't believe that a given particle (let us say an electron) doesn't really go through one slit or the other. So I will set up a light source in between the slits to the right of the screen. Each passing electron will be exposed by the beam and I note which slit it comes out of. Then I note where it arrives on the screen. I make a table of how many electrons arrive at each $x$ and which slit they came from. Now there is no escape from the conclusion that the number arriving at a given $x$ is the sum of the numbers arriving via $S_1$ and $S_2$. So much for quantum theory and its interference pattern!''
+
+But the point of course is that quantum theory no longer predicts an interference pattern! The theory says that if an electron of definite momentum $p$ is involved, the corresponding wave function is a wave with a well-defined wave number $k=p/\hbar$, which interferes with itself and produces a nice interference pattern. This prediction is valid only as long as the state of the electron is what we say it is. But this state is necessarily altered by the light source, which upon measuring the position of the electron (as being next to $S_1$, say) changes its wave function from something that was extended in space to something localized near $S_1$. Once the state is changed, the old prediction of interference is no longer valid.
+
+Now, once in a while some electrons will get to the detectors without being detected by the light source. We note where these arrive, but cannot classify them as coming via $S_1$ or $S_2$. When the distribution of just these electrons is plotted; sure enough we get the interference pattern. We had better, for quantum theory predicts it, the state not having been tampered with in these cases.
+
+The above experiment can also be used to demystify to some extent the collapse of the wave function under measurement. Why is it that even the ideal measurement produces unavoidable changes in the state? The answer, as we shall see, has to do with the fact that $\hbar$ is not zero.
+
+% Source PDF 159
+\origpage{140}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig04_03}
+  \caption{Light of frequency $\lambda$ bounces off the electron, enters the objective $O$ of the microscope, and enters the eye $E$ of the observer.}\label{fig:4.3}
+\end{figure}
+
+Consider the schematic set up in Fig.~4.3. Light of wavelength $\lambda$ illuminates an electron ($e^-$), enters the objective ($O$) of a microscope ($M$) and reaches our eye ($E$). If $\delta\theta$ is the opening angle of the cone of light entering the objective after interacting with electron, classical optics limits the accuracy of the position measurement by an uncertainty
+\[\Delta X\cong\lambda/\sin\delta\theta\]
+Both classically and quantum mechanically, we can reduce $\Delta X$ to 0 by reducing $\lambda$ to zero.\fn{This would be the ideal position measurement.} In the latter description however, the improved accuracy in the position measurement is at the expense of producing an increased uncertainty in the $x$ component ($p_x$) of the electron momentum. The reason is that light of wavelength $\lambda$ is not a continuous wave whose impact on the electron momentum may be arbitrarily reduced by a reduction of its amplitude, but rather a flux of photons of momentum $p=2\pi\hbar/\lambda$. As $\lambda$ decreases, the collisions between the electron and the photons become increasingly violent. This in itself would not lead to an uncertainty in the electron momentum, were it not for the fact that the $x$ component of the photons entering the objective can range from 0 to $p\sin\delta\theta=2\pi\hbar\sin\delta\theta/\lambda$. Since at least one photon must reach our eyes after bouncing off the electron for us to see it, there is a minimum uncertainty in the recoil momentum of the electron given by
+\[\Delta P_x\simeq\frac{2\pi\hbar}{\lambda}\sin\delta\theta\]
+Consequently, we have at the end of our measurement an electron whose position and momenta are uncertain by $\Delta X$ and $\Delta P_x$ such that
+\[\Delta X\cdot\Delta P_x\simeq2\pi\hbar\simeq\hbar\]
+[The symbols $\Delta X$ and $\Delta P_x$ are not precisely the quantities defined in Eq.~(4.2.7) but are of the same order of magnitude.] This is the famous \emph{uncertainty principle}. There is no way around it. If we soften the blow of each photon by increasing $\lambda$ or narrow the objective to better constrain the final photon momentum, we lose in resolution.
+% Source PDF 160
+\origpage{141}%
+More elaborate schemes, which determine the recoil of the microscope, are equally futile. Note that if $\hbar$ were 0, we could have $\Delta X$ and $\Delta P_x$ simultaneously 0. Physically, it means that we can increase our position resolution without increasing the punch carried by the photons. Of course $\hbar$ is not zero and we can't make it zero in any experiment. But what we can do is to use bigger and bigger objects for our experiment so that in the scale of these objects $\hbar$ appears to be negligible. We then regain classical mechanics. The position of a billiard ball can be determined very well by shining light on it, but this light hardly affects its momentum. This is why one imagines in classical mechanics that momentum and position can be well defined simultaneously. \exdone
+
+\subhead{Generalization to More Degrees of Freedom}
+
+Our discussion so far has been restricted to a system with one degree of freedom---namely, a single particle in one dimension. We now extend our domain to a system with $N$ degrees of freedom. The only modification is in postulate II, which now reads as follows.
+
+\begin{stmt}
+\emph{Postulate II.} Corresponding to the $N$ Cartesian coordinates $x_1,\ldots,x_N$ describing the classical system, there exist in quantum theory $N$ mutually commuting operators $X_1,\ldots,X_N$. In the simultaneous eigenbasis $\ket{x_1,x_2,\ldots,x_N}$ of these operators, called the \emph{coordinate basis} and normalized as
+\[\braket{x_1,x_2,\ldots,x_N}{x_1',x_2',\ldots,x_N'}=\delta(x_1-x_1')\ldots\delta(x_N-x_N')\]
+(the product of delta functions vanishes unless all the arguments vanish) we have the following correspondence:
+\begin{gather*}
+\ket\psi\to\braket{x_1,\ldots,x_N}\psi=\psi(x_1,\ldots,x_N)\\
+X_i\ket\psi\to\mel{x_1,\ldots,x_N}{X_i}\psi=x_i\psi(x_1,\ldots,x_N)\\
+P_i\ket\psi\to\mel{x_1,\ldots,x_N}{P_i}\psi=-i\hbar\pd{}{x_i}\psi(x_1,\ldots,x_N)
+\end{gather*}
+$P_i$ being the momentum operator corresponding to the classical momentum $p_i$. Dependent dynamical variables $\omega(x_i,p_j)$ are represented by operators $\Omega=\omega(x_i\to X_i,p_j\to P_j)$.
+\end{stmt}
+
+The other postulates remain the same. For example $|\psi(x_1,\ldots,x_N)|^2\times dx_1\ldots dx_N$ is the probability that the particle coordinates lie between $x_1,x_2,\ldots,x_N$ and $x_1+dx_1,x_2+dx_2,\ldots,x_N+dx_N$.
+
+This postulate is stated in terms of Cartesian coordinates since only in terms of these can one express the operator assignments in the simple form $X_i\to x_i$, $P_i\to-i\hbar\,\partial/\partial x_i$. Once the substitutions have been made and the desired equations obtained in the coordinate basis, one can perform any desired change of variable before solving them. Suppose, for example, that we want to find the eigenvalues and
+% Source PDF 161
+\origpage{142}%
+eigenvectors of the operator $\Omega$, corresponding to the classical variable
+\[\omega=\frac{p_1^2+p_2^2+p_3^2}{2m}+x_1^2+x_2^2+x_3^2\tag{4.2.24}\]
+where $x_1$, $x_2$, and $x_3$ are the three Cartesian coordinates and $p_i$ the corresponding momenta of a particle of mass $m$ in three dimensions. Since the coordinates are usually called $x$, $y$, and $z$, let us follow this popular notation and rewrite Eq.~(4.2.24) as
+\[\omega=\frac{p_x^2+p_y^2+p_z^2}{2m}+x^2+y^2+z^2\tag{4.2.25}\]
+To solve the equation
+\[\Omega\ket\omega=\omega\ket\omega\]
+with
+\[\Omega=\frac{P_x^2+P_y^2+P_z^2}{2m}+X^2+Y^2+Z^2\]
+we make the substitution
+\begin{gather*}
+\ket\omega\to\psi_\omega(x,y,z)\\
+X\to x,\qquad P_x\to-i\hbar\pd{}{x}
+\end{gather*}
+etc.\ and get
+\[\left[\frac{-\hbar^2}{2m}\left(\pdd{}x+\pdd{}y+\pdd{}z\right)+x^2+y^2+z^2\right]\psi_\omega(x,y,z)=\omega\psi_\omega(x,y,z)\tag{4.2.26}\]
+Once we have obtained this differential equation, we can switch to any other set of coordinates. In the present case the spherical coordinates $r$, $\theta$, and $\phi$ recommend themselves. Since
+\begin{multline*}
+\pdd{}x+\pdd{}y+\pdd{}z\\
+\equiv\nabla^2\equiv\frac{1}{r^2}\left[\pd{}r\left(r^2\pd{}r\right)+\frac{1}{\sin\theta}\pd{}\theta\left(\sin\theta\pd{}\theta\right)+\frac{1}{\sin^2\theta}\pdd{}\phi\right]
+\end{multline*}
+% Source PDF 162
+\origpage{143}%
+Eq.~(4.2.26) becomes
+\begin{multline*}
+\frac{-\hbar^2}{2m}\left[\frac{1}{r^2}\pd{}r\left(r^2\pd{\psi_\omega}r\right)+\frac{1}{r^2\sin\theta}\pd{}\theta\left(\sin\theta\pd{\psi_\omega}\theta\right)+\frac{1}{r^2\sin^2\theta}\pdd{\psi_\omega}\phi\right]\\
++r^2\psi_\omega=\omega\psi_\omega\tag{4.2.27}
+\end{multline*}
+
+What if we wanted to go directly from $\omega$ in spherical coordinates
+\[\omega=\frac{1}{2m}\left(p_r^2+\frac{p_\theta^2}{r^2}+\frac{p_\phi^2}{r^2\sin^2\theta}\right)+r^2\]
+to Eq.~(4.2.27)? It is clear upon inspection that there exists no simple rule [such as $p_r\to(-i\hbar\,\partial/\partial r)$] for replacing the classical momenta by differential operators in $r$, $\theta$, and $\phi$ which generates Eq.~(4.2.27) starting from the $\omega$ above. There does exist a complicated procedure for quantizing in non-Cartesian coordinates, but we will not discuss it, since the recipe eventually reproduces what the Cartesian recipe (which seems to work\fn{In the sense that in cases where comparison with experiment is possible, as in say the hydrogen spectrum, there is agreement.}) yields so readily.
+
+There are further generalizations, namely, to relativistic quantum mechanics and to quantum mechanics of systems in which particles are created and destroyed (so that the number of degrees of freedom changes!). Except for a brief discussion of these toward the end of the program, we will not address these matters.
+
+\section{The Schr\"odinger Equation (Dotting Your \texorpdfstring{$i$}{i}'s and Crossing Your \texorpdfstring{$\hbar$}{h-bar}'s)}
+
+Having discussed in some detail the state at a given time, we now turn our attention to postulate IV, which specifies the change of this state with time. According to this postulate, the state obeys the Schr\"odinger equation
+\[i\hbar\frac{d}{dt}\ket{\psi(t)}=H\ket{\psi(t)}\tag{4.3.1}\]
+Our discussion of this equation is divided into three sections:
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item Setting up the equation
+\item General approach to its solution
+\item Choosing a basis for solving the equation
+\end{enumerate}
+
+\subhead{Setting Up the Schr\"odinger Equation}
+
+To set up the Schr\"odinger equation one must simply make the substitution $\Ham(x\to X,p\to P)$, where $\Ham$ is the classical Hamiltonian for the same problem. Thus,
+% Source PDF 163
+\origpage{144}%
+if we are describing a harmonic oscillator, which is classically described by the Hamiltonian
+\[\Ham=\frac{p^2}{2m}+\frac12m\omega^2x^2\tag{4.3.2}\]
+the Hamiltonian operator in quantum mechanics is
+\[H=\frac{P^2}{2m}+\frac12m\omega^2X^2\tag{4.3.3}\]
+In three dimensions, the Hamiltonian operator for the quantum oscillator is likewise
+\[H=\frac{P_x^2+P_y^2+P_z^2}{2m}+\frac12m\omega^2(X^2+Y^2+Z^2)\tag{4.3.4}\]
+assuming the force constant is the same in all directions.
+
+If the particle in one dimension is subject to a constant force $f$, then
+\[\Ham=\frac{p^2}{2m}-fx\]
+and
+\[H=\frac{P^2}{2m}-fX\tag{4.3.5}\]
+
+For a particle of charge $q$ in an electromagnetic field in three dimensions,
+\[\Ham=\frac{|\vect p-(q/c)\vect A(\vect r,t)|^2}{2m}+q\phi(\vect r,t)\tag{4.3.6}\]
+In constructing the corresponding quantum Hamiltonian operator, we must use the symmetrized form
+\[H=\frac{1}{2m}\left(\vect P\cdot\vect P-\frac qc\vect P\cdot\vect A-\frac qc\vect A\cdot\vect P+\frac{q^2}{c^2}\vect A\cdot\vect A\right)+q\phi\tag{4.3.7}\]
+since $\vect P$ does not commute with $\vect A$, which is a function of $X$, $Y$, and $Z$.
+
+In this manner one can construct the Hamiltonian $H$ for any problem with a classical counterpart. Problems involving spin have no classical counterparts and some improvisation is called for. We will discuss this question when we study spin in some detail in Chapter 14.
+
+% Source PDF 164
+\subhead{General Approach to the Solution}
+\origpage{145}%
+
+Let us first assume that $H$ has no explicit $t$ dependence. In this case the equation
+\[i\hbar\ket{\dot\psi}=H\ket\psi\]
+is analogous to equations discussed in Chapter 1
+\[\ket{\ddot x}=\Omega\ket x\]
+and
+\[\ket{\ddot\psi}=-K^2\ket\psi\]
+describing the coupled masses and the vibrating string, respectively. Our approach will once again be to find the eigenvectors and eigenvalues of $H$ and to construct the propagator $U(t)$ in terms of these. Once we have $U(t)$, we can write
+\[\ket{\psi(t)}=U(t)\ket{\psi(0)}\]
+There is no need to make assumptions about $\ket{\dot\psi(0)}$ here, since it is determined by Eq.~(4.3.1):
+\[\ket{\dot\psi(0)}=\frac{-i}{\hbar}H\ket{\psi(0)}\]
+In other words, Schr\"odinger's equation is first order in time, and the specification of $\ket\psi$ at $t=0$ is sufficient initial-value datum.
+
+Let us now construct an explicit expression for $U(t)$ in terms of $\ket E$, the normalized eigenkets of $H$ with eigenvalues $E$ which obey
+\[H\ket E=E\ket E\tag{4.3.8}\]
+This is called the \emph{time-independent Schr\"odinger equation}. Assume that we have solved it and found the kets $\ket E$. If we expand $\ket\psi$ as
+\[\ket{\psi(t)}=\sum\ket E\braket E{\psi(t)}\equiv\sum a_E(t)\ket E\tag{4.3.9}\]
+the equation for $a_E(t)$ follows if we act on both sides with $(i\hbar\,\partial/\partial t-H)$:
+\[0=(i\hbar\,\partial/\partial t-H)\ket{\psi(t)}=\sum(i\hbar\dot a_E-Ea_E)\ket E\Rightarrow i\hbar\dot a_E=Ea_E\tag{4.3.10}\]
+where we have used the linear independence of the kets $\ket E$. The solution to Eq.~(4.3.10) is
+\[a_E(t)=a_E(0)\,e^{-iEt/\hbar}\tag{4.3.11a}\]
+% Source PDF 165
+\origpage{146}%
+or
+\[\braket E{\psi(t)}=\braket E{\psi(0)}\,e^{-iEt/\hbar}\tag{4.3.11b}\]
+so that
+\[\ket{\psi(t)}=\sum_E\ket E\braket E{\psi(0)}\,e^{-iEt/\hbar}\tag{4.3.12}\]
+We can now extract $U(t)$:
+\[U(t)=\sum_E\ket E\bra E\,e^{-iEt/\hbar}\tag{4.3.13}\]
+We have been assuming that the energy spectrum is discrete and nondegenerate. If $E$ is degenerate, one must first introduce an extra label $\alpha$ (usually the eigenvalue of a compatible observable) to specify the states. In this case
+\[U(t)=\sum_\alpha\sum_E\ket{E,\alpha}\bra{E,\alpha}\,e^{-iEt/\hbar}\]
+If $E$ is continuous, the sum must be replaced by an integral. The normal modes
+\[\ket{E(t)}=\ket E\,e^{-iEt/\hbar}\]
+are also called \emph{stationary states} for the following reason: the probability distribution $P(\omega)$ for any variable $\Omega$ is time-independent in such a state:
+\begin{align*}
+P(\omega,t)&=|\braket\omega{\psi(t)}|^2\\
+&=|\braket\omega{E(t)}|^2\\
+&=|\braket\omega E\,e^{-iEt/\hbar}|^2\\
+&=|\braket\omega E|^2\\
+&=P(\omega,0)
+\end{align*}
+
+There exists another expression for $U(t)$ besides the sum, Eq.~(4.3.13), and that is
+\[U(t)=e^{-iHt/\hbar}\tag{4.3.14}\]
+If this exponential series converges (and it sometimes does not), this form of $U(t)$ can be very useful. (Convince yourself that $\ket{\psi(t)}=e^{-iHt/\hbar}\ket{\psi(0)}$ satisfies Schr\"odinger's equation.)
+
+Since $H$ (the energy operator) is Hermitian, it follows that $U(t)$ is unitary. We may therefore think of the time evolution of a ket $\ket{\psi(t)}$ as a ``rotation'' in Hilbert
+% Source PDF 166
+\origpage{147}%
+space. One immediate consequence is that the norm $\braket{\psi(t)}{\psi(t)}$ is invariant:
+\[\braket{\psi(t)}{\psi(t)}=\mel{\psi(0)}{U^\dagger(t)U(t)}{\psi(0)}=\braket{\psi(0)}{\psi(0)}\tag{4.3.15}\]
+so that a state, once normalized, stays normalized. There are other consequences of the fact that the time evolution may be viewed as a rotation. For example, one can abandon the fixed basis we have been using, and adopt one that also rotates at the same rate as the state vectors. In such a basis the vectors would appear frozen, but the operators, which were constant matrices in the fixed basis, would now appear to be time dependent. Any physical entity, such as a matrix element, would, however, come out the same as before since $\mel\phi\Omega\psi$, which is the dot product of $\bra\phi$ and $\ket{\Omega\psi}$, is invariant under rotations. This view of quantum mechanics is called the \emph{Heisenberg picture}, while the one we have been using is called the \emph{Schr\"odinger picture}. Infinitely many pictures are possible, each labeled by how the basis is rotating. So if you think you were born too late to make a contribution to quantum theory fear not, for you can invent your own picture. We will take up the study of various pictures in Chapter 18.
+
+Let us now consider the case $H=H(t)$. We no longer look for normal modes, since the operator in question is changing with time. There exists no fixed strategy for solving such problems. In the course of our study we will encounter a time-dependent problem involving spin which can be solved exactly. We will also study a systematic approximation scheme for solving problems with
+\[H(t)=H^0+H^1(t)\]
+where $H^0$ is a large time-independent piece and $H^1(t)$ is a small time-dependent piece.
+
+What is the propagator $U(t)$ in the time-dependent case? In other words, how is $U(t)$ in $\ket{\psi(t)}=U(t)\ket{\psi(0)}$ related to $H(t)$? To find out, we divide the interval $(0-t)$ into $N$ pieces of width $\Delta=t/N$, where $N$ is very large and $\Delta$ is very small. By integrating the Schr\"odinger equation over the first interval, we can write \emph{to first order in} $\Delta$
+\begin{align*}
+\ket{\psi(\Delta)}&=\ket{\psi(0)}+\Delta\left.\frac{d\ket\psi}{dt}\right|_0\\
+&=\ket{\psi(0)}-\frac{i\Delta}{\hbar}H(0)\ket{\psi(0)}\\
+&=\left[1-\frac{i\Delta}{\hbar}H(0)\right]\ket{\psi(0)}
+\end{align*}
+which, to this order
+\[=\exp\left[\frac{-i\Delta}{\hbar}H(0)\right]\ket{\psi(0)}\]
+% Source PDF 167
+\origpage{148}%
+
+[One may wonder whether in the interval $0-\Delta$, one must use $H(0)$ or $H(\Delta)$ or $H(\Delta/2)$ and so on. The difference between these possibilities is of order $\Delta$ and hence irrelevant, since there is already one power of $\Delta$ in front of $H$.] Inching forth in steps of $\Delta$, we get
+\[\ket{\psi(t)}=\prod_{n=0}^{N-1}e^{-i\Delta H(n\Delta)/\hbar}\ket{\psi(0)}\]
+We cannot simply add the exponents to get, in the $N\to\infty$ limit,
+\[U(t)=\exp\left[-(i/\hbar)\int_0^tH(t')\,dt'\right]\]
+since
+\[[H(t_1),H(t_2)]\ne0\]
+in general. For example, if
+\[H(t)=X^2\cos^2\omega t+P^2\sin^2\omega t\]
+then
+\[H(0)=X^2\]
+and
+\[H(\pi/2\omega)=P^2\]
+and
+\[[H(0),H(\pi/2\omega)]\ne0\]
+It is common to use the symbol, called the \emph{time-ordered integral}
+\[T\left\{\exp\left[-(i/\hbar)\int_0^tH(t')\,dt'\right]\right\}=\lim_{N\to\infty}\prod_{n=0}^{N-1}\exp[-(i/\hbar)H(n\Delta)\Delta]\]
+in such problems. We will not make much use of this form of $U(t)$. But notice that being a product of unitary operators, $U(t)$ is unitary, and time evolution continues to be a ``rotation'' whether or not $H$ is time independent.
+
+% Source PDF 168
+\origpage{149}%
+Whether or not $H$ depends on time, the propagator satisfies the following conditions:
+\[\begin{gathered}U(t_3,t_2)U(t_2,t_1)=U(t_3,t_1)\\U^\dagger(t_2,t_1)=U^{-1}(t_2,t_1)=U(t_1,t_2)\end{gathered}\tag{4.3.16}\]
+It is intuitively clear that these equations are correct. You can easily prove them by applying the $U$'s to some arbitrary state and using the fact that $U$ is unitary and $U(t,t)=I$.
+
+\subhead{Choosing a Basis for Solving Schr\"odinger's Equation}
+
+Barring a few exceptions, the Schr\"odinger equation is always solved in a particular basis. Although all bases are equal mathematically, some are more equal than others. First of all, since $H=H(X,P)$ the $X$ and $P$ basis recommend themselves, for in going to one of them the corresponding operator is rendered diagonal. Thus one can go to the $X$ basis in which $X\to x$ and $P\to-i\hbar\,d/dx$ or to the $P$ basis in which $P\to p$ and $X\to i\hbar\,d/dp$. The choice between the two depends on the Hamiltonian. Assuming it is of the form (in one dimension)
+\[H=T+V=\frac{P^2}{2m}+V(X)\tag{4.3.17}\]
+the choice is dictated by $V(X)$. Since $V(X)$ is usually a more complicated function of $X$ than $T$ is of $P$, one prefers the $X$ basis. Thus if
+\[H=\frac{P^2}{2m}+\frac{1}{\cosh^2X}\tag{4.3.18}\]
+the equation
+\[H\ket E=E\ket E\]
+becomes in the $X$ basis the second-order equation
+\[\left(-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+\frac{1}{\cosh^2x}\right)\psi_E(x)=E\psi_E(x)\tag{4.3.19}\]
+which can be solved. Had one gone to the $P$ basis, one would have ended up with the equation
+\[\left[\frac{p^2}{2m}+\frac{1}{\cosh^2(i\hbar\,d/dp)}\right]\psi_E(p)=E\psi_E(p)\tag{4.3.20}\]
+which is quite frightening.
+
+% Source PDF 169
+\origpage{150}%
+A problem where the $P$ basis is preferred is that of a particle in a constant force field $f$, for which
+\[H=\frac{P^2}{2m}-fX\tag{4.3.21}\]
+In the $P$ basis one gets a first-order differential equation
+\[\left(\frac{p^2}{2m}-i\hbar f\frac{d}{dp}\right)\psi_E(p)=E\psi_E(p)\tag{4.3.22}\]
+whereas in the $X$ basis one gets the second-order equation
+\[\left(-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}-fx\right)\psi_E(x)=E\psi_E(x)\tag{4.3.23}\]
+
+The harmonic oscillator can be solved with equal ease in either basis since $H$ is quadratic in $X$ and $P$. It turns out to be preferable to solve it in a third basis in which neither $X$ nor $P$ is diagonal! You must wait till Chapter 7 before you see how this happens.
+
+There exists a built-in bias in favor of the $X$ basis. This has to do with the fact that the $x$ space is the space we live in. In other words, when we speak of the probability of obtaining a value between $x$ and $x+dx$ if the variable $X$ is measured, we mean simply the probability of finding the particle between $x$ and $x+dx$ \emph{in our space}. One may thus visualize $\psi(x)$ as a function in our space, whose modulus squared gives the probability density for finding a particle near $x$. Such a picture is useful in thinking about the double-slit experiment or the electronic states in a hydrogen atom.
+
+But like all pictures, it has its limits. First of all it must be borne in mind that even though $\psi(x)$ can be visualized as a wave in our space, it is not a real wave, like the electromagnetic wave, which carries energy, momentum, etc. To understand this point, consider a particle in three dimensions. The function $\psi(x,y,z)$ can be visualized as a wave in our space. But, if we consider next a two-particle system, $\psi(x_1,y_1,z_1,x_2,y_2,z_2)$ is a function in a six-dimensional \emph{configuration space} and cannot be visualized in our space.
+
+Thus the case of the single particle is really an exception: there is only one position operator and the space of its eigenvalues \emph{happens to coincide} with the space in which we live and in which the drama of physics takes place.
+
+This brings us to the end of our general discussion of the postulates. We now turn to the application of quantum theory to various physical problems. For pedagogical reasons, we will restrict ourselves to problems of a single particle in one dimension in the next few chapters.

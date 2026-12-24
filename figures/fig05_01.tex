@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\node at (-2.3,3.4) {(a)};
+\draw[profile,->] (-1.5,0)--(-1.5,3.4) node[above] {$\infty$};
+\draw[profile,->] (1.5,0)--(1.5,3.4) node[above] {$\infty$};
+\draw[profile] (-1.5,0)--(1.5,0);
+\draw[thin,->] (1.5,0)--(2.2,0) node[right] {$x$};
+\draw[thin,->] (0,0)--(0,3.4) node[above] {$V$};
+\node at (-1.5,-.3) {$-L/2$}; \node at (0,-.3) {$0$}; \node at (1.5,-.3) {$L/2$};
+\node at (-2.1,1.2) {I}; \node[fill=white,inner sep=2pt] at (0,1.2) {II}; \node at (2.1,1.2) {III};
+\begin{scope}[xshift=6.6cm]
+\node at (-2.3,3.4) {(b)};
+\draw[profile] (-1.5,3.4)--(-1.5,0)--(1.5,0)--(1.5,3.4);
+\draw[thin,->] (1.5,0)--(2.4,0) node[right] {$x$};
+\draw[thin,->] (0,0)--(0,3.4) node[above] {$V$};
+\draw[thin] (-1.5,.7)--(1.5,.7) node[right] {$E_1$} (-1.5,2.8)--(1.5,2.8) node[right] {$E_2$};
+\draw[load arrow,-,domain=-1.5:1.5,samples=50] plot (\x,{.7+.3*cos(\x*60)});
+\draw[load arrow,-,domain=-1.5:1.5,samples=50] plot (\x,{2.8+.28*sin(\x*120)});
+\node at (.6,1.25) {$\psi_1$}; \node at (.75,3.35) {$\psi_2$};
+\node at (-1.5,-.3) {$-L/2$}; \node at (0,-.3) {$0$}; \node at (1.5,-.3) {$L/2$};
+\end{scope}
+\end{tikzpicture}

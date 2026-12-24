@@ -48,3 +48,27 @@
 \contentsline {section}{\numberline {3.3}The Double-Slit Experiment with Light}{82}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Matter Waves (de Broglie Waves)}{84}{section.3.4}%
 \contentsline {section}{\numberline {3.5}Conclusions}{84}{section.3.5}%
+\contentsline {chapter}{\numberline {4}The Postulates---a General Discussion}{86}{chapter.4}%
+\contentsline {section}{\numberline {4.1}The Postulates}{86}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Discussion of Postulates I--III}{87}{section.4.2}%
+\contentsline {subsection}{Collapse of the State Vector}{92}{AMS.410}%
+\contentsline {subsection}{How to Test Quantum Theory}{94}{AMS.410}%
+\contentsline {subsection}{Expectation Value}{95}{Item.31}%
+\contentsline {subsection}{The Uncertainty}{96}{Item.34}%
+\contentsline {subsection}{Compatible and Incompatible Variables}{97}{AMS.417}%
+\contentsline {subsection}{The Density Matrix---a Digression}{100}{AMS.429}%
+\contentsline {subsection}{Generalization to More Degrees of Freedom}{106}{figure.caption.436}%
+\contentsline {section}{\numberline {4.3}The Schr\"odinger Equation (Dotting Your $i$'s and Crossing Your $\hbar $'s)}{108}{section.4.3}%
+\contentsline {subsection}{Setting Up the Schr\"odinger Equation}{108}{Item.44}%
+\contentsline {subsection}{General Approach to the Solution}{109}{AMS.448}%
+\contentsline {subsection}{Choosing a Basis for Solving Schr\"odinger's Equation}{112}{AMS.458}%
+\contentsline {chapter}{\numberline {5}Simple Problems in One Dimension}{114}{chapter.5}%
+\contentsline {section}{\numberline {5.1}The Free Particle}{114}{section.5.1}%
+\contentsline {subsection}{Time Evolution of the Gaussian Packet}{116}{AMS.482}%
+\contentsline {subsection}{Some General Features of Energy Eigenfunctions}{118}{AMS.488}%
+\contentsline {section}{\numberline {5.2}The Particle in a Box}{118}{section.5.2}%
+\contentsline {section}{\numberline {5.3}The Continuity Equation for Probability}{124}{section.5.3}%
+\contentsline {subsection}{Ensemble Interpretation of $\mathbf j$}{126}{figure.caption.540}%
+\contentsline {section}{\numberline {5.4}The Single-Step Potential: A Problem in Scattering}{126}{section.5.4}%
+\contentsline {section}{\numberline {5.5}The Double-Slit Experiment}{132}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Some Theorems}{132}{section.5.6}%

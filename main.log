@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.4.9)  24 DEC 2026 16:48
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.4.9)  24 DEC 2026 16:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1347,13 +1347,13 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 72.
  [6] [7
 
-]) [8] (./main.toc)
+]) [8] (./main.toc [9
+
+])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [9
-
-] (./chapter1.tex
+ [10] (./chapter1.tex
 Chapter 1.
 
 Overfull \hbox (22.94777pt too wide) in paragraph at lines 17--18
@@ -1395,23 +1395,43 @@ Chapter 3.
 (./figures/fig03_01.tex) [80
 
 ] (./figures/fig03_02.tex) [81] [82] [83] [84])
-(./chapter4.tex) (./chapter5.tex) (./chapter6.tex) (./chapter7.tex)
-(./chapter8.tex) (./chapter9.tex) (./chapter10.tex) [85] (./main.aux
-(./cover.aux))
+(./chapter4.tex [85]
+Chapter 4.
+
+Underfull \hbox (badness 6641) in paragraph at lines 30--31
+[]|\TU/lmr/m/n/10.95 The state vector $\OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95
+  \OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 t\OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10
+.95 i$ \TU/lmr/m/n/10.95 obeys the
+ []
+
+[86
+
+] [87] [88] (./figures/fig04_01.tex) [89] [90] [91] [92] [93] [94] [95]
+[96] [97] [98] [99] [100] (./figures/fig04_02.tex) [101] [102] [103] [104]
+(./figures/fig04_03.tex) [105] [106] [107] [108] [109] [110] [111] [112])
+(./chapter5.tex [113]
+Chapter 5.
+[114
+
+] [115] [116] [117] (./figures/fig05_01.tex) [118] [119] [120] [121]
+[122] [123] [124] (./figures/fig05_02.tex) [125] (./figures/fig05_03.tex)
+[126] [127] [128] [129] [130] [131] [132] [133]) (./chapter6.tex)
+(./chapter7.tex) (./chapter8.tex) (./chapter9.tex) (./chapter10.tex) [134]
+(./main.aux (./cover.aux))
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 59226120D7AE358F90382C5FA7E88B7C;6372.
+(rerunfilecheck)             Checksum: B2D4DB02181C9192C385A9545BD174D5;8817.
  ) 
 Here is how much of TeX's memory you used:
- 42352 strings out of 468168
- 1015026 string characters out of 5432816
- 1610082 words of memory out of 5000000
- 70259 multiletter control sequences out of 15000+600000
+ 43072 strings out of 468168
+ 1029933 string characters out of 5432816
+ 1611358 words of memory out of 5000000
+ 70961 multiletter control sequences out of 15000+600000
  727553 words of font info for 159 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 84i,16n,104p,1948b,1317s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,104p,2240b,1317s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (96 pages, 2335240 bytes).
+Output written on main.xdv (146 pages, 3627224 bytes).
