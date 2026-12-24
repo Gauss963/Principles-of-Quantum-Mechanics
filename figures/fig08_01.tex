@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex}}}}]
+\draw[->] (-.2,0)--(5,0) node[below] {$t$}; \draw[->] (0,-.2)--(0,3.4) node[left] {$x$};
+\coordinate (a) at (1.3,.7); \coordinate (b) at (3.9,3.1);
+\draw[profile,mid=.75] (a) to[out=80,in=185] node[pos=.55,above left=-1pt] {$x_\alpha$} (b);
+\draw[load arrow,-,mid=.72] (a) to[out=20,in=235] node[pos=.42,above left=-2pt] {$x_{\cl}$} (b);
+\draw[profile,mid=.72] (a) to[out=-15,in=-100] node[pos=.55,below right=-1pt] {$x_\lambda$} (b);
+\fill (a) circle (1.8pt) node[below left=1pt and -4pt] {$(x',t')$}; \fill (b) circle (1.8pt) node[right=2pt] {$(x,t)$};
+\end{tikzpicture}

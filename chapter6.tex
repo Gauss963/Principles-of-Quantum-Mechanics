@@ -1,1 +1,91 @@
-% pending
+% Source PDF 198
+\chapter{The Classical Limit}
+\origpage{179}%
+
+It is intuitively clear that when quantum mechanics is applied to a macroscopic system it should reproduce the results of classical mechanics, very much the way that relativistic dynamics, when applied to slowly moving ($v/c\ll1$) objects, reproduces Newtonian dynamics. In this chapter we examine how classical mechanics is regained from quantum mechanics in the appropriate domain. When we speak of regaining classical mechanics, we refer to the numerical aspects. Qualitatively we know that the deterministic world of classical mechanics does not exist. Once we have bitten the quantum apple, our loss of innocence is permanent.
+
+We commence by examining the time evolution of the expectation values. We find\fn{If you are uncomfortable differentiating bras and kets, work in a basis and convince yourself that this step is correct. [This note is attached to Eq.~(6.1) in the original.]}
+\begin{align*}
+\frac{d}{dt}\langle\Omega\rangle&=\frac{d}{dt}\mel\psi\Omega\psi\\
+&=\mel{\dot\psi}\Omega\psi+\mel\psi\Omega{\dot\psi}+\mel\psi{\dot\Omega}\psi\tag{6.1}
+\end{align*}
+In what follows we will assume that $\Omega$ has no explicit time dependence. We will therefore drop the third term $\mel\psi{\dot\Omega}\psi$. From the Schr\"odinger equation, we get
+\[\ket{\dot\psi}=\frac{-i}{\hbar}H\ket\psi\]
+and from its adjoint,
+\[\bra{\dot\psi}=\frac i\hbar\bra\psi H\]
+% Source PDF 199
+\origpage{180}%
+Feeding these into Eq.~(6.1) we get the relation
+\begin{align*}
+\frac{d}{dt}\langle\Omega\rangle&=\left(\frac{-i}{\hbar}\right)\mel\psi{[\Omega,H]}\psi\\
+&=\left(\frac{-i}{\hbar}\right)\langle[\Omega,H]\rangle\tag{6.2}
+\end{align*}
+which is called \emph{Ehrenfest's theorem}.
+
+Notice the structural similarity between this equation and the corresponding one from classical mechanics:
+\[\frac{d\omega}{dt}=\{\omega,\Ham\}\tag{6.3}\]
+We continue our investigation to see how exactly the two mechanics are related. Let us, for simplicity, discuss a particle in one dimension. If we consider $\Omega=X$ we get
+\[\langle\dot X\rangle=\left(\frac{-i}{\hbar}\right)\langle[X,H]\rangle\tag{6.4}\]
+If we assume
+\[H=\frac{P^2}{2m}+V(X)\]
+then
+\[\langle\dot X\rangle=\left(\frac{-i}{\hbar}\right)\langle[X,P^2/2m]\rangle\]
+Now
+\begin{align*}
+[X,P^2]&=P[X,P]+[X,P]P\qquad\text{[from Eq.~(1.5.10)]}\\
+&=2i\hbar P
+\end{align*}
+so that
+\[\langle\dot X\rangle=\frac{\langle P\rangle}{m}\tag{6.5}\]
+% Source PDF 200
+\origpage{181}%
+The relation $\dot x=p/m$ of classical mechanics now appears as a relation among the mean values. We can convert Eq.~(6.5) to a more suggestive form by writing
+\[\frac Pm=\pd HP\]
+where $\partial H/\partial P$ is a formal derivative of $H$ with respect to $P$, calculated by pretending that $H$, $P$, and $X$ are just $c$ numbers. The rule for finding such derivatives is just as in calculus, as long as the function being differentiated has a power series, as in this case. We now get, in the place of Eq.~(6.5),
+\[\langle\dot X\rangle=\left\langle\pd HP\right\rangle\tag{6.6}\]
+Consider next
+\begin{align*}
+\langle\dot P\rangle&=\frac{1}{i\hbar}\langle[P,H]\rangle\\
+&=\frac{1}{i\hbar}\langle[P,V(X)]\rangle
+\end{align*}
+To find $[P,V(X)]$ we go to the $X$ basis, in which
+\[P\to-i\hbar\frac{d}{dx}\quad\text{and}\quad V(X)\to V(x)\]
+and for any $\psi(x)$,
+\[\left[-i\hbar\frac{d}{dx},V(x)\right]\psi(x)=-i\hbar\frac{dV}{dx}\psi(x)\]
+We conclude that in the abstract,
+\[[P,V(X)]=-i\hbar\frac{dV}{dX}\tag{6.7}\]
+where $dV/dX$ is again a formal derivative. Since $dV/dX=\partial H/\partial X$, we get
+\[\langle\dot P\rangle=\left\langle-\pd HX\right\rangle\tag{6.8}\]
+The \emph{similarity} between Eqs.~(6.6) and (6.8) and Hamilton's equations is rather striking. We would like to see how the quantum equations reduce to Hamilton's equations when applied to a macroscopic particle (of mass 1 g, say).
+
+% Source PDF 201
+\origpage{182}%
+First of all, it is clear that we must consider an initial state that resembles the states of classical mechanics, i.e., states with well-defined position and momentum. Although simultaneous eigenstates of $X$ and $P$ do not exist, there do exist states which we can think of as approximate eigenstates of both $X$ and $P$. In these states, labeled $\ket{x_0p_0\Delta}$, $\langle X\rangle=x_0$ and $\langle P\rangle=p_0$, with uncertainties $\Delta X=\Delta$ and $\Delta P\simeq\hbar/\Delta$, \emph{both of which are small} in the \emph{macroscopic scale}. A concrete example of such a state is
+\[\ket{x_0p_0\Delta}\to\Psi_{x_0,p_0,\Delta}=\left(\frac{1}{\pi\Delta^2}\right)^{1/4}e^{ip_0x/\hbar}\,e^{-(x-x_0)^2/2\Delta^2}\tag{6.9}\]
+If we choose $\Delta\simeq10^{-13}$ cm, say, \emph{which is the size of a proton}, $\Delta P\simeq10^{-14}$ g\,cm/sec. For a particle of mass 1 g, this implies $\Delta V\simeq10^{-14}$ cm/sec, an uncertainty far below the experimentally detectable range. \emph{In the classical scale}, such a state can be said to have well-defined values for $X$ and $P$, namely, $x_0$ and $p_0$, since the uncertainties (fluctuations) around these values are truly negligible. If we let such a state evolve with time, the mean values $x_0(t)$ and $p_0(t)$ will follow Hamilton's equations, once again with negligible deviations. We establish this result as follows.
+
+Consider Eqs.~(6.6) and (6.8) which govern the evolution of $\langle X\rangle=x_0$ and $\langle P\rangle=p_0$. These would reduce to Hamilton's equations \emph{if we could replace the mean values of the functions on the right-hand side by the functions of the mean values}:
+\[\dot x_0=\langle\dot X\rangle=\left\langle\pd{H(X,P)}{P}\right\rangle\simeq\left.\pd HP\right|_{(X=x_0,P=p_0)}=\pd{\Ham(x_0,p_0)}{p_0}\tag{6.10}\]
+and
+\[\dot p_0=\langle\dot P\rangle=-\left\langle\pd HX\right\rangle\simeq-\left.\pd HX\right|_{(X=x_0,P=p_0)}=-\pd{\Ham(x_0,p_0)}{x_0}\tag{6.11}\]
+If we consider some function of $X$ and $P$, we will find in the same approximation
+\[\langle\Omega(X,P)\rangle\simeq\Omega(x_0,p_0)=\omega(x_0,p_0)\tag{6.12}\]
+
+Thus we regain classical physics as a good approximation whenever it is a good approximation to replace the mean of the functions $\partial H/\partial P$, $-\partial H/\partial X$, and $\Omega(X,P)$ by the functions of the mean. This in turn requires that the fluctuations about the mean have to be small. (The result is exact \emph{if} there are no fluctuations.) Take as a concrete example Eqs.~(6.10) and (6.11). There is no approximation involved in the first equation since $\langle\partial H/\partial P\rangle$ is just $\langle P/m\rangle=p_0/m$. In the second one, we need to approximate $\langle\partial H/\partial X\rangle=\langle dV/dX\rangle=\langle V'(X)\rangle$ by $V'(X=x_0)$. To see when this is a good approximation, let us expand $V'$ in a Taylor series around $x_0$. Here it is convenient to work in the coordinate basis where $V(X)=V(x)$. The series is
+\[V'(x)=V'(x_0)+(x-x_0)V''(x_0)+\tfrac12(x-x_0)^2V'''(x_0)+\cdots\]
+% Source PDF 202
+\origpage{183}%
+Let us now take the mean of both sides. The first term on the right-hand side, which alone we keep in our approximation, corresponds to the classical force at $x_0$, and thus reproduces Newton's second law. The second vanishes in all cases, since the mean of $x-x_0$ does. The succeeding terms, which are corrections to the classical approximation, represent the fact that unlike the classical particle, which responds only to the force $F=-V'$ \emph{at} $x_0$, the quantum particle responds to the force at neighboring points as well. (Note, incidentally, that these terms are zero if the potential is at the most quadratic in the variable $x$.) Each of these terms is a product of two factors, one of which measures the size or nonlocality of the wave packet and the other, the variation of the force with $x$. (See the third term for example.) At an intuitive level, we may say that these terms are negligible if the force varies very little over the ``size'' of the wave packet. (There is no unique definition of ``size.'' The uncertainty is one measure. We see above that the uncertainty squared has to be much smaller than the inverse of the second derivative of the force.) In the present case, where the size of the packet is of the order of $10^{-13}$ cm, it is clear that the classical approximation is good for any potential that varies appreciably only over macroscopic scales.
+
+There is one apparent problem: although we may start the system out in a state with $\Delta\simeq10^{-13}$ cm, which is certainly a very small uncertainty, we know that with passing time the wave packet will spread. The uncertainty in the particle's position will inevitably become macroscopic. True. But recall the arguments of Section 5.1. We saw that the spreading of the wave packet can be attributed to the fact that any initial uncertainty in velocity, however small, will eventually manifest itself as a giant uncertainty in position. But in the present case ($\Delta V\simeq10^{-14}$ cm/sec) it would take 300,000 years before the packet is even a millimeter across! (It is here that we invoke the fact that the particle is macroscopic: but for this, a small $\Delta P$ would not imply a small $\Delta V$.) The problem is thus of academic interest only; and besides, it exists in classical mechanics as well, since the perfect measurement of velocity is merely an idealization.
+
+There remains yet another question. We saw that for a macroscopic particle prepared in a state $\ket{x_0p_0\Delta}$, the time evolution of $x_0$ and $p_0$ will be in accordance with Hamilton's equations. Question: While it is true that a particle in such a conveniently prepared state obeys classical mechanics, are these the only states one encounters in classical mechanics? What if the initial position of the macroscopic particle is fixed to an accuracy of $10^{-27}$ cm? Doesn't its velocity now have uncertainties that are classically detectable? Yes. But such states do not occur in practice. The classical physicist talks about making exact position measurements, but never does so in practice. This is clear from the fact that he uses light of a finite frequency to locate the particle's positions, while only light of infinite frequency has perfect resolution. For example light in the visible spectrum has a wavelength of $\lambda\simeq10^{-5}$ cm and thus the minimum $\Delta X$ is $\simeq10^{-5}$ cm. If one really went towards the classical ideal and used photons of decreasing wavelength, one would soon find that the momentum of the macroscopic particle \emph{is} affected by the act of measuring its position. For example, by the time one gets to a wavelength of $10^{-27}$ cm, each photon would carry a momentum of approximately 1 g\,cm/sec and one would see \emph{macroscopic} objects recoiling under their impact.
+
+In summary then, a typical macroscopic particle, described classically as possessing a well-defined value of $x$ and $p$, is in reality an approximate eigenstate $\ket{x_0p_0\Delta}$,
+% Source PDF 203
+\origpage{184}%
+where $\Delta$ is at least $10^{-5}$ cm if visible light is used to locate the particle. The quantum equations for the time evolution of these approximate eigenvalues $x_0$ and $p_0$ reduce to Hamilton's equations, up to truly negligible uncertainties. The same goes for any other dynamical variable dependent on $x$ and $p$.
+
+We conclude this chapter by repeating an earlier observation to underscore its importance. Ehrenfest's theorem does not tell us that, in general, the expectation values of quantum operators evolve as do their classical counterparts. In particular, $\langle X\rangle=x_0$ and $\langle P\rangle=p_0$ do not obey Hamilton's equations in all problems. For them to obey Hamilton's equations, we must be able to replace the mean values (expectation values) of the functions $\partial H/\partial P$ and $\partial H/\partial X$ of $X$ and $P$ by the corresponding functions of the mean values $\langle X\rangle=x_0$ and $\langle P\rangle=p_0$. For Hamiltonians that are at the most quadratic in $X$ and $P$, this replacement can be done with no error for all wave functions. In the general case, such a replacement is a poor approximation unless the fluctuations about the means $x_0$ and $p_0$ are small. Even in those cases where $x_0$ and $p_0$ obey classical equations, the expectation value of some dependent variable $\Omega(X,P)$ need not, unless we can replace $\langle\Omega(X,P)\rangle$ by $\Omega(\langle X\rangle,\langle P\rangle)=\omega(x_0,p_0)$.
+
+\example{6.1} Consider $\langle\Omega(X)\rangle$, where $\Omega=X^2$, in a state given by $\psi(x)=A\exp[-(x-a)^2/2\Delta^2]$. Is $\langle\Omega(X)\rangle=\Omega(\langle X\rangle)$? No, for the difference between the two is $\langle X^2\rangle-\langle X\rangle^2=(\Delta X)^2\ne0$.

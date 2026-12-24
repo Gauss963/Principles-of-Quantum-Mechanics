@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex}}}}]
+\draw[->] (0,0)--(4.6,0) node[below] {$t$}; \draw[->] (0,0)--(0,3) node[left] {$x$};
+\draw[load arrow,-,mid=.75] (0,0)--node[above left=-1pt] {$x_{\cl}$} (2.4,2.4);
+\draw[profile,mid=.8,domain=0:1,samples=40] plot ({2.4*\x},{2.4*\x*\x}); \node at (2.1,1.05) {$x=t^2$};
+\fill (2.4,2.4) circle (1.6pt) node[right] {$(1,1)$};
+\end{tikzpicture}

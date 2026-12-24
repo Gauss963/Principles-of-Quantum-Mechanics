@@ -2,7 +2,7 @@
 \draw[thin,->] (-2.5,0)--(4.8,0) node[below] {$x$};
 \draw[thin] (0,0) node[below] {$0$}--(0,2.1) node[above] {$V$};
 \draw[profile] (-2.5,0)--(0,0)--(0,1.4)--(4.4,1.4);
-\draw[load arrow,-,densely dotted,domain=-.55:.55,samples=40] plot (\x,{.7+.7*sin(\x/.55*90)});
+\draw[ForceRed,thick,densely dotted,domain=-.55:.55,samples=40] plot (\x,{.7+.7*sin(\x/.55*90)});
 \draw[thin,<->] (3.8,0)--(3.8,1.4) node[midway,fill=white,inner sep=2pt] {$V_0$};
 \node at (-1.6,.55) {I}; \node at (2,.7) {II};
 \end{tikzpicture}

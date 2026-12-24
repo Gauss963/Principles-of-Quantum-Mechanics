@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[line width=1.2pt] (0,0) rectangle (3.6,4.8);
+\foreach \x/\y/\a/\n/\p in {0/0/0/1/left,3.6/0/90/2/right,3.6/4.8/180/4/right,0/4.8/270/3/left}{
+  \draw[thick] (\x,\y)++(\a:.45) arc[start angle=\a,delta angle=90,radius=.45]; \node[\p] at (\x,\y) {$\n$};}
+\draw[construction] (.42,.55)--(1.7,2.4)--(.3,4.45); \draw[construction] (3.18,.55)--(1.9,2.4)--(3.3,4.45);
+\foreach \x/\y in {.42/.55,3.18/.55,.2/4.6,3.4/4.6}\draw[BodyBlue,fill=white] (\x,\y) circle (.13);
+\node at (1.8,.25) {$t=0$}; \node at (1.8,4.5) {$t=T$};
+\end{tikzpicture}
