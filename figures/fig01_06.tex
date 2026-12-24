@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[thin,->] (0,0)--(0,1.4) node[left] {$f(x)$};
+\draw[thin,->] (0,0)--(7,0) node[right] {$x$};
+\draw[profile] (0,0) .. controls (.5,.55) and (.6,.95) .. (1.1,.95)
+  .. controls (1.5,.95) and (1.6,.8) .. (2,.8)
+  .. controls (2.7,.8) and (3.1,1.6) .. (4,1.6)
+  .. controls (4.9,1.6) and (5.3,.6) .. (6,0);
+\fill (0,0) circle(1.5pt) node[left] {$0$};
+\fill (6,0) circle(1.5pt) node[above right] {$L$};
+\end{tikzpicture}

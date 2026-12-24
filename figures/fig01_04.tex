@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\tikzset{pics/pol/.style 2 args={code={
+  \begin{scope}
+  \clip (-.55,.95)--(.55,.45)--(.55,-1.05)--(-.55,-.55)--cycle;
+  \fill[white] (-.6,-1.2) rectangle (.6,1.2);
+  \ifnum#2=0 \foreach \x in {-.4,-.25,...,.5}\draw[thin] (\x,-1.2)--(\x,1.2);
+  \else \foreach \y in {-1.4,-1.22,...,1.7}\draw[thin] (-.6,\y+.27)--(.6,\y-.27);\fi
+  \end{scope}
+  \draw (-.55,.95)--(.55,.45)--(.55,-1.05)--(-.55,-.55)--cycle;
+  \node at (.1,1.02) {$#1$};}}}
+\foreach \yy/\last/\typ in {0/P_y/0,-3.1/P_x/1}{
+\begin{scope}[yshift=\yy cm]
+  \draw[thin] (0,0)--(1.3,0);
+  \draw[thin] (1.85,0)--(4.85,0) (5.4,0)--(7.7,0) node[right] {$z$};
+  \foreach \x in {0,3.1,6.9}{
+    \draw[thin,Guide] (\x,0)--(\x,1.35) node[above] {$y$};
+    \draw[thin,Guide] (\x,0)--++(.85,-.5) node[below right=-2pt] {$x$};}
+  \draw[direction] (0,0)--(.45,.85) node[right,black] {$\vec E$};
+  \draw[angle arc] (0,.5) arc(90:62:.5); \node[AngleInk] at (.17,.72) {$\theta$};
+  \draw[direction] (3.1,0)--(3.1,.85) node[right,black] {$\vec E$};
+  \pic at (1.85,0) {pol={P_y}{0}};
+  \pic at (5.4,0) {pol={\last}{\typ}};
+\end{scope}}
+\draw[direction] (6.9,0)--(6.9,.85) node[right,black] {$\vec E$};
+\fill[FieldTeal] (6.9,-3.1) circle(2pt) node[above right,black] {$\vec 0$};
+\end{tikzpicture}

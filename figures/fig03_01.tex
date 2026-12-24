@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\node at (-.3,2.5) {(a)};
+\foreach \x in {0,.17,...,.7}\draw[profile,semithick] (\x,-1.4)--(\x,1.4);
+\node at (.45,-1.85) {$(\omega,k)\rightarrow$};
+\draw[thin,Guide,->] (-.5,-2.2)--(.2,-2.2) node[right] {$y$};
+\draw[thin,Guide,->] (-.5,-2.2)--(-.5,-2.75) node[left] {$x$};
+\foreach \a/\b in {2.2/.95,.65/-.65,-.95/-2.2}\draw (2,\a) rectangle (2.12,\b);
+\node[left] at (2,.8) {$S_1$}; \node[left] at (2,-.8) {$S_2$};
+\draw[Guide,thin,<->] (1.6,.55)--(1.6,-.55) node[midway,fill=white,inner sep=1pt] {$a$};
+\foreach \y in {.8,-.8}\foreach \r in {.25,.42}\draw[FieldTeal,semithick] (2.12,\y)+(-75:\r) arc(-75:75:\r);
+\draw[thin] (2.12,.8)--(4.6,1.1) node[pos=.45,above] {$d_1$};
+\draw[thin] (2.12,-.8)--(4.6,1.1) node[pos=.42,below right=-2pt] {$d_2$};
+\draw (4.6,2.4) node[right] {$A$}--(4.6,-2.4) node[right] {$B$};
+\draw[thin,->] (4.75,2.1)--(4.75,1.6) node[right] {$x$};
+\fill (4.6,1.1) circle(1.4pt) node[right] {$x$};
+\draw[profile,domain=-2.1:2.1,samples=60] plot ({4.45-1.1*exp(-((\x-.8)/1.1)^2)},\x);
+\draw[load arrow,-,domain=-2.1:2.1,samples=60] plot ({4.45-1.1*exp(-((\x+.8)/1.1)^2)},\x);
+\node[BodyBlue] at (4.0,2.25) {$I_1$}; \node[ForceRed] at (4.0,-2.25) {$I_2$};
+\draw[Guide,thin,|<->|] (2.06,-2.75)--(4.6,-2.75) node[midway,fill=white,inner sep=1.5pt] {$d$};
+\begin{scope}[xshift=8cm]
+\node at (-1.4,2.5) {(b)};
+\draw (0,2.4)--(0,-2.4);
+\draw[profile,domain=-2.15:2.15,samples=220] plot ({-.08-1.15*(.35+.65*exp(-(\x/.75)^2))*(.5+.5*cos(\x*760))},\x);
+\fill (0,.237) circle(1.4pt) node[right] {$x_{\min}$};
+\node at (-.2,-2.75) {$I_{1+2}\ne I_1+I_2$};
+\end{scope}
+\end{tikzpicture}

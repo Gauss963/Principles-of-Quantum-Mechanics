@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw (0,1.2)--(0,0)--(8,0)--(8,1.2);
+\draw[profile] (1,0) rectangle (2.7,.95) node[midway,black] {$m$};
+\draw[profile] (5.3,0) rectangle (7,.95) node[midway,black] {$m$};
+\tikzset{spring/.style={FieldTeal,semithick,decorate,decoration={coil,aspect=.5,segment length=1.6mm,amplitude=1.1mm}}}
+\draw[spring] (0,.48)--(1,.48);
+\draw[spring] (2.7,.48)--(5.3,.48);
+\draw[spring] (7,.48)--(8,.48);
+\draw[load arrow] (1.85,-.12)--(1.85,-.35)--(2.45,-.35) node[right,black] {$x_1$};
+\draw[load arrow] (6.15,-.12)--(6.15,-.35)--(6.75,-.35) node[right,black] {$x_2$};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\begin{scope}
+  \node at (-.9,1.7) {(a)};
+  \draw[thin,->] (0,-1)--(0,1.4); \draw[thin,->] (0,0)--(3.6,0) node[below] {$x'$};
+  \node[left] at (0,.4) {$g_\Delta(x-x')$};
+  \draw[profile,domain=.5:3.1,samples=80] plot (\x,{1.25*exp(-((\x-1.8)/.32)^2)});
+  \draw[thin] (1.8,.08)--(1.8,-.08) node[below] {$x$};
+  \draw[Guide,thin,|<->|] (1.48,1.55)--(2.12,1.55) node[midway,above] {$\Delta$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+  \node at (-.9,1.7) {(b)};
+  \draw[thin,->] (0,-1.2)--(0,1.4); \draw[thin,->] (0,0)--(3.9,0) node[below] {$x'$};
+  \node[left] at (0,.4) {$\dfrac{dg_\Delta(x-x')}{dx}$};
+  \draw[profile,domain=.5:3.1,samples=100] plot (\x,{2.35*((\x-1.8)/.38)*exp(-((\x-1.8)/.38)^2)});
+  \draw[thin] (1.53,.08)--(1.53,-.08); \node[above] at (1.35,.05) {$x-\varepsilon$};
+  \draw[thin] (2.07,.08)--(2.07,-.08) node[below right=-1pt] {$x+\varepsilon$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,66 @@
+% Vector artwork from cover/principles-of-quantum-mechanics-cover.tex, drawn directly on page one.
+\thispagestyle{empty}
+\begingroup
+\newfontfamily\titlefont{Crimson-Semibold.otf}
+\newfontfamily\Qfont{GaramondLibre-Bold.otf}
+\newfontfamily\smallfont{Cochineal-Roman.otf}[FakeBold=0.8]
+
+\definecolor{cover}{RGB}{165,33,46}
+\definecolor{ink}{RGB}{38,21,23}
+\definecolor{rule}{RGB}{224,205,205}
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
+    shift={(current page.north west)},
+    txt/.style={anchor=base west,inner sep=0pt,outer sep=0pt,text=ink}]
+
+  % background (slightly oversized, so no white hairline shows at the edges)
+  \fill[cover] (-1,-1) rectangle (211,298);
+
+  % white rules
+  \fill[rule] (18.40,156.38) rectangle (193.45,157.62);
+  \fill[rule] (18.90,259.42) rectangle (194.21,260.66);
+
+  % text: each letter is placed separately (x position / width factor / size in pt / letter)
+  % Principles of
+  \foreach \x/\w/\s/\c in {
+      21.22/1.035/84.8/P, 37.24/0.982/92.8/r, 49.84/0.888/92.8/i, 58.57/0.990/92.8/n,
+      76.39/1.022/92.8/c, 90.92/0.888/92.8/i, 99.55/1.073/92.8/p, 117.66/0.974/92.8/l,
+      125.87/1.135/92.8/e, 141.54/1.075/92.8/s, 162.48/1.150/92.8/o, 180.61/1.038/92.8/f}
+    \node[txt] at (\x,50.42)
+      {\scalebox{\w}[1]{\fontsize{\s pt}{0pt}\titlefont \c}};
+
+  % Quantum (the Q comes from another font: its tail is closer to the original)
+  \node[txt] at (18.85,85.71)
+    {\scalebox{0.987}[1]{\fontsize{106.5pt}{0pt}\Qfont Q}};
+  \foreach \x/\w/\s/\c in {
+      50.99/1.051/122.9/u, 75.64/1.060/122.9/a, 95.45/1.016/122.9/n, 120.02/0.949/122.9/t,
+      132.97/1.051/122.9/u, 157.21/1.004/122.9/m}
+    \node[txt] at (\x,85.31)
+      {\scalebox{\w}[1]{\fontsize{\s pt}{0pt}\titlefont \c}};
+
+  % Mechanics
+  \foreach \x/\w/\s/\c in {
+      17.83/0.985/125.2/M, 55.03/1.157/110.9/e, 74.12/1.051/110.9/c, 91.51/0.984/110.9/h,
+      112.92/1.049/110.9/a, 130.70/1.005/110.9/n, 152.74/0.896/110.9/i, 162.32/1.051/110.9/c,
+      179.28/1.089/110.9/s}
+    \node[txt] at (\x,124.19)
+      {\scalebox{\w}[1]{\fontsize{\s pt}{0pt}\titlefont \c}};
+
+  % SECOND EDITION
+  \foreach \x/\w/\s/\c in {
+      36.77/1.086/46.4/S, 45.52/1.004/46.4/E, 54.96/1.043/46.4/C, 66.06/1.122/46.4/O,
+      79.30/0.932/46.4/N, 90.97/1.121/46.4/D, 108.29/0.954/46.4/E, 117.26/1.130/46.4/D,
+      129.56/1.078/46.4/I, 135.28/1.014/46.4/T, 145.17/1.100/46.4/I, 150.39/1.130/46.4/O,
+      163.55/0.940/46.4/N}
+    \node[txt] at (\x,147.86)
+      {\scalebox{\w}[1]{\fontsize{\s pt}{0pt}\smallfont \c}};
+
+  % R. Shankar
+  \foreach \x/\w/\s/\c in {
+      62.20/0.954/51.3/R, 74.14/0.944/55.0/., 83.64/1.085/51.3/S, 93.66/1.017/55.0/h,
+      104.22/1.094/55.0/a, 113.30/1.046/55.0/n, 124.24/1.002/55.0/k, 133.79/1.083/55.0/a,
+      142.44/1.047/55.0/r}
+    \node[txt] at (\x,251.43)
+      {\scalebox{\w}[1]{\fontsize{\s pt}{0pt}\smallfont \c}};
+\end{tikzpicture}
+\endgroup
+\clearpage

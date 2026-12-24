@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small,scale=1.25]
+\draw[profile,->] (0,0)--(4,0) node[pos=.8,above,black] {$\vec V_i$};
+\draw[profile,->] (0,0)--(2.45,1.2) node[pos=.72,sloped,below,black] {$\alpha\vec V_j$};
+\draw[load arrow] (2.45,1.2)--(4,3.1) node[midway,sloped,below,black] {$\beta\vec V_k$};
+\draw[direction] (0,0)--(4,3.1) node[midway,sloped,above,black] {$\alpha\vec V_j+\beta\vec V_k$};
+\draw[construction] (2.45,1.2)--(2.45,-.35) (4,3.1)--(4,-.75);
+\draw[Guide,thin,<->] (2.45,1.2)--(4,1.2) node[midway,fill=white,inner sep=1.5pt] {$P_k$};
+\draw[Guide,thin,<->] (0,-.28)--(2.45,-.28) node[midway,fill=white,inner sep=1.5pt] {$P_j$};
+\draw[Guide,thin,<->] (0,-.65)--(4,-.65) node[midway,fill=white,inner sep=1.5pt] {$P_{jk}$};
+\draw[angle arc] (.75,0) arc(0:37.8:.75);
+\node[AngleInk] at (1.35,.22) {$\theta_{i,jk}$};
+\end{tikzpicture}

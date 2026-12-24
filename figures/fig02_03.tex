@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\coordinate (O) at (0,0); \coordinate (A) at (33:4.2); \coordinate (B) at (47:4.75); \coordinate (P) at (47:4.2);
+\draw[thin,->] (0,0)--(5.4,0) node[below] {$x$};
+\draw[thin,->] (0,0)--(0,4.6) node[left] {$y$};
+\draw (O)--(A) (O)--(B);
+\draw[FieldTeal] (A)--(P) node[midway,sloped,below,inner sep=2pt] {$\rho\,d\phi$};
+\draw[ForceRed,line width=1.1pt] (P)--(B) node[midway,above left=-1pt] {$d\rho$};
+\draw[profile,->] ($(A)+(-.1,-1.1)$) .. controls ($(A)+(.15,-.5)$) .. (A) .. controls ($(A)+(.02,.75)$) and ($(B)+(.3,-.45)$) .. (B) .. controls ($(B)+(-.25,.35)$) .. ($(B)+(-.4,.95)$);
+\fill (A) circle(1.6pt) node[right] {$1$}; \fill (B) circle(1.6pt) node[right=2pt] {$2$};
+\node at ($(A)!.55!(B)+(.5,.1)$) {$dS$};
+\draw[angle arc] (.8,0) arc(0:33:.8); \node[AngleInk] at (16:1.05) {$\phi$};
+\draw[angle arc] (33:1.3) arc(33:47:1.3); \node[AngleInk] at (41:1.65) {$d\phi$};
+\end{tikzpicture}

@@ -1,0 +1,695 @@
+% Source PDF 94
+\chapter{Review of Classical Mechanics}
+\origpage{75}%
+
+In this chapter we will develop the Lagrangian and Hamiltonian formulations of mechanics starting from Newton's laws. These subsequent reformulations of mechanics bring with them a great deal of elegance and computational ease. But our principal interest in them stems from the fact that they are the ideal springboards from which to make the leap to quantum mechanics. The passage from the Lagrangian formulation to quantum mechanics was carried out by Feynman in this path integral formalism. A more common route to quantum mechanics, which we will follow for the most part, has as its starting point the Hamiltonian formulation, and it was discovered mainly by Schr\"odinger, Heisenberg, Dirac, and Born.
+
+It should be emphasized, and it will soon become apparent, that all three formulations of mechanics are essentially the same theory, in that their domains of validity and predictions are identical. Nonetheless, in a given context, one or the other may be more inviting for conceptual, computational, or simply aesthetic reasons.
+
+\section{The Principle of Least Action and Lagrangian Mechanics}
+
+Let us take as our prototype of the Newtonian scheme a point particle of mass $m$ moving along the $x$ axis under a potential $V(x)$. According to Newton's Second Law,
+\[m\frac{d^2x}{dt^2}=-\frac{dV}{dx}\tag{2.1.1}\]
+If we are given the initial state variables, the position $x(t_i)$ and velocity $\dot x(t_i)$, we can calculate the classical trajectory $x_{\cl}(t)$ as follows. Using the initial velocity and acceleration [obtained from Eq.~(2.1.1)] we compute the position and velocity at a time $t_i+\Delta t$. For example,
+\[x_{\cl}(t_i+\Delta t)=x(t_i)+\dot x(t_i)\Delta t\]
+Having updated the state variables to the time $t_i+\Delta t$, we can repeat the process again to inch forward to $t_i+2\Delta t$ and so on.
+
+% Source PDF 95
+\origpage{76}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig02_01}
+  \caption{The Lagrangian formalism asks what distinguishes the actual path $x_{\cl}(t)$ taken by the particle from all possible paths connecting the end points $(x_i,t_i)$ and $(x_f,t_f)$.}\label{fig:2.1}
+\end{figure}
+
+The equation of motion being second order in time, two pieces of data, $x(t_i)$ and $\dot x(t_i)$, are needed to specify a unique $x_{\cl}(t)$. An equivalent way to do the same, and one that we will have occasion to employ, is to specify two space-time points $(x_i,t_i)$ and $(x_f,t_f)$ on the trajectory.
+
+The above scheme readily generalizes to more than one particle and more than one dimension. If we use $n$ Cartesian coordinates $(x_1,x_2,\ldots,x_n)$ to specify the positions of the particles, the spatial configuration of the system may be visualized as a point in an $n$-dimensional \emph{configuration space}. (The term ``configuration space'' is used even if the $n$ coordinates are not Cartesian.) The motion of the representative point is given by
+\[m_j\frac{d^2x_j}{dt^2}=-\pd{V}{x_j}\tag{2.1.2}\]
+where $m_j$ stands for the mass of the particle whose coordinate is $x_j$. These equations can be integrated step by step, just as before, to determine the trajectory.
+
+In the Lagrangian formalism, the problem of a single particle in a potential $V(x)$ is posed in a different way: given that the particle is at $x_i$ and $x_f$ at times $t_i$ and $t_f$, respectively, what is it that distinguishes the actual trajectory $x_{\cl}(t)$ from all other trajectories or paths that connect these points? (See Fig.~2.1.)
+
+The Lagrangian approach is thus global, in that it tries to determine at one stroke the entire trajectory $x_{\cl}(t)$, in contrast to the local approach of the Newtonian scheme, which concerns itself with what the particle is going to do in the next infinitesimal time interval.
+
+The answer to the question posed above comes in three parts:
+
+(1) Define a function $\Lag$, called the \emph{Lagrangian}, given by $\Lag=T-V$, $T$ and $V$ being the kinetic and potential energies of the particle. Thus $\Lag=\Lag(x,\dot x,t)$. The explicit $t$ dependence may arise if the particle is in an external time-dependent field. We will, however, assume the absence of this $t$ dependence.
+
+(2) For each path $x(t)$ connecting $(x_i,t_i)$ and $(x_f,t_f)$, calculate the \emph{action} $S[x(t)]$ defined by
+\[S[x(t)]=\int_{t_i}^{t_f}\Lag(x,\dot x)\,dt\tag{2.1.3}\]
+% Source PDF 96
+\origpage{77}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig02_02}
+  \caption{If $x_{\cl}(t)$ minimizes $S$, then $\delta S\up{1}=0$ if we go to any nearby path $x_{\cl}(t)+\eta(t)$.}\label{fig:2.2}
+\end{figure}
+We use square brackets to enclose the argument of $S$ to remind us that the function $S$ depends on an entire path or function $x(t)$, and not just the value of $x$ at some time $t$. One calls $S$ a \emph{functional} to signify that it is a function of a function.
+
+(3) The classical path is one on which $S$ is a minimum. (Actually we will only require that it be an extremum. It is, however, customary to refer to this condition as the \emph{principle of least action}.)
+
+We will now verify that this principle reproduces Newton's Second Law.
+
+The first step is to realize that a functional $S[x(t)]$ is just a function of $n$ variables as $n\to\infty$. In other words, the function $x(t)$ simply specifies an infinite number of values $x(t_i),\ldots,x(t),\ldots,x(t_f)$, one for each instant in time $t$ in the interval $t_i\le t\le t_f$, and $S$ is a function of these variables. To find its minimum we simply generalize the procedure for the finite $n$ case. Let us recall that if $f=f(x_1,\ldots,x_n)=f(\vect x)$; the minimum $\vect x^0$ is characterized by the fact that if we move away from it by a small amount $\bm\eta$ in any direction, the first-order change $\delta f\up{1}$ in $f$ vanishes. That is, if we make a Taylor expansion:
+\[f(\vect x^0+\bm\eta)=f(\vect x^0)+\sum_{i=1}^n\left.\pd{f}{x_i}\right|_{\vect x^0}\eta_i+\text{higher-order terms in }\eta\tag{2.1.4}\]
+then
+\[\delta f\up{1}\equiv\sum_{i=1}^n\left.\pd{f}{x_i}\right|_{\vect x^0}\eta_i=0\tag{2.1.5}\]
+
+From this condition we can deduce an equivalent and perhaps more familiar expression of the minimum condition: every first-order partial derivative vanishes at $\vect x^0$. To prove this, for say, $\partial f/\partial x_i$, we simply choose $\bm\eta$ to be along the $i$th direction. Thus
+\[\left.\pd{f}{x_i}\right|_{\vect x^0}=0,\qquad i=1,\ldots,n\tag{2.1.6}\]
+
+Let us now mimic this procedure for the action $S$. Let $x_{\cl}(t)$ be the path of least action and $x_{\cl}(t)+\eta(t)$ a ``nearby'' path (see Fig.~2.2). The requirement that all paths coincide at $t_i$ and $t_f$ means
+\[\eta(t_i)=\eta(t_f)=0\tag{2.1.7}\]
+% Source PDF 97
+\origpage{78}%
+Now
+\begin{align*}
+S[x_{\cl}(t)+\eta(t)]&=\int_{t_i}^{t_f}\Lag(x_{\cl}(t)+\eta(t);\dot x_{\cl}(t)+\dot\eta(t))\,dt\\
+&=\int_{t_i}^{t_f}\Biggl[\Lag(x_{\cl}(t),\dot x_{\cl}(t))+\left.\pd{\Lag}{x(t)}\right|_{x_{\cl}}\cdot\eta(t)\\
+&\qquad\quad+\left.\pd{\Lag}{\dot x(t)}\right|_{x_{\cl}}\cdot\dot\eta(t)+\cdots\Biggr]dt\\
+&=S[x_{\cl}(t)]+\delta S\up{1}+\text{higher-order terms}
+\end{align*}
+We set $\delta S\up{1}=0$ in analogy with the finite variable case:
+\[0=\delta S\up{1}=\int_{t_i}^{t_f}\left[\left.\pd{\Lag}{x(t)}\right|_{x_{\cl}}\eta(t)+\left.\pd{\Lag}{\dot x(t)}\right|_{x_{\cl}}\dot\eta(t)\right]dt\]
+If we integrate the second term by parts, it turns into
+\[\left.\pd{\Lag}{\dot x(t)}\right|_{x_{\cl}}\cdot\eta(t)\Biggr|_{t_i}^{t_f}-\int_{t_i}^{t_f}\left[\frac{d}{dt}\pd{\Lag}{\dot x(t)}\right]_{x_{\cl}}\cdot\eta(t)\,dt\]
+The first of these terms vanishes due to Eq.~(2.1.7). So that
+\[0=\delta S\up{1}=\int_{t_i}^{t_f}\left[\pd{\Lag}{x(t)}-\frac{d}{dt}\pd{\Lag}{\dot x(t)}\right]_{x_{\cl}}\eta(t)\,dt\tag{2.1.8}\]
+Note that the condition $\delta S\up{1}=0$ implies that $S$ is extremized and not necessarily minimized. We shall, however, continue the tradition of referring to this extremum as the minimum. This equation is the analog of Eq.~(2.1.5): the discrete variable $\eta_i$ is replaced by $\eta(t)$; the sum over $i$ is replaced by an integral over $t$, and $\partial f/\partial x_i$ is replaced by
+\[\pd{\Lag}{x(t)}-\frac{d}{dt}\pd{\Lag}{\dot x(t)}\]
+There are two terms here playing the role of $\partial f/\partial x_i$ since $\Lag$ (or equivalently $S$) has both explicit and implicit (through the $\dot x$ terms) dependence on $x(t)$. Since $\eta(t)$ is arbitrary, we may extract the analog of Eq.~(2.1.6):
+\[\left\{\pd{\Lag}{x(t)}-\frac{d}{dt}\left[\pd{\Lag}{\dot x(t)}\right]\right\}_{x_{\cl}(t)}=0\quad\text{for }t_i\le t\le t_f\tag{2.1.9}\]
+To deduce this result for some specific time $t_0$, we simply choose an $\eta(t)$ that vanishes everywhere except in an infinitesimal region around $t_0$.
+
+% Source PDF 98
+\origpage{79}%
+Equation (2.1.9) is the celebrated \emph{Euler--Lagrange equation}. If we feed into it $\Lag=T-V$, $T=\frac12m\dot x^2$, $V=V(x)$, we get
+\[\pd{\Lag}{\dot x}=\pd{T}{\dot x}=m\dot x\]
+and
+\[\pd{\Lag}{x}=-\pd{V}{x}\]
+so that the Euler-Lagrange equation becomes just
+\[\frac{d}{dt}(m\dot x)=-\pd{V}{x}\]
+which is just Newton's Second Law, Eq.~(2.1.1).
+
+If we consider a system described by $n$ Cartesian coordinates, the same procedure yields
+\[\frac{d}{dt}\left(\pd{\Lag}{\dot x_i}\right)=\pd{\Lag}{x_i}\quad(i=1,\ldots,n)\tag{2.1.10}\]
+Now
+\[T=\tfrac12\sum_{i=1}^nm_i(\dot x_i)^2\]
+and
+\[V=V(x_1,\ldots,x_n)\]
+so that Eq.~(2.1.10) becomes
+\[\frac{d}{dt}(m_i\dot x_i)=-\pd{V}{x_i}\]
+which is identical to Eq.~(2.1.2). Thus the minimum (action) principle indeed reproduces Newtonian mechanics if we choose $L=T-V$.
+
+Notice that we have assumed that $V$ is velocity-independent in the above proof. An important force, that of a magnetic field $\vect B$ on a moving charge is excluded by this restriction, since $\vect F_B=q\vect v\times\vect B$, $q$ being the charge of the particle and $\vect v=\dot{\vect r}$ its velocity. We will show shortly that this force too may be accommodated in the Lagrangian formalism, in the sense that we can find an $\Lag$ that yields the correct force law when Eq.~(2.1.10) is employed. But this $\Lag$ no longer has the form $T-V$. One therefore frees oneself from the notion that $\Lag=T-V$; and views $\Lag$ as some
+% Source PDF 99
+\origpage{80}%
+function $\Lag(x_i,\dot x_i)$ which yields the correct Newtonian dynamics when fed into the Euler--Lagrange equations. To the reader who wonders why one bothers to even deal with a Lagrangian when all it does is yield Newtonian force laws in the end, I present a few of its main attractions besides its closeness to quantum mechanics. These will then be illustrated by means of an example.
+
+(1) In the Lagrangian scheme one has merely to construct a single \emph{scalar} $\Lag$ and all the equations of motion follow by simple differentiation. This must be contrasted with the Newtonian scheme, which deals with vectors and is thus more complicated.
+
+(2) The Euler--Lagrange equations (2.1.10) have the same \emph{form} if we use, instead of the $n$ Cartesian coordinates $x_1,\ldots,x_n$, \emph{any} general set of $n$ independent coordinates $q_1,q_2,\ldots,q_n$. To remind us of this fact we will rewrite Eq.~(2.1.10) as
+\[\frac{d}{dt}\left(\pd{\Lag}{\dot q_i}\right)=\pd{\Lag}{q_i}\tag{2.1.11}\]
+One can either verify this by brute force, making a change of variables in Eq.~(2.1.10) and seeing that an identical equation with $x_i$ replaced by $q_i$ follows, or one can simply go through our derivation of the minimum action condition and see that nowhere were the coordinates assumed to be Cartesian. Of course, at the next stage, in showing that the Euler--Lagrange equations were equivalent to Newton's, Cartesian coordinates \emph{were} used, for in these coordinates the kinetic energy $T$ and the Newtonian equations have simple forms. But once the principle of least action is seen to generate the correct dynamics, we can forget all about Newton's laws and use Eq.~(2.1.11) as the equations of motion. What is being emphasized is that these equations, which express the condition for least action, are form invariant under an arbitrary change of coordinates. This form invariance must be contrasted with the Newtonian equation (2.1.2), which presumes that the $x_i$ are Cartesian. If one trades the $x_i$ for another non-Cartesian set of $q_i$, Eq.~(2.1.2) will have a different form (see Example 2.1.1 at the end of this section).
+
+Equation (2.1.11) can be made to resemble Newton's Second Law if one defines a quantity
+\[p_i=\pd{\Lag}{\dot q_i}\tag{2.1.12}\]
+called the \emph{canonical momentum conjugate to $q_i$} and the quantity
+\[F_i=\pd{\Lag}{q_i}\tag{2.1.13}\]
+called the \emph{generalized force conjugate to $q_i$}. Although the rate of change of the canonical momentum equals the generalized force, one must remember that neither is $p_i$ always a linear momentum (mass times velocity or ``$mv$'' momentum), nor is $F_i$ always a force (with dimensions of mass times acceleration). For example, if $q_i$ is an angle $\theta$, $p_i$ will be an angular momentum and $F_i$ a torque.
+
+% Source PDF 100
+\origpage{81}%
+(3) Conservation laws are easily obtained in this formalism. Suppose the Lagrangian depends on a certain velocity $\dot q_i$ but not on the corresponding coordinate $q_i$. The latter is then called a \emph{cyclic coordinate}. It follows that the corresponding $p_i$ is conserved:
+\[\frac{d}{dt}\left(\pd{\Lag}{\dot q_i}\right)=\frac{dp_i}{dt}=\pd{\Lag}{q_i}=0\tag{2.1.14}\]
+Although Newton's Second Law, Eq.~(2.1.2), also tells us that if a Cartesian coordinate $x_i$ is cyclic, the corresponding momentum $m_i\dot x_i$ is conserved, Eq.~(2.1.14) is more general. Consider, for example, a potential $V(x,y)$ in two dimensions that depends only upon $\rho=(x^2+y^2)^{1/2}$,\ednote{Printed $(x^2+y)^{1/2}$ in the original.} and not on the polar angle $\phi$, so that $V(\rho,\phi)=V(\rho)$. It follows that $\phi$ is a cyclic coordinate, as $T$ depends only on $\dot\phi$ (see Example 2.1.1 below). Consequently $\partial\Lag/\partial\dot\phi=p_\phi$ is conserved. In contrast, no obvious conservation law arises from the Cartesian Eqs.~(2.1.2) since neither $x$ nor $y$ is cyclic. If one rewrites Newton's laws in polar coordinates to exploit $\partial V/\partial\phi=0$,\ednote{Printed $\partial V/\partial\dot\phi=0$ in the original.} the corresponding equations get complicated due to centrifugal and Coriolis terms. It is the Lagrangian formalism that allows us to choose coordinates that best reflect the symmetry of the potential, without altering the simple form of the equations.
+
+\example{2.1.1} We now illustrate the above points through an example. Consider a particle moving in a plane. The Lagrangian, in Cartesian coordinates, is
+\begin{align*}
+\Lag&=\tfrac12m(\dot x^2+\dot y^2)-V(x,y)\\
+&=\tfrac12m\vect v\cdot\vect v-V(x,y)\tag{2.1.15}
+\end{align*}
+where $\vect v$ is the velocity of the particle, with $\vect v=\dot{\vect r}$, $\vect r$ being its position vector. The corresponding equations of motion are
+\begin{gather*}
+m\ddot x=-\pd Vx\tag{2.1.16}\\
+m\ddot y=-\pd Vy\tag{2.1.17}
+\end{gather*}
+which are identical to Newton's laws. If one wants to get the same Newton's laws in terms of polar coordinates $\rho$ and $\phi$, some careful vector analysis is needed to unearth the centrifugal and Coriolis terms:
+\begin{gather*}
+m\ddot\rho=-\pd V\rho+m\rho(\dot\phi)^2\tag{2.1.18}\\
+m\ddot\phi=-\frac{1}{\rho^2}\pd V\phi-\frac{2m\dot\rho\dot\phi}{\rho}\tag{2.1.19}
+\end{gather*}
+% Source PDF 101
+\origpage{82}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig02_03}
+  \caption{Points (1) and (2) are positions of the particle at times differing by $\Delta t$.}\label{fig:2.3}
+\end{figure}
+Notice the difference in form between Eqs.~(2.1.16) and (2.1.17) on the one hand and Eqs.~(2.1.18) and (2.1.19) on the other.
+
+In the Lagrangian scheme one has only to recompute $\Lag$ in polar coordinates. From Fig.~2.3 it is clear that the distance traveled by the particle in time $\Delta t$ is
+\[dS=[(d\rho)^2+(\rho\,d\phi)^2]^{1/2}\]
+so that the magnitude of velocity is
+\[v=\frac{dS}{dt}=[(\dot\rho)^2+\rho^2(\dot\phi)^2]^{1/2}\]
+and
+\[\Lag=\tfrac12m(\dot\rho^2+\rho^2\dot\phi^2)-V(\rho,\phi)\tag{2.1.20}\]
+(Notice that in these coordinates $T$ involves not just the velocities $\dot\rho$ and $\dot\phi$ but also the coordinate $\rho$. This does not happen in Cartesian coordinates.) The equations of motion generated by this $\Lag$ are
+\begin{gather*}
+\frac{d}{dt}(m\dot\rho)=-\pd V\rho+m\rho\dot\phi^2\tag{2.1.21}\\
+\frac{d}{dt}(m\rho^2\dot\phi)=-\pd V\phi\tag{2.1.22}
+\end{gather*}
+which are the same as Eqs.~(2.1.18) and (2.1.19). In Eq.~(2.1.22) the canonical momentum $p_\phi=m\rho^2\dot\phi$ is the angular momentum and the generalized force $-\partial V/\partial\phi$ is the torque, both along the $z$ axis. Notice how easily the centrifugal and Coriolis forces came out.
+
+Finally, if $V(\rho,\phi)=V(\rho)$, the conservation of $p_\phi$ is obvious in Eq.~(2.1.22). The conservation of $p_\phi$ follows from Eq.~(2.1.19) only after some manipulations and is practically invisible in Eqs.~(2.1.16) and (2.1.17). Both the conserved quantity and its conservation law arise naturally in the Lagrangian scheme.\exdone
+
+% Source PDF 102
+\origpage{83}%
+\exercise{2.1.1*} Consider the following system, called a \emph{harmonic oscillator}. The block has a mass $m$ and lies on a frictionless surface. The spring has a force constant $k$.
+\begin{center}
+  \input{figures/ex02_01_01}
+\end{center}
+Write the Lagrangian and get the equations of motion.
+
+\exercise{2.1.2*} Do the same for the coupled-mass problem discussed at the end of Section 1.8. Compare the equations of motion with Eqs.~(1.8.24) and (1.8.25).
+
+\exercise{2.1.3*} A particle of mass $m$ moves in three dimensions under a potential $V(r,\theta,\phi)=V(r)$. Write its $\Lag$ and find the equations of motion.
+\exend
+
+\section[The Electromagnetic Lagrangian]{The Electromagnetic Lagrangian\protect\footnotemark}
+\footnotetext{See Section 18.4 for a review of classical electromagnetism.}
+
+Recall that the force on a charge $q$ due to an electric field $\vect E$ and magnetic field $\vect B$ is given by
+\[\vect F=q\left(\vect E+\frac{\vect v}{c}\times\vect B\right)\tag{2.2.1}\]
+where $\vect v=\dot{\vect r}$ is the velocity of the particle. Since the force is velocity-dependent, we must analyze the problem afresh, not relying on the preceding discussion, which was restricted to velocity-independent forces.
+
+Now it turns out that if we use
+\[\Lag_{\elm}=\tfrac12m\vect v\cdot\vect v-q\phi+\frac qc\vect v\cdot\vect A\tag{2.2.2}\]
+we get the correct electromagnetic force laws. In Eq.~(2.2.2) $c$ is the velocity of light, while $\phi$ and $\vect A$ are the scalar and vector potentials related to $\vect E$ and $\vect B$ via
+\[\vect E=-\bnabla\phi-\frac1c\pd{\vect A}{t}\tag{2.2.3}\]
+and
+\[\vect B=\bnabla\times\vect A\tag{2.2.4}\]
+% Source PDF 103
+\origpage{84}%
+The Euler--Lagrange equations corresponding to $\Lag_{\elm}$ are\ednote{The coefficient of $A_i$ in (2.2.5) is printed $1/c$ in the original; compare (2.2.6).}
+\[\frac{d}{dt}\left(m\dot x_i+\frac qcA_i\right)=-q\pd\phi{x_i}+\frac qc\pd{(\vect v\cdot\vect A)}{x_i},\qquad i=1,2,3\tag{2.2.5}\]
+Combining the three equations above into a single vector equation we get
+\[\frac{d}{dt}\left(m\vect v+\frac{q\vect A}{c}\right)=-q\bnabla\phi+\frac qc\bnabla(\vect v\cdot\vect A)\tag{2.2.6}\]
+The canonical momentum is
+\[\vect p=m\vect v+\frac{q\vect A}{c}\tag{2.2.7}\]
+Rewriting Eq.~(2.2.6), we get
+\[\frac{d}{dt}(m\vect v)=-q\bnabla\phi+\frac qc\left[-\frac{d\vect A}{dt}+\bnabla(\vect v\cdot\vect A)\right]\tag{2.2.8}\]
+Now, the total derivative $d\vect A/dt$ has two parts: an explicit time dependence $\partial\vect A/\partial t$, plus an implicit one $(\vect v\cdot\bnabla)\vect A$ which represents the fact that a spatial variation in $\vect A$ will appear as a temporal variation to the moving particle. Now Eq.~(2.2.8) becomes
+\[\frac{d}{dt}(m\vect v)=-q\bnabla\phi-\frac qc\pd{\vect A}{t}+\frac qc[\bnabla(\vect v\cdot\vect A)-(\vect v\cdot\bnabla)\vect A]\tag{2.2.9}\]
+which is identical to Eq.~(2.2.1) by virtue of the identity
+\[\vect v\times(\bnabla\times\vect A)=\bnabla(\vect v\cdot\vect A)-(\vect v\cdot\bnabla)\vect A\]
+
+Notice that $\Lag_{\elm}$ is not of the form $T-V$, for the quantity $U=q\phi-(q/c)\vect v\cdot\vect A$ (sometimes called the \emph{generalized potential}) cannot be interpreted as the potential energy of the charged particle. First of all, the force due to a time-dependent electromagnetic field is not generally conservative and does not admit a path-independent work function to play the role of a potential. Even in the special cases when the force is conservative, only $q\phi$ can be interpreted as the electrical potential energy. The $[-q(\vect v\cdot\vect A)/c]$ term is not a magnetic potential energy, since the magnetic force $\vect F_B=q(\vect v\times\vect B)/c$ never does any work, being always perpendicular to the velocity. To accommodate forces such as the electro-magnetic, we must, therefore, redefine $\Lag$ to be that function $\Lag(q,\dot q,t)$ which, when fed into the Euler--Lagrange equations, reproduces the correct dynamics. The rule $\Lag=T-V$ becomes just a useful mnemonic for the case of conservative forces.
+
+% Source PDF 104
+\section{The Two-Body Problem}
+\origpage{85}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig02_04}
+  \caption{The relation between $\vect r_1$, $\vect r_2$ and $\vect r_{\CM}$, $\vect r$.}\label{fig:2.4}
+\end{figure}
+
+We discuss here a class of problems that plays a central role in classical physics: that of two masses $m_1$ and $m_2$ exerting equal and opposite forces on each other. Since the particles are responding to each other and nothing external, it follows that the potential between them depends only on the \emph{relative coordinate} $\vect r=\vect r_1-\vect r_2$ and not the individual positions $\vect r_1$ and $\vect r_2$. But $V(\vect r_1,\vect r_2)=V(\vect r_1-\vect r_2)$ means in turn that there are three cyclic coordinates, for $V$ depends on only three variables rather than the possible six. (In Cartesian coordinate, since $T$ is a function only of velocities, a coordinate missing in $V$ is also cyclic.) The corresponding conserved momenta will of course by the three components of the total momentum, which are conserved in the absence of external forces. To bring out these features, it is better to trade $\vect r_1$ and $\vect r_2$ in favor of
+\[\vect r=\vect r_1-\vect r_2\tag{2.3.1}\]
+and
+\[\vect r_{\CM}=\frac{m_1\vect r_1+m_2\vect r_2}{m_1+m_2}\tag{2.3.2}\]
+where $\vect r_{\CM}$ is called the \emph{center-of-mass (CM) coordinate}. One can invert Eqs.~(2.3.1) and (2.3.2) to get (see Fig.~2.4)
+\begin{gather*}
+\vect r_1=\vect r_{\CM}+\frac{m_2\vect r}{m_1+m_2}\tag{2.3.3}\\
+\vect r_2=\vect r_{\CM}-\frac{m_1\vect r}{m_1+m_2}\tag{2.3.4}
+\end{gather*}
+If one rewrites the Lagrangian
+\[\Lag=\tfrac12m_1|\dot{\vect r}_1|^2+\tfrac12m_2|\dot{\vect r}_2|^2-V(\vect r_1-\vect r_2)\tag{2.3.5}\]
+in terms of $\vect r_{\CM}$ and $\vect r$, one gets
+\[\Lag=\frac12(m_1+m_2)|\dot{\vect r}_{\CM}|^2+\frac12\frac{m_1m_2}{m_1+m_2}|\dot{\vect r}|^2-V(\vect r)\tag{2.3.6}\]
+% Source PDF 105
+\origpage{86}%
+The main features of Eq.~(2.3.6) are the following.
+
+(1) The problem of two mutually interacting particles has been transformed to that of two fictitious particles that do not interact with each other. In other words, the equations of motion for $\vect r$ do not involve $\vect r_{\CM}$ and vice versa, because $\Lag(\vect r,\dot{\vect r};\vect r_{\CM},\dot{\vect r}_{\CM})=\Lag(\vect r,\dot{\vect r})+\Lag(\vect r_{\CM},\dot{\vect r}_{\CM})$.
+
+(2) The first fictitious particle is the CM, of mass $M=m_1+m_2$. Since $\vect r_{\CM}$ is a cyclic variable, the momentum $\vect p_{\CM}=M\dot{\vect r}_{\CM}$ (which is just the total momentum) is conserved as expected. Since the motion of the CM is uninteresting one usually ignores it. One clear way to do this is to go to the CM frame in which $\dot{\vect r}_{\CM}=0$, so that the CM is completely eliminated in the Lagrangian.
+
+(3) The second fictitious particle has mass $\mu=m_1m_2/(m_1+m_2)$ (called the \emph{reduced mass}), momentum $\vect p=\mu\dot{\vect r}$ and moves under a potential $V(\vect r)$. One has just to solve this one-body problem. If one chooses, one may easily return to the coordinates $\vect r_1$ and $\vect r_2$ at the end, using Eqs.~(2.3.1) and (2.3.2).
+
+\exercise{2.3.1*} Derive Eq.~(2.3.6) from (2.3.5) by changing variables.
+\exend
+
+\section{How Smart Is a Particle?}
+
+The Lagrangian formalism seems to ascribe to a particle a tremendous amount of foresight: a particle at $(x_i,t_i)$ destined for $(x_f,t_f)$ manages to calculate ahead of time the action for every possible path linking these points, and takes the one with the least action. But this, of course, is an illusion. The particle need not know its entire trajectory ahead of time, it needs only to obey the Euler--Lagrange equations at each instant in time to minimize the action. This in turn means just following Newton's law, which is to say, the particle has to sample the potential in its immediate vicinity and accelerate in the direction of greatest change.
+
+Our esteem for the particle will sink further when we learn quantum mechanics. We will discover that far from following any kind of strategy, the particle, in a sense, goes from $(x_i,t_i)$ to $(x_f,t_f)$ along all possible paths, giving equal weight to each! How it is that despite this, classical particles do seem to follow $x_{\cl}(t)$ is an interesting question that will be answered when we come to the path integral formalism of quantum mechanics.
+
+\section{The Hamiltonian Formalism}
+
+In the Lagrangian formalism, the independent variables are the coordinates $q_i$ and velocities $\dot q_i$. The momenta are derived quantities defined by
+\[p_i=\pd{\Lag}{\dot q_i}\tag{2.5.1}\]
+% Source PDF 106
+\origpage{87}%
+In the Hamiltonian formalism one exchanges the roles of $\dot q$ and $p$: one replaces the Lagrangian $\Lag(q,\dot q)$\fn{We will often refer to $q_1,\ldots,q_n$ as $q$ and $p_1,\ldots,p_n$ as $p$.} by a Hamiltonian $\Ham(q,p)$ which generates the equations of motion, and $\dot q$ becomes a derived quantity,
+\[\dot q_i=\pd{\Ham}{p_i}\tag{2.5.2}\]
+thereby completing the role reversal of the $\dot q$'s and the $p$'s.
+
+There exists a standard procedure for effecting such a change, called a \emph{Legendre transformation}, which is illustrated by the following simple example. Suppose we have a function $f(x)$ with
+\[u(x)=\frac{df}{dx}\tag{2.5.3}\]
+Let it be possible to invert $u(x)$ to get $x(u)$. [For example if $u(x)=x^3$, $x(u)=u^{1/3}$, etc.] If we define a function
+\[g(u)=x(u)u-f(x(u))\tag{2.5.4}\]
+then
+\[\frac{dg}{du}=\frac{dx}{du}\cdot u+x(u)-\frac{df}{dx}\cdot\frac{dx}{du}=x(u)\tag{2.5.5}\]
+That is to say, in going from $f$ to $g$ (or vice versa) we exchange the roles of $x$ and $u$. One calls Eq.~(2.5.4) a \emph{Legendre transformation} and $f$ and $g$ \emph{Legendre transforms} of each other.
+
+More generally, if $f=f(x_1,x_2,\ldots,x_n)$, one can eliminate a subset $\{x_i, i=1$ to $j\}$ in favor of the partial derivatives $u_i=\partial f/\partial x_i$ by the transformation
+\[g(u_1,\ldots,u_j,x_{j+1},\ldots,x_n)=\sum_{i=1}^ju_ix_i-f(x_1,\ldots,x_n)\tag{2.5.6}\]
+It is understood in the right-hand side of Eq.~(2.5.6) that all the $x_i$'s to be eliminated have been rewritten as functions of the allowed variables in $g$. It can be easily verified that
+\[\pd g{u_i}=x_i\tag{2.5.7}\]
+where in taking the above partial derivative, one keeps all the other variables in $g$ constant.
+
+% Source PDF 107
+\origpage{88}%
+\begin{table}[htbp]
+\caption{Comparison of the Lagrangian and Hamiltonian Formalisms}\label{tab:2.1}
+\small\centering
+\begin{tabular}{@{}p{.47\textwidth}p{.47\textwidth}@{}}
+\toprule
+\multicolumn{1}{c}{Lagrangian formalism}&\multicolumn{1}{c}{Hamiltonian formalism}\\
+\midrule
+(1) The state of a system with $n$ degrees of freedom is described by $n$ coordinates $(q_1,\ldots,q_n)$ and $n$ velocities $(\dot q_1,\ldots,\dot q_n)$, or in a more compact notation by $(q,\dot q)$.&
+(1) The state of a system with $n$ degrees of freedom is described by $n$ coordinates and $n$ momenta $(q_1,\ldots,q_n;p_1,\ldots,p_n)$ or, more succinctly, by $(q,p)$.\\[1ex]
+(2) The state of the system may be represented by a point moving with a definite velocity in an \emph{$n$-dimensional configuration space}.&
+(2) The state of the system may be represented by a point in a \emph{$2n$-dimensional phase space}, with coordinates $(q_1,\ldots,q_n;p_1,\ldots,p_n)$.\\[1ex]
+(3) The $n$ coordinates evolve according to $n$ second-order equations.&
+(3) The $2n$ coordinates and momenta obey $2n$ first-order equations.\\[1ex]
+(4) For a given $\Lag$, several trajectories may pass through a given point in configuration space depending on $\dot q$.&
+(4) For a given $\Ham$ only one trajectory passes through a given point in phase space.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Applying these methods to the problem in question, we define
+\[\Ham(q,p)=\sum_{i=1}^np_i\dot q_i-\Lag(q,\dot q)\tag{2.5.8}\]
+where the $\dot q$'s are to be written as functions of $q$'s and $p$'s. This inversion is generally easy since $\Lag$ is a polynomial of rank 2 in $\dot q$, and $p_i=\partial\Lag/\partial\dot q_i$ is a polynomial of rank 1 in the $\dot q$'s, e.g., Eq.~(2.2.7). Consider now
+\begin{align*}
+\pd\Ham{p_i}&=\pd{}{p_i}\left(\sum_jp_j\dot q_j-\Lag\right)\tag{2.5.9}\\
+&=\dot q_i+\sum_jp_j\pd{\dot q_j}{p_i}-\sum_j\pd\Lag{\dot q_j}\pd{\dot q_j}{p_i}\\
+&=\dot q_i\quad\left(\text{since }p_j=\pd\Lag{\dot q_j}\right)\tag{2.5.10}
+\end{align*}
+[There are no $(\partial\Lag/\partial q_j)(\partial q_j/\partial p_i)$ terms since $q$ is held constant in $\partial\Ham/\partial p_i$; that is, $q$ and $p$ are independent variables.] Similarly,
+\[\pd\Ham{q_i}=\sum_jp_j\pd{\dot q_j}{q_i}-\pd\Lag{q_i}-\sum_j\pd\Lag{\dot q_j}\pd{\dot q_j}{q_i}=-\pd\Lag{q_i}\tag{2.5.11}\]
+We now feed in the dynamics by replacing $(\partial\Lag/\partial q_i)$ by $\dot p_i$, and obtain \emph{Hamilton's canonical equations}:
+\[\pd\Ham{p_i}=\dot q_i,\qquad-\pd\Ham{q_i}=\dot p_i\tag{2.5.12}\]
+Note that we have altogether $2n$ first-order equations (in time) for a system with $n$ degrees of freedom. Given the initial-value data, $(q_i(0),p_i(0))$, $i=1,\ldots,n$, we can integrate the equations to get $(q_i(t),p_i(t))$.
+
+Table 2.1 provides a comparison of the Lagrangian and Hamiltonian formalisms.
+
+% Source PDF 108
+\origpage{89}%
+Now, just as $\Lag$ may be interpreted as $T-V$ if the force is conservative, so there exists a simple interpretation for $\Ham$ in this case. Consider the sum $\sum_ip_i\dot q_i$. Let us use Cartesian coordinates, in terms of which
+\begin{gather*}
+T=\sum_{i=1}^n\tfrac12m_i\dot x_i^2\\
+p_i=\pd\Lag{\dot x_i}=\pd T{\dot x_i}=m_i\dot x_i
+\end{gather*}
+and
+\[\sum_{i=1}^np_i\dot x_i=\sum_{i=1}^nm_i\dot x_i^2=2T\tag{2.5.13}\]
+so that
+\[\Ham=\sum_ip_i\dot x_i-\Lag=T+V\tag{2.5.14}\]
+the total energy. Notice that although we used Cartesian coordinates along the way, the resulting equation (2.5.14) is a relation among scalars and thus coordinate independent.
+
+\exercise{2.5.1} Show that if $T=\sum_i\sum_jT_{ij}(q)\dot q_i\dot q_j$, where $\dot q$'s are generalized velocities, $\sum_ip_i\dot q_i=2T$.
+\exend
+
+The Hamiltonian method is illustrated by the simple example of a harmonic oscillator, for which
+\[\Lag=\tfrac12m\dot x^2-\tfrac12kx^2\]
+The canonical momentum is
+\[p=\pd\Lag{\dot x}=m\dot x\]
+It is easy to invert this relation to obtain $\dot x$ as a function of $p$:
+\[\dot x=p/m\]
+% Source PDF 109
+\origpage{90}%
+and obtain
+\begin{align*}
+\Ham(x,p)=T+V&=\tfrac12m[\dot x(p)]^2+\tfrac12kx^2\\
+&=\frac{p^2}{2m}+\frac12kx^2\tag{2.5.15}
+\end{align*}
+The equations of motion are
+\begin{gather*}
+\pd\Ham p=\dot q\to\frac pm=\dot x\tag{2.5.16}\\
+-\pd\Ham q=\dot p\to-kx=\dot p\tag{2.5.17}
+\end{gather*}
+These equations can be integrated in time, given the initial $q$ and $p$. If, however, we want the familiar second-order equation, we differentiate Eq.~(2.5.16) with respect to time, and feed it into Eq.~(2.5.17) to get
+\[m\ddot x+kx=0\]
+
+\exercise{2.5.2} Using the conservation of energy, show that the trajectories in phase space for the oscillator are ellipses of the form $(x/a)^2+(p/b)^2=1$, where $a^2=2E/k$ and $b^2=2mE$.
+
+\exercise{2.5.3} Solve Exercise 2.1.2 using the Hamiltonian formalism.
+
+\exercise{2.5.4*} Show that $\Ham$ corresponding to $\Lag$ in Eq.~(2.3.6) is $\Ham=|\vect p_{\CM}|^2/2M+|\vect p|^2/2\mu+V(\vect r)$, where $M$ is the total mass, $\mu$ is the reduced mass, $\vect p_{\CM}$ and $\vect p$ are the momenta conjugate to $\vect r_{\CM}$ and $\vect r$, respectively.
+\exend
+
+\section{The Electromagnetic Force in the Hamiltonian Scheme}
+
+The passage from $\Lag_{\elm}$ to its Legendre transform $\Ham_{\elm}$ is not sensitive in any way to the velocity-dependent nature of the force. If $\Lag_{\elm}$ generated the correct force laws, so will $\Ham_{\elm}$, the dynamical content of the schemes being identical. In contrast, the velocity independence of the force was assumed in showing that the numerical value of $\Ham$ is $T+V$, the total energy. Let us therefore repeat the analysis for the electromagnetic case. As
+\[\Lag_{\elm}=\tfrac12m\vect v\cdot\vect v-q\phi+\frac qc\vect v\cdot\vect A\]
+and\fn{Note that in this discussion, $q$ is the charge and not the coordinate. The (Cartesian) coordinate $\vect r$ is hidden in the functions $\vect A(\vect r,t)$ and $\phi(\vect r,t)$.}
+% Source PDF 110
+\origpage{91}%
+\[\vect p=m\vect v+\frac{q\vect A}{c}\]
+we have
+\begin{align*}
+\Ham_{\elm}&=\vect p\cdot\vect v-\Lag_{\elm}\\
+&=m\vect v\cdot\vect v+q\frac{\vect v\cdot\vect A}{c}-\frac12m\vect v\cdot\vect v+q\phi-\frac{q\vect v\cdot\vect A}{c}\\
+&=\tfrac12m\vect v\cdot\vect v+q\phi=T+q\phi\tag{2.6.1}
+\end{align*}
+Now, there is something very disturbing about Eq.~(2.6.1): the vector potential $\vect A$ seems to have dropped out along the way. How is $\Ham_{\elm}$ to generate the correct dynamics without knowing what $\vect A$ is? The answer is, of course, the $\Ham$ is more than just $T+q\phi$; it is $T+q\phi$ written in terms of the correct variables, in particular, in terms of $\vect p$ and not $\vect v$. Making the change of variables, we get
+\[\Ham_{\elm}=\frac{|(\vect p-q\vect A/c)|^2}{2m}+q\phi\tag{2.6.2}\]
+with the vector potential very much in the picture.
+
+\section{Cyclic Coordinates, Poisson Brackets, and Canonical Transformations}
+
+Cyclic coordinates are defined here just as in the Lagrangian case and have the same significance: if a coordinate $q_i$ is missing in $\Ham$, then
+\[\dot p_i=-\pd\Ham{q_i}=0\tag{2.7.1}\]
+Now, there will be other quantities, such as the energy, that may be conserved in addition to the canonical momenta.\fn{Another example is the conservation of $l_z=xp_y-yp_x$ when $V(x,y)=V(x^2+y^2)$. There are no cyclic coordinates here. Of course, if we work in polar coordinates, $V(\rho,\phi)=V(\rho)$, and $p_\phi=m\rho^2\dot\phi=l_z$ is conserved because it is the momentum conjugate to the cyclic coordinate $\phi$.} There exists a nice method of characterizing these in the Hamiltonian formalism. Let $\omega(p,q)$ be some function of the state variables, \emph{with no explicit dependence on $t$}. Its time variation is given by
+\begin{align*}
+\frac{d\omega}{dt}&=\sum_i\left(\pd\omega{q_i}\dot q_i+\pd\omega{p_i}\dot p_i\right)\\
+&=\sum_i\left(\pd\omega{q_i}\pd\Ham{p_i}-\pd\omega{p_i}\pd\Ham{q_i}\right)\\
+&\equiv\{\omega,\Ham\}\tag{2.7.2}
+\end{align*}
+% Source PDF 111
+\origpage{92}%
+where we have defined the Poisson bracket (PB) between two variables $\omega(p,q)$ and $\lambda(p,q)$ to be
+\[\{\omega,\lambda\}\equiv\sum_i\left(\pd\omega{q_i}\pd\lambda{p_i}-\pd\omega{p_i}\pd\lambda{q_i}\right)\tag{2.7.3}\]
+\emph{It follows from Eq.~(2.7.2) that any variable whose PB with $\Ham$ vanishes is constant in time, i.e., conserved.} In particular $\Ham$ itself is a constant of motion (identified as the total energy) if it has no explicit $t$ dependence.
+
+\exercise{2.7.1*} Show that
+\begin{gather*}
+\{\omega,\lambda\}=-\{\lambda,\omega\}\\
+\{\omega,\lambda+\sigma\}=\{\omega,\lambda\}+\{\omega,\sigma\}\\
+\{\omega,\lambda\sigma\}=\{\omega,\lambda\}\sigma+\lambda\{\omega,\sigma\}
+\end{gather*}
+Note the similarity between the above and Eqs.~(1.5.10) and (1.5.11) for commutators.
+\exend
+
+Of fundamental importance are the PB between the $q$'s and the $p$'s. Observe that
+\begin{gather*}
+\{q_i,q_j\}=\{p_i,p_j\}=0\tag{2.7.4a}\\
+\{q_i,p_j\}=\delta_{ij}\tag{2.7.4b}
+\end{gather*}
+since $(q_i,\ldots,p_n)$ are independent variables ($\partial q_i/\partial q_j=\delta_{ij}$, $\partial q_i/\partial p_k=0$, etc.). Hamilton's equations may be written in terms of PB as
+\begin{gather*}
+\dot q_i=\{q_i,\Ham\}\tag{2.7.5a}\\
+\dot p_i=\{p_i,\Ham\}\tag{2.7.5b}
+\end{gather*}
+by setting $\omega=q_i$ or $p_i$ in Eq.~(2.7.2).
+
+\exercise{2.7.2*} (i) Verify Eqs.~(2.7.4) and (2.7.5). (ii) Consider a problem in two dimensions given by $\Ham=p_x^2+p_y^2+ax^2+by^2$. Argue that if $a=b$, $\{l_z,\Ham\}$ must vanish. Verify by explicit computation.
+\exend
+
+\subhead{Canonical Transformations}
+
+We have seen that the Euler--Lagrange equations are form invariant under an arbitrary\fn{We assume the transformation is invertible, so we may write $q$ in terms of $\bar q$: $q=q(\bar q)$. The transformation may also depend on time explicitly $[\bar q=q(q,t)]$, but we do not consider such cases.} change of coordinates in configuration space
+\[q_i\to\bar q_i(q_1,\ldots,q_n),\qquad i=1,\ldots,n\tag{2.7.6a}\]
+% Source PDF 112
+\origpage{93}%
+or more succinctly
+\[q\to\bar q(q)\tag{2.7.6b}\]
+The response of the velocities to this transformation follows from Eq.~(2.7.6a):
+\[\dot q_i\to\dbq_i=\frac{d\bar q_i}{dt}=\sum_j\left(\pd{\bar q_i}{q_j}\right)\dot q_j\tag{2.7.7}\]
+The response of the canonical momenta may be found by rewriting $\Lag$ in terms of $(\bar q,\dbq)$ and taking the derivative with respect to $\dbq$:
+\[\bar p_i=\pd{\Lag(\bar q,\dbq)}{\dbq_i}\tag{2.7.8}\]
+The result is (Exercise 2.7.8):
+\[\bar p_i=\sum_j\left(\pd{q_j}{\bar q_i}\right)p_j\tag{2.7.9}\]
+Notice that although $\Lag$ enters Eq.~(2.7.8), it drops out in Eq.~(2.7.9), which connects $\bar p$ to the old variables. This is as it should be, for we expect that the response of the momenta to a coordinate transformation (say, a rotation) is a purely kinematical question.
+
+A word of explanation about $\Lag(\bar q,\dbq)$. By $\Lag(\bar q,\dbq)$ we mean the Lagrangian (say $T-V$, for definiteness) written in terms of $\bar q$ and $\dbq$. Thus the numerical value of the Lagrangian is unchanged under $(q,\dot q)\to(\bar q,\dbq)$; for $(q,\dot q)$ and $(\bar q,\dbq)$ refer to the \emph{same physical state}. The functional form of the Lagrangian, however, \emph{does} change and so we should really be using two different symbols $\Lag(q,\dot q)$ and $\bar\Lag(\bar q,\dbq)$. Nonetheless we follow the convention of denoting a given dynamical variable, such as the Lagrangian, by a fixed symbol in all coordinate systems.
+
+The invariance of the Euler--Lagrange equations under $(q,\dot q)\to(\bar q,\dbq)$ implies the invariance of Hamilton's equation under $(q,p)\to(\bar q,\bar p)$, i.e., $(\bar q,\bar p)$ obey
+\[\dbq_i=\partial\Ham/\partial\bar p_i,\qquad\dbp_i=-(\partial\Ham/\partial\bar q_i)\tag{2.7.10}\]
+where $\Ham=\Ham(\bar q,\bar p)$ is the Hamiltonian written in terms of $\bar q$ and $\bar p$. The proof is simple: we start with $\Lag(\bar q,\dbq)$, perform a Legendre transform, and use the fact that $\bar q$ obeys Euler--Lagrange equations.
+
+The transformation
+\[q_i\to\bar q_i(q_1,\ldots,q_n),\qquad\bar p_i=\sum_j\left(\pd{q_j}{\bar q_i}\right)p_j\tag{2.7.11}\]
+% Source PDF 113
+\origpage{94}%
+is called a \emph{point transformation}. If we view the Hamiltonian formalism as something derived from the Lagrangian scheme, which is formulated in $n$-dimensional configuration space, this is the most general (time-independent) transformation which preserves the form of Hamilton's equations (that we can think of). On the other hand, if we view the Hamiltonian formalism in its own right, the backdrop is the $2n$-dimensional phase space. In this space, the point transformation is unnecessarily restrictive. One can contemplate a more general transformation of phase space coordinates:
+\[\begin{aligned}q&\to\bar q(q,p)\\p&\to\bar p(q,p)\end{aligned}\tag{2.7.12}\]
+Although all sets of $2n$ independent coordinates $(\bar q,\bar p)$ are formally adequate for describing the state of the system, not all of them will preserve the canonical form of Hamilton's equations. (This is like saying that although Newton's laws may be written in terms of any complete set of coordinates, the simple form $m\ddot q_i=-\partial V/\partial q_i$ is valid only if the $q_i$ are Cartesian). If, however, $(\bar q,\bar p)$ obey the canonical equations (2.7.10), we say that they are \emph{canonical coordinates} and that Eq.~(2.7.12) defines a \emph{canonical transformation}. Any set of coordinates $(q_1,\ldots,q_n)$, and the corresponding momenta generated in the Lagrangian formalism ($p_i=\partial\Lag/\partial\dot q_i$), are canonical coordinates. Given one set, $(q,p)$, we can get another, $(\bar q,\bar p)$, by the point transformation, which is a special case of the canonical transformation. This does not, however, exhaust the possibilities. Let us now ask the following question. \emph{Given a new set of coordinates $(\bar q(q,p),\bar p(q,p))$, how can we tell if they are canonical} [\emph{assuming $(q,p)$ are}]? Now it is true for any $\omega(x,p)$ that
+\[\dot\omega=\{\omega,\Ham\}=\sum_i\left(\pd\omega{q_i}\pd\Ham{p_i}-\pd\omega{p_i}\pd\Ham{q_i}\right)\tag{2.7.13}\]
+Applying this to $\bar q_j(q,p)$ we find
+\[\dbq_j=\sum_i\left(\pd{\bar q_j}{q_i}\pd\Ham{p_i}-\pd{\bar q_j}{p_i}\pd\Ham{q_i}\right)\tag{2.7.14}\]
+If we view $\Ham$ as a function of $(\bar q,\bar p)$ and use the chain rule, we get
+\[\pd{\Ham(q,p)}{p_i}=\pd{\Ham(\bar q,\bar p)}{p_i}=\sum_k\left(\pd\Ham{\bar q_k}\pd{\bar q_k}{p_i}+\pd\Ham{\bar p_k}\pd{\bar p_k}{p_i}\right)\tag{2.7.15a}\]
+and
+\[\pd{\Ham(q,p)}{q_i}=\pd{\Ham(\bar q,\bar p)}{q_i}=\sum_k\left(\pd\Ham{\bar q_k}\pd{\bar q_k}{q_i}+\pd\Ham{\bar p_k}\pd{\bar p_k}{q_i}\right)\tag{2.7.15b}\]
+% Source PDF 114
+\origpage{95}%
+Feeding all this into Eq.~(2.7.14) we find, upon regrouping terms,\ednote{The suffix $j$ on the left-hand sides of (2.7.16) and (2.7.17) is missing in the original.}
+\[\dbq_j=\sum_k\left(\pd\Ham{\bar q_k}\{\bar q_j,\bar q_k\}+\pd\Ham{\bar p_k}\{\bar q_j,\bar p_k\}\right)\tag{2.7.16}\]
+It can similarly be established that
+\[\dbp_j=\sum_k\left(\pd\Ham{\bar q_k}\{\bar p_j,\bar q_k\}+\pd\Ham{\bar p_k}\{\bar p_j,\bar p_k\}\right)\tag{2.7.17}\]
+If Eqs.~(2.7.16) and (2.7.17) are to reduce to the canonical equations (2.7.10) for any $\Ham(q,p)$, we must have
+\[\begin{gathered}\{\bar q_j,\bar q_k\}=0=\{\bar p_j,\bar p_k\}\\\{\bar q_j,\bar p_k\}=\delta_{jk}\end{gathered}\tag{2.7.18}\]
+These then are the conditions to be satisfied by the new variables if they are to be canonical. Notice that these constraints make no reference to the specific functional form of $\Ham$: the equations defining canonical variables are purely kinematical and true for any $\Ham(q,p)$.
+
+\exercise{2.7.3} Fill in the missing steps leading to Eq.~(2.7.18) starting from Eq.~(2.7.14).
+
+\exercise{2.7.4} Verify that the change to a rotated frame
+\begin{gather*}
+\bar x=x\cos\theta-y\sin\theta\\
+\bar y=x\sin\theta+y\cos\theta\\
+\bar p_x=p_x\cos\theta-p_y\sin\theta\\
+\bar p_y=p_x\sin\theta+p_y\cos\theta
+\end{gather*}
+is a canonical transformation.
+
+\exercise{2.7.5} Show that the polar variables $\rho=(x^2+y^2)^{1/2}$, $\phi=\tan^{-1}(y/x)$,\ednote{The numerator of $p_\rho$ is printed $xp_x-yp_y$ in the original.}
+\[p_\rho=\hat e_\rho\cdot\vect p=\frac{xp_x+yp_y}{(x^2+y^2)^{1/2}},\qquad p_\phi=xp_y-yp_x(=l_z)\]
+are canonical. ($\hat e_\rho$ is the unit vector in the radial direction.)
+
+% Source PDF 115
+\origpage{96}%
+\exercise{2.7.6*} Verify that the change from the variables $\vect r_1$, $\vect r_2$, $\vect p_1$, $\vect p_2$ to $\vect r_{\CM}$, $\vect p_{\CM}$, $\vect r$, and $\vect p$ is a canonical transformation. (See Exercise 2.5.4).
+
+\exercise{2.7.7} Verify that
+\begin{gather*}
+\bar q=\ln(q^{-1}\sin p)\\
+\bar p=q\cot p
+\end{gather*}
+is a canonical transformation.
+
+\exercise{2.7.8} We would like to derive here Eq.~(2.7.9), which gives the transformation of the momenta under a coordinate transformation in configuration space:
+\[q_i\to\bar q_i(q_1,\ldots,q_n)\]
+
+(1) Argue that if we invert the above equation to get $q=q(\bar q)$, we can derive the following counterpart of Eq.~(2.7.7):
+\[\dot q_i=\sum_j\pd{q_i}{\bar q_j}\dbq_j\]
+
+(2) Show from the above that
+\[\left(\pd{\dot q_i}{\dbq_j}\right)_{\bar q}=\pd{q_i}{\bar q_j}\]
+
+(3) Now calculate
+\[\bar p_i=\left[\pd{\Lag(\bar q,\dbq)}{\dbq_i}\right]_{\bar q}=\left[\pd{\Lag(q,\dot q)}{\dbq_i}\right]_{\bar q}\]
+Use the chain rule and the fact that $q=q(\bar q)$ and not $q(\bar q,\dbq)$ to derive Eq.~(2.7.9).
+
+(4) Verify, by calculating the PB in Eq.~(2.7.18), that the point transformation is canonical.
+\exend
+
+If $(q,p)$ and $(\bar q,\bar p)$ are both canonical, we must give them both the same status, for Hamilton's equations have the same appearance when expressed in terms of either set. Now, we have defined the PB of two variables $\omega$ and $\sigma$ in terms of $(q,p)$ as
+\[\{\omega,\sigma\}=\sum_i\left(\pd\omega{q_i}\pd\sigma{p_i}-\pd\omega{p_i}\pd\sigma{q_i}\right)\equiv\{\omega,\sigma\}_{q,p}\]
+Should we not also define a PB, $\{\omega,\sigma\}_{\bar q,\bar p}$ for every canonical pair $(\bar q,\bar p)$? Fortunately it turns out that \emph{the PB are invariant under canonical transformations}:
+\[\{\omega,\sigma\}_{q,p}=\{\omega,\sigma\}_{\bar q,\bar p}\tag{2.7.19}\]
+(It is understood that $\omega$ and $\sigma$ are written as functions of $\bar q$ and $\bar p$ on the right-hand side.)
+
+% Source PDF 116
+\origpage{97}%
+\exercise{2.7.9} Verify Eq.~(2.7.19) by direct computation. Use the chain rule to go from $q,p$ derivatives to $\bar q,\bar p$ derivatives. Collect terms that represent PB of the latter.
+\exend
+
+Besides the proof by direct computation (as per Exercise 2.7.9 above) there is an alternate way to establish Eq.~(2.7.19).
+
+Consider first $\sigma=\Ham$. We know that since $(q,p)$ obey canonical equations,
+\[\dot\omega=\{\omega,\Ham\}_{q,p}\]
+But then $(\bar q,\bar p)$ also obey canonical equations, so
+\[\dot\omega=\{\omega,\Ham\}_{\bar q,\bar p}\]
+
+Now $\omega$ is some physical quantity such as the kinetic energy or the component of angular momentum in some fixed direction, so its rate of change is independent of the phase space coordinates used, i.e., $\dot\omega$ is $\dot\omega$, whether $\omega=\omega(q,p)$ or $\omega(\bar q,\bar p)$. So
+\[\{\omega,\Ham\}_{q,p}=\{\omega,\Ham\}_{\bar q,\bar p}\tag{2.7.20}\]
+Having proved the result for what seems to be the special case $\sigma=\Ham$, we now pull the following trick. Note that nowhere in the derivation did we have to assume that $\Ham$ was any particular function of $q$ and $p$. In fact, Hamiltonian dynamics, as a consistent mathematical scheme, places no restriction on $\Ham$. It is the physical requirement that the time evolution generated by $\Ham$ coincide with what is \emph{actually} observed, that restricts $\Ham$ to be $T+V$. Thus $\Ham$ could have been any function at all in the preceding argument and in the result Eq.~(2.7.20) (which is just a relation among partial derivatives.) If we understand that $\Ham$ is not $T+V$ \emph{in this argument} but an arbitrary function, call it $\sigma$, we get the desired result.
+
+\subhead{Active Transformations}
+
+So far, we have viewed the transformation
+\begin{gather*}
+\bar q=\bar q(q,p)\\
+\bar p=\bar p(q,p)
+\end{gather*}
+as passive: both $(q,p)$ and $(\bar q,\bar p)$ refer to the same point in phase space described in two different coordinate systems. Under the transformation $(q,p)\to(\bar q,\bar p)$, the numerical values of all dynamical variables are unchanged (for we are talking about the same physical state), but their functional form is changed. For instance, under a change from Cartesian to spherical coordinates, $\omega(x,y,z)=x^2+y^2+z^2\to\omega(r,\theta,\phi)=r^2$. As mentioned earlier, we use the same symbol for a given variable even if its functional dependence on the coordinates changes when we change coordinates.
+
+Consider now a restricted class of transformations, called \emph{regular transformations}, which preserve the range of the variables: $(q,p)$ and $(\bar q,\bar p)$ have the same range. A change from one Cartesian coordinate to a translated or rotated one is
+% Source PDF 117
+\origpage{98}%
+regular (each variable goes from $-\infty$ to $+\infty$ before and after), whereas a change to spherical coordinates (where some coordinates are nonnegative, some are bounded by $2\pi$, etc.) is not.
+
+A regular transformation $(q,p)\to(\bar q,\bar p)$ permits an alternate interpretation: instead of viewing $(\bar q,\bar p)$ as the same phase space point in a new coordinate system, we may view it as a new point in the same coordinate system. This corresponds to an active transformation which changes the state of the system. Under this change, the numerical value of any dynamical variable $\omega(q,p)$ will generally change: $\omega(q,p)\ne\omega(\bar q,\bar p)$, though its functional dependence will not: $\omega(\bar q,\bar p)$ is the same function $\omega(q,p)$ evaluated at the new point $(q=\bar q,p=\bar p)$.
+
+We say that $\omega$ is \emph{invariant} under the regular transformation $(q,p)\to(\bar q,\bar p)$ if
+\[\omega(q,p)=\omega(\bar q,\bar p)\tag{2.7.21}\]
+(This equation has content only if we are talking about the active transformations, for it is true for any $\omega$ under a passive transformation.)
+
+Whether we view the transformation $(q,p)\to(\bar q,\bar p)$ as active or passive, it is called canonical if $(\bar q,\bar p)$ obey Eq.~(2.7.18). As we shall see, only regular \emph{canonical} transformations are physically interesting.
+
+\section{Symmetries and Their Consequences}
+
+Let us begin our discussion by examining what the word ``symmetry'' means in daily usage. We say that a sphere is a very symmetric object because it looks the same when seen from many directions. Or, equivalently, a sphere looks the same before and after it is subjected to a rotation around \emph{any} axis passing through its center. A cylinder has symmetry too, but not as much: the rotation must be performed around its axis. Generally then, the symmetry of an object implies its invariance under some transformations, which in our example are rotations.
+
+A symmetry can be discrete or continuous, as illustrated by the example of a hexagon and a circle. While the rotation angles that leave a hexagon unchanged form a discrete set, namely, multiples of $60^\circ$, the corresponding set for a circle is a continuum. We may characterize the continuous symmetry of the circle in another way. Consider the \emph{identity transformation}, which does nothing, i.e., rotates by $0^\circ$ in our example. This leaves both the circle and the hexagon invariant. Consider next an \emph{infinitesimal transformation}, which is infinitesimally ``close'' to the identity; in our example this is a rotation by an infinitesimal angle $\varepsilon$. The infinitesimal rotation leaves the circle invariant but not the hexagon. The circle is thus characterized by its invariance under infinitesimal rotations. Given this property, its invariance under finite rotations follows, for any finite rotation may be viewed as a sequence of infinitesimal rotations (each of which leaves it invariant).
+
+It is also possible to think of functions of some variables as being symmetric in the sense that if one changes the values of the variables in a certain way, the value of the function is invariant. Consider for example
+\[f(x,y)=x^2+y^2\]
+% Source PDF 118
+\origpage{99}%
+If we make the following change
+\[\begin{aligned}x&\to\bar x=x\cos\theta-y\sin\theta\\y&\to\bar y=x\sin\theta+y\cos\theta\end{aligned}\tag{2.8.1}\]
+in the arguments, we find that $f$ is invariant. We say that $f$ is symmetric under the above transformation. In the terminology introduced earlier, the transformation in question is continuous: its infinitesimal version is
+\[\begin{aligned}x&\to\bar x=x\cos\varepsilon-y\sin\varepsilon=x-y\varepsilon\\y&\to\bar y=x\sin\varepsilon+y\cos\varepsilon=x\varepsilon+y\qquad(\textit{to order }\varepsilon)\end{aligned}\tag{2.8.2}\]
+
+Consider now the function $\Ham(q,p)$. There are two important dynamical consequences that follow from its invariance under \emph{regular canonical} transformations.
+
+I. If $\Ham$ is invariant under the following \emph{infinitesimal} transformation (which you may verify is canonical, Exercise 2.8.2),
+\[\begin{aligned}q_i&\to\bar q_i=q_i+\varepsilon\pd g{p_i}\equiv q_i+\delta q_i\\p_i&\to\bar p_i=p_i-\varepsilon\pd g{q_i}\equiv p_i+\delta p_i\end{aligned}\tag{2.8.3}\]
+where $g(q,p)$ is any dynamical variable, \emph{then $g$ is conserved}, i.e., a constant of motion. One calls $g$ the \emph{generator of the transformation}.
+
+II. If $\Ham$ is invariant under the regular, canonical, but not necessarily infinitesimal, transformation $(q,p)\to(\bar q,\bar p)$, and if $(q(t),p(t))$ is a solution to the equations of motion, so is the transformed (translated, rotated, etc.) trajectory, $(\bar q(t),\bar p(t))$.
+
+Let us now analyze these two consequences.
+
+\emph{Consequence I.} Let us first verify that $g$ is indeed conserved if $\Ham$ is invariant under the transformation it generates. Working to first order in $\varepsilon$, if we equate the change in $\Ham$ under the change of its arguments to zero, we get
+\[\delta\Ham=\sum_i\pd\Ham{q_i}\left(\varepsilon\pd g{p_i}\right)+\pd\Ham{p_i}\left(-\varepsilon\pd g{q_i}\right)=\varepsilon\{\Ham,g\}=0\tag{2.8.4}\]
+But according to Eq.~(2.7.2),
+\[\{g,\Ham\}=0\to g\text{ is conserved}\tag{2.8.5}\]
+(More generally, the response of any variable $\omega$ to the transformation is
+\[\delta\omega=\varepsilon\{\omega,g\}\tag{2.8.6}\]
+% Source PDF 119
+\origpage{100}%
+Note that $\delta p$ and $\delta q$ in Eq.~(2.8.3) may also be written as PBs.) Consider as an example, a particle in one dimension and the case $g=p$. From Eq.~(2.8.3),
+\[\begin{aligned}\delta x&=\varepsilon\pd pp=\varepsilon\\\delta p&=-\varepsilon\pd px=0\end{aligned}\tag{2.8.7}\]
+which we recognize to be an infinitesimal translation. Thus the linear momentum $p$ is the generator of spatial translations and is conserved in a translationally invariant problem. The physics behind this result is clear. Since $p$ is unchanged in a translation, so is $T=p^2/2m$. Consequently $V(x+\varepsilon)=V(x)$. But if the potential doesn't vary from point to point, there is no force and $p$ is conserved.
+
+Next consider an example from two dimensions with $g=l_z=xp_y-yp_x$. Here,
+\[\begin{aligned}
+\delta x&=-y\varepsilon\left(=\varepsilon\pd{l_z}{p_x}\right)\\
+\delta y&=x\varepsilon\left(=\varepsilon\pd{l_z}{p_y}\right)\\
+\delta p_x&=-p_y\varepsilon\left(=-\varepsilon\pd{l_z}{x}\right)\\
+\delta p_y&=p_x\varepsilon\left(=-\varepsilon\pd{l_z}{y}\right)
+\end{aligned}\tag{2.8.8}\]
+which we recognize to be an infinitesimal rotation around the $z$ axis, [Eq.~(2.8.2)]. Thus the angular momentum around the $z$ axis is the generator of rotations around that axis, and is conserved if $\Ham$ is invariant under rotations of the state around that axis. The relation between the symmetry and the conservation law may be understood in the following familiar terms. Under the rotation of the coordinates and the momenta, $|\vect p|$ doesn't change and so neither does $T=|\vect p|^2/2m$. Consequently, $V$ is a constant as we go along any circle centered at the origin. This in turn means that there is no force in the tangential direction and so no torque around the $z$ axis. The conservation of $l_z$ then follows.
+
+\exercise{2.8.1} Show that $p=p_1+p_2$, the total momentum, is the generator of infinitesimal translations for a two-particle system.
+
+\exercise{2.8.2*} Verify that the infinitesimal transformation generated by any dynamical variable $g$ is a canonical transformation. (Hint: Work, as usual, to first order in $\varepsilon$.)
+
+\exercise{2.8.3} Consider
+\[\Ham=\frac{p_x^2+p_y^2}{2m}+\frac12m\omega^2(x^2+y^2)\]
+% Source PDF 120
+\origpage{101}%
+whose invariance under the rotation of the coordinates \emph{and} momenta leads to the conservation of $l_z$. But $\Ham$ is also invariant under the rotation of \emph{just the coordinates}. Verify that this is a \emph{noncanonical} transformation. Convince yourself that in this case it is not possible to write $\delta\Ham$ as $\varepsilon\{\Ham,g\}$ for any $g$, i.e., that no conservation law follows.
+
+\exercise{2.8.4*} Consider $\Ham=\frac12p^2+\frac12x^2$, which is invariant under infinitesimal rotations in \emph{phase space} (the $x$-$p$ plane). Find the generator of this transformation (after verifying that it is canonical). (You could have guessed the answer based on Exercise 2.5.2.).
+\exend
+
+The preceding analysis yields, as a by-product, a way to generate infinitesimal canonical transformations. We take any function $g(q,p)$ and obtain the transformation given by Eq.~(2.8.6). (Recall that although we defined a canonical transformation earlier, until now we had no means of generating one.) Given an infinitesimal canonical transformation, we can get a finite one by ``integrating'' it. The following examples should convince you that this is possible. Consider the transformation generated by $g=\Ham$. We have
+\[\begin{aligned}\delta q_i&=\varepsilon\{q_i,\Ham\}\\\delta p_i&=\varepsilon\{p_i,\Ham\}\end{aligned}\tag{2.8.9}\]
+But we know from the equations of motion that $\dot q_i=\{q_i,\Ham\}$ etc. So
+\[\begin{aligned}\delta q_i&=\varepsilon\dot q_i\\\delta p_i&=\varepsilon\dot p_i\end{aligned}\tag{2.8.10}\]
+Thus the new point in phase space $(\bar q,\bar p)=(q+\delta q,p+\delta p)$ obtained by this canonical transformation of $(q,p)$ is just the point to which $(q,p)$ would move in an infinitesimal time interval $\varepsilon$. In other words, the motion of points in phase space under the time evolution generated by $\Ham$ is an active canonical transformation. Now, you know that by integrating the equations of motion, we can find $(\bar q,\bar p)$ at any future time, i.e., get the finite canonical transformation. Consider now a general case of $g\ne\Ham$. We still have
+\[\begin{aligned}\delta q_i&=\varepsilon\{q_i,g\}\\\delta p_i&=\varepsilon\{p_i,g\}\end{aligned}\tag{2.8.11}\]
+Mathematically, these equations are identical to Eq.~(2.8.9), with $g$ playing the role of the Hamiltonian. Clearly there should be no problem integrating these equations for the evolution of the phase space points under the ``fake'' Hamiltonian $g$, and fake ``time'' $\varepsilon$. Let us consider for instance the case $g=l_z$ which has units erg sec and the corresponding fake time $\varepsilon=\delta\theta$, an angle. The transformation of the coordinates is
+\[\begin{aligned}\delta x&=\varepsilon\{x,l_z\}=-\varepsilon y\equiv(-\delta\theta)y\\\delta y&=(\delta\theta)x\end{aligned}\tag{2.8.12}\]
+% Source PDF 121
+\origpage{102}%
+The fake equations of motion are
+\[\frac{dx}{d\theta}=-y,\qquad\frac{dy}{d\theta}=x\tag{2.8.13}\]
+Differentiating first with respect to $\theta$, and using the second, we get
+\[\frac{d^2x}{d\theta^2}+x=0\]
+and likewise,
+\[\frac{d^2y}{d\theta^2}+y=0\]
+So
+\begin{gather*}
+x=A\cos\theta+B\sin\theta\\
+y=C\sin\theta+D\cos\theta
+\end{gather*}
+We find the constants from the ``initial'' $(\theta=0)$ coordinates and ``velocities'': $A=x_0$, $D=y_0$, $B=(\partial x/\partial\theta)_0=-y_0$, $C=(\partial y/\partial\theta)_0=x_0$. Reverting to the standard notation in which $(x,y)$, rather than $(x_0,y_0)$, labels the initial point and $(\bar x,\bar y)$, rather than $(x,y)$, denotes the transformed one, we may write the finite canonical transformation (a finite rotation) as
+\[\begin{aligned}\bar x&=x\cos\theta-y\sin\theta\\\bar y&=x\sin\theta+y\cos\theta\end{aligned}\tag{2.8.14}\]
+Similar equations may be derived for $\bar p_x$ and $\bar p_y$ in terms of $p_x$ and $p_y$.
+
+Although a wide class of canonical transformations is now open to us, there are many that aren't. For instance, $(q,p)\to(-q,-p)$ is a discrete canonical transformation that has no infinitesimal version. There are also the transformations that are not regular, such as the change from Cartesian to spherical coordinates, which have neither infinitesimal forms, nor an active interpretation. We do not consider ways of generating these.\fn{For an excellent and lucid treatment of this question and many other topics in advanced classical mechanics, see H. Goldstein, \emph{Classical Mechanics}, Addison-Wesley, Reading, Massachusetts (1950); E. C. G. Sudharshan and N. Mukunda, \emph{Classical Dynamics: A Modern Perspective}, Wiley, New York (1974).}
+
+\emph{Consequence II.} Let us understand the content of this result through an example before turning to the proof. Consider a two-particle system whose Hamiltonian is invariant under the translation of the entire system, i.e., both particles. Let an observer $S_A$ prepare, at $t=0$, a state $(x_1^0,x_2^0;p_1^0,p_2^0)$ which evolves as $(x_1(t),x_2(t);p_1(t),p_2(t))$ for some time and ends up in the state $(x_1^T,x_2^T;p_1^T,p_2^T)$ at time $T$. Let
+% Source PDF 122
+\origpage{103}%
+us call the final state the outcome of the experiment conducted by $S_A$. We are told that as a result of the translational invariance of $\Ham$, any other trajectory that is related to this by an arbitrary translation $a$ is also a solution to the equations of motion. In this case, the initial state, for example, is $(x_1^0+a,x_2^0+a;p_1^0,p_2^0)$. \emph{The final state and all intermediate states are likewise displaced by the same amount.} To an observer $S_B$, displaced relative to $S_A$ by an amount $a$, the evolution of the second system will appear to be identical to what $S_A$ saw in the first. Assuming for the sake of this argument that $S_B$ had in fact prepared the second system, we may say that a given experiment and its translated version will give the same result (as seen by the observers who conducted them) if $\Ham$ is translationally invariant.
+
+The physical idea is the following. For the usual reasons, translational invariance of $\Ham$ implies the invariance of $V(x_1,x_2)$. This in turn means that $V(x_1,x_2)=V(x_1-x_2)$. Thus each particle cares only about where the other is relative to it, and not about where the system as a whole is in space. Consequently the outcome of the experiment is not affected by an overall translation.
+
+Consequence II is just a generalization of this result to other canonical transformations that leave $\Ham$ invariant. For instance, if $\Ham$ is rotationally invariant, a given experiment and its rotated version will give the same result (according to the observers who conducted them).
+
+Let us now turn to the proof of the general result.
+
+\proofhead Imagine a trajectory $(q(t),p(t))$ in phase space that satisfies the equations of motion. Let us associate with it an image trajectory, $(\bar q(t),\bar p(t))$, which is obtained by transforming each point $(q,p)$ to the image point $(\bar q,\bar p)$ by means of a regular canonical transformation. We ask if the image point moves according to Hamilton's equation of motion, i.e., if
+\[\dbq_j=\pd{\Ham(\bar q,\bar p)}{\bar p_j},\qquad\dbp_j=-\pd{\Ham(\bar q,\bar p)}{\bar q_j}\tag{2.8.15}\]
+if $\Ham$ is invariant under the transformation $(q,p)\to(\bar q,\bar p)$. Now $\bar q_j(q,p)$, like any dynamical variable $\omega(q,p)$, obeys
+\[\dbq_j=\{\bar q_j,\Ham(q,p)\}_{q,p}\tag{2.8.16}\]
+If $(q,p)\to(\bar q,\bar p)$ were a \emph{passive} canonical transformation, we could write, since the PB are invariant under such a transformation,
+\[\dbq_j=\{\bar q_j,\Ham(q,p)\}_{q,p}=\{\bar q_j,\Ham(\bar q,\bar p)\}_{\bar q,\bar p}=\pd{\Ham(\bar q,\bar p)}{\bar p_j}\]
+But it is an active transformation. However, \emph{because of the symmetry of $\Ham$}, i.e., $\Ham(q,p)=\Ham(\bar q,\bar p)$, we can go through the very same steps that led to Eq.~(2.7.16) from Eq.~(2.7.14) and prove the result. If you do not believe this, you may verify it
+% Source PDF 123
+\origpage{104}%
+by explicit computation using $\Ham(q,p)=\Ham(\bar q,\bar p)$. A similar argument shows that
+\[\dbp_j=-\pd{\Ham(\bar q,\bar p)}{\bar q_j}\tag{2.8.17}\]
+So the image point moves according to Hamilton's equations.\quad Q.E.D.
+
+\exercise{2.8.5} Why is it that a \emph{noncanonical} transformation that leaves $\Ham$ invariant does not map a solution into another? Or, in view of the discussions on consequence II, why is it that an experiment and its transformed version do not give the same result when the transformation that leaves $\Ham$ invariant is not canonical? It is best to consider an example. Consider the potential given in Exercise 2.8.3. Suppose I release a particle at $(x=a,y=0)$ with $(p_x=b,p_y=0)$ and you release one in the transformed state in which $(x=0,y=a)$ and $(p_x=b,p_y=0)$, i.e., you rotate the coordinates but not the momenta. This is a noncanonical transformation that leaves $\Ham$ invariant. Convince yourself that at later times the states of the two particles are not related by the same transformation. Try to understand what goes wrong in the general case.
+\exend
+
+As you go on and learn quantum mechanics, you will see that the symmetries of the Hamiltonian have similar consequences for the dynamics of the system.
+
+\subhead{A Useful Relation Between \texorpdfstring{$S$}{S} and \texorpdfstring{$E$}{E}}
+
+We now prove a result that will be invoked in Chapter 16:
+\[\pd{S_{\cl}(x_f,t_f;x_i,t_i)}{t_f}=-\Ham(t_f)\]
+where $S_{\cl}(x_f,t_f;x_i,t_i)$ is the action of the classical path from $x_i,t_i$ to $x_f,t_f$ and $\Ham$ is the Hamiltonian at the upper end point. Since we shall be working with problems where energy is conserved we may write
+\[\pd{S_{\cl}(x_f,t_f;x_i,t_i)}{t_f}=-E\tag{2.8.18}\]
+where $E$ is the conserved energy, constant on the whole trajectory.
+
+At first sight you may think that since
+\[S_{\cl}=\int_{t_i}^{t_f}\Lag\,dt\]
+% Source PDF 124
+\origpage{105}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig02_05}
+  \caption{The upper trajectory takes time $t$ while the lower takes $t+\Delta t$.}\label{fig:2.5}
+\end{figure}
+the right side must equal $\Lag$ and not $-E$. The explanation requires Fig.~2.5 wherein we have set $x_i=t_i=0$ for convenience.
+
+The derivative we are computing is governed by the change in action of the \emph{classical path} due to a change in travel by $\Delta t$ holding the end points $x_i$ and $x_f$ fixed. From the figure it is clear that now the particle takes a different classical trajectory
+\[x(t)=x_{\cl}(t)+\eta(t)\quad\text{with}\quad\eta(0)=0.\]
+so that the total change in action comes from the difference in paths between $t=0$ and $t=t_f$ as well as the entire action due to the extra travel between $t_f$ and $t_f+\Delta t_f$. Only the latter is given $\Lag\Delta t$. The correct answer is then
+\begin{align*}
+\delta S_{\cl}&=\int_0^{t_f}\left[\pd\Lag x\eta(t)+\pd\Lag{\dot x}\dot\eta(t)\right]dt+\Lag(t_f)\,\Delta t\\
+&=\int_0^{t_f}\left(-\frac{d}{dt}\pd\Lag{\dot x}+\pd\Lag x\right)_{x_{\cl}}\eta(t)\,dt+\int_0^{t_f}\frac{d}{dt}\left[\pd\Lag{\dot x}\eta(t)\right]dt+\Lag(t_f)\,\Delta t\\
+&=0+\pd\Lag{\dot x}\eta(t)\bigg|_{t_f}+\Lag(t_f)\,\Delta t.
+\end{align*}
+It is clear from the figure that $\eta(t_f)=-\dot x(t_f)\,\Delta t$ so that
+\[\delta S=\left[-\pd\Lag{\dot x}\dot x+\Lag\right]_{t_f}\Delta t=-\Ham(t_f)\,\Delta t\]
+from which the result follows.
+
+\exercise{2.8.6} Show that $\partial S_{\cl}/\partial x_f=p(t_f)$.
+
+\exercise{2.8.7} Consider the harmonic oscillator, for which the general solution is
+\[x(t)=A\cos\omega t+B\sin\omega t.\]
+% Source PDF 125
+\origpage{106}%
+Express the energy in terms of $A$ and $B$ and note that it does not depend on time. Now choose $A$ and $B$ such that $x(0)=x_1$ and $x(T)=x_2$. Write down the energy in terms of $x_1$, $x_2$, and $T$. Show that the action for the trajectory connecting $x_1$ and $x_2$ is
+\[S_{\cl}(x_1,x_2,T)=\frac{m\omega}{2\sin\omega T}[(x_1^2+x_2^2)\cos\omega T-2x_1x_2].\]
+Verify that $\partial S_{\cl}/\partial T=-E$.

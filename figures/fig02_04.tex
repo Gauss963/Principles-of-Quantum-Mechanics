@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\coordinate (a) at (3.3,2.05); \coordinate (b) at (1.85,3.3); \coordinate (c) at ($(b)!.3!(a)$);
+\draw[thin,Guide,->] (0,0)--(0,3.7) node[right] {$z$};
+\draw[thin,Guide,->] (0,0)--(4.2,0) node[below] {$y$};
+\draw[thin,Guide,->] (0,0)--(-1.1,-1.1) node[right] {$x$};
+\draw[profile,->] (0,0)--(a) node[midway,sloped,below,black] {$\vect r_1$};
+\draw[profile,->] (0,0)--(b) node[midway,sloped,above,black] {$\vect r_2$};
+\draw[direction] (0,0)--(c) node[pos=.62,sloped,below,black] {$\vect r_{\CM}$};
+\draw[load arrow] (b)--(a) node[pos=.62,above right,black] {$\vect r$};
+\fill (a) circle(2pt) node[right] {$m_1$}; \fill (b) circle(2pt) node[above] {$m_2$};
+\end{tikzpicture}

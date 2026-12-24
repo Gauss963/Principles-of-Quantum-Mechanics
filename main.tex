@@ -1,0 +1,199 @@
+% R. Shankar, PRINCIPLES OF QUANTUM MECHANICS (Second edition)
+% LaTeX transcription of the front matter and Chapters 1-10.
+% Compile with: latexmk -xelatex main.tex   (or: tectonic main.tex)
+\documentclass[11pt,a4paper,twoside,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[no-math]{fontspec} % cover fonts only
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,bm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,shapes,positioning,angles,quotes,3d}
+% Structure, loads, field directions and geometric construction lines.
+\definecolor{BodyBlue}{HTML}{145580}
+\definecolor{ForceRed}{HTML}{B33C18}
+\definecolor{FieldTeal}{HTML}{00736D}
+\definecolor{Guide}{HTML}{586778}
+\definecolor{AngleInk}{HTML}{713B82}
+\tikzset{
+  profile/.style={color=BodyBlue,line width=.95pt},
+  load arrow/.style={color=ForceRed,line width=.95pt,->},
+  direction/.style={color=FieldTeal,line width=.95pt,->},
+  construction/.style={color=Guide,thin,dashed},
+  angle arc/.style={color=AngleInk,semithick},
+  section hatch/.style={pattern=north east lines,pattern color=Guide,draw=Guide,thin},
+}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage{needspace,multicol}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Layout ----------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\headheight}{14pt}
+\renewcommand{\sectionmark}[1]{\markright{\S\thesection.\enspace #1}}
+\captionsetup{font=small,labelfont=sc,labelsep=period}
+
+% Chapter heading in the style of the book: the number, then the title
+\titleformat{\chapter}[display]
+  {\normalfont\raggedright}
+  {\filleft\Huge\thechapter}
+  {3ex}
+  {\Huge}
+\titlespacing*{\chapter}{0pt}{20pt}{36pt}
+
+% Sections are numbered 1.1, 1.2, ... within each chapter
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\enspace #1}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\enspace #1}{}}
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{3ex plus .8ex minus .2ex}{1.2ex plus .2ex}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+% Unnumbered headings inside a section (bookmarked, not in the printed contents)
+\newcommand{\subhead}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\subsubhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\itshape #1}\par\nobreak\smallskip}
+
+% Equations carry the printed numbers (section.equation) through \tag
+\numberwithin{equation}{section}
+% Figures are numbered within chapters (Figure 1.1, ...)
+\renewcommand{\figurename}{Figure}
+
+% ---------- Exercises, examples, theorems (printed numbers are kept) ----------
+\newcommand{\exercise}[1]{\par\Needspace{2\baselineskip}\medskip\noindent\textit{Exercise #1.}\enspace\ignorespaces}
+\newcommand{\exend}{\par\medskip}
+\newcommand{\example}[1]{\par\Needspace{2\baselineskip}\medskip\noindent\textit{Example #1.}\enspace\ignorespaces}
+\newcommand{\theorem}[1]{\noindent\textit{Theorem #1.}\enspace\ignorespaces}
+\newcommand{\definition}[1]{\noindent\textit{Definition #1.}\enspace\ignorespaces}
+\newenvironment{stmt}{\begin{quote}\setlength{\parindent}{0pt}}{\end{quote}} % indented definitions, theorems, rules
+\newcommand{\proofhead}{\par\medskip\noindent\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\exdone}{\unskip\hfill$\square$\par\medskip} % the square that closes an example
+\newcommand{\Pj}{\mathbb{P}}   % projection operator
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\kI}{\ket{\I}}
+\newcommand{\kII}{\ket{\II}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\elm}{e\text{-}m}
+\newcommand{\bnabla}{\boldsymbol\nabla}
+\newcommand{\dbq}{\dot{\bar q}}
+\newcommand{\dbp}{\dot{\bar p}}
+\newcommand{\Rx}{R(\tfrac12\pi\vect i)}
+\newcommand{\QED}{\hfill Q.E.D.\par\medskip}
+
+% ---------- Notation macros ----------
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\dd}{d} % the book sets differentials in italic
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\mel}[3]{\langle #1\vert #2\vert #3\rangle}
+\newcommand{\Vs}{\mathbb{V}}   % vector space
+\newcommand{\up}[1]{^{(#1)}}
+\newcommand{\Lag}{\mathscr{L}}
+\newcommand{\Ham}{\mathscr{H}}
+\newcommand{\D}{\mathscr{D}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdm}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\const}{\text{const}}
+\newcommand{\e}{e}
+\newcommand{\ii}{i}
+\newcommand{\rn}[1]{\textsc{\romannumeral #1}}
+\newcommand{\fn}[1]{\footnote{#1}}
+% Keep editorial notes distinct from the book's numbered footnotes.
+\newcommand{\ednote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\ensuremath{\ast}}%
+  \footnote[0]{\emph{Transcription note.} #1}%
+  \endgroup}
+% The index retains the folios of the scanned edition (unused until the index is transcribed).
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\sh}{sinh}
+\DeclareMathOperator{\ch}{cosh}
+\DeclareMathOperator{\cth}{coth}
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+% Book-style small-caps opening
+\newcommand{\lead}[1]{\textsc{#1}}
+% Helpers used by Pandoc-generated chapter fragments.
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+
+\title{\Huge Principles of Quantum Mechanics}
+\author{R.~Shankar}
+
+\begin{document}
+
+% ================= Front matter =================
+\frontmatter
+% The cover and its verso have no folios or PDF page anchors.
+\hypersetup{pageanchor=false}
+\include{cover}
+\thispagestyle{empty}\null\clearpage
+\hypersetup{pageanchor=true}
+\begin{titlepage}
+  \raggedright
+  \vspace*{2cm}
+  {\Huge Principles of Quantum\\[.4ex] Mechanics\par}
+  \vspace{.6cm}
+  \hrule\vspace{.25cm}
+  {\Large SECOND EDITION\par}
+  \vspace{.25cm}\hrule
+  \vspace{2.5cm}
+  {\Large R.~Shankar\par}
+  \vspace{.2cm}
+  {\itshape Yale University\\ New Haven, Connecticut\par}
+  \vfill
+  {\large PLENUM PRESS $\bullet$ NEW YORK AND LONDON\par}
+  \vspace{0.5cm}
+  {\small \copyright 1994, 1980 Plenum Press, New York. ISBN 0-306-44790-8.\par}
+  {\small This \LaTeX{} transcription was prepared for readability; the text follows the second edition and covers Chapters 1--10.\par}
+\end{titlepage}
+
+\thispagestyle{empty}
+\vspace*{5cm}
+\begin{center}
+To\\[1ex]\textbf{My Parents}\\[1ex]and to\\[1ex]\textbf{Uma, Umesh, Ajeet, Meera, and Maya}
+\end{center}
+\clearpage
+
+\input{preface}
+
+\tableofcontents
+
+% ================= Main matter =================
+\mainmatter
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
+\input{chapter5}
+\input{chapter6}
+\input{chapter7}
+\input{chapter8}
+\input{chapter9}
+\input{chapter10}
+
+\end{document}

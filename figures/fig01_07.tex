@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\fill (0,0) circle(1.3pt) node[left] {$x=0$};
+\fill (7,0) circle(1.3pt) node[right] {$x=L$};
+\foreach \x/\h in {.35/.5,.7/.85,1.05/1.0,1.4/1.0,5.95/.95,6.3/.62,6.65/.33}
+  \draw[profile] (\x,0)--(\x,\h);
+\foreach \x/\h in {1.75/.98,2.1/.93,2.45/.93,2.8/1.02,3.15/1.18,3.5/1.36,3.85/1.52,4.2/1.62,4.55/1.65,4.9/1.6,5.25/1.45,5.6/1.22}{
+  \fill[BodyBlue] (\x,\h) circle(1pt);
+  \fill[Guide] (\x,0) circle(.7pt);}
+\node[below] at (.35,0) {$x_1$};
+\node[below] at (.75,0) {$x_2$};
+\node[below] at (6.65,0) {$x_{19}$};
+\end{tikzpicture}

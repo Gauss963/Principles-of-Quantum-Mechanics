@@ -1,0 +1,1826 @@
+% Source PDF 20
+\chapter{Mathematical Introduction}
+\origpage{1}%
+
+The aim of this book is to provide you with an introduction to quantum mechanics, starting from its axioms. It is the aim of this chapter to equip you with the necessary mathematical machinery. All the math you will need is developed here, starting from some basic ideas on vectors and matrices that you are assumed to know. Numerous examples and exercises related to classical mechanics are given, both to provide some relief from the math and to demonstrate the wide applicability of the ideas developed here. The effort you put into this chapter will be well worth your while: not only will it prepare you for this course, but it will also unify many ideas you may have learned piecemeal. To really learn this chapter, you must, as with any other chapter, work out the problems.
+
+\section{Linear Vector Spaces: Basics}
+
+In this section you will be introduced to \emph{linear vector spaces}. You are surely familiar with the arrows from elementary physics encoding the magnitude and direction of velocity, force, displacement, torque, etc. You know how to add them and multiply them by scalars and the rules obeyed by these operations. For example, you know that scalar multiplication is associative: the multiple of a sum of two vectors is the sum of the multiples. What we want to do is abstract from this simple case a set of basic features or axioms, and say that any set of objects obeying the same forms a linear vector space. The cleverness lies in deciding which of the properties to keep in the generalization. If you keep too many, there will be no other examples; if you keep too few, there will be no interesting results to develop from the axioms.
+
+The following is the list of properties the mathematicians have wisely chosen as requisite for a vector space. As you read them, please compare them to the world of arrows and make sure that these are indeed properties possessed by these familiar vectors. But note also that conspicuously missing are the requirements that every vector have a magnitude and direction, which was the first and most salient feature drilled into our heads when we first heard about them. So you might think that dropping this requirement, the baby has been thrown out with the bath water. However, you will have ample time to appreciate the wisdom behind this choice as
+% Source PDF 21
+\origpage{2}%
+you go along and see a great unification and synthesis of diverse ideas under the heading of vector spaces. You will see examples of vector spaces that involve entities that you cannot intuitively perceive as having either a magnitude or a direction. While you should be duly impressed with all this, remember that it does not hurt at all to think of these generalizations in terms of arrows and to use the intuition to prove theorems or at the very least anticipate them.
+
+\begin{stmt}
+\definition{1} \emph{A linear vector space $\Vs$ is a collection of objects} $\ket{1}$, $\ket{2},\ldots,\ket{V},\ldots,\ket{W},\ldots,$ called vectors, for which there exists
+\begin{enumerate}[nosep]
+\item A definite rule for forming the vector sum, denoted $\ket{V}+\ket{W}$
+\item A definite rule for multiplication by scalars $a, b, \ldots$, denoted $a\ket{V}$ with the following features:
+\end{enumerate}
+\begin{itemize}[nosep]
+\item The result of these operations is another element of the space, a feature called \emph{closure}: $\ket{V}+\ket{W}\in\Vs$.
+\item Scalar multiplication is \emph{distributive in the vectors}: $a(\ket{V}+\ket{W})=a\ket{V}+a\ket{W}$.
+\item Scalar multiplication is \emph{distributive in the scalars}: $(a+b)\ket{V}=a\ket{V}+b\ket{V}$.
+\item Scalar multiplication is \emph{associative}: $a(b\ket{V})=ab\ket{V}$.
+\item Addition is \emph{commutative}: $\ket{V}+\ket{W}=\ket{W}+\ket{V}$.
+\item Addition is \emph{associative}: $\ket{V}+(\ket{W}+\ket{Z})=(\ket{V}+\ket{W})+\ket{Z}$.
+\item There exist a \emph{null vector} $\ket{0}$ obeying $\ket{V}+\ket{0}=\ket{V}$.
+\item For every vector $\ket{V}$ there exists an \emph{inverse under addition}, $\ket{-V}$, such that $\ket{V}+\ket{-V}=\ket{0}$.
+\end{itemize}
+\end{stmt}
+There is a good way to remember all of these; \emph{do what comes naturally.}
+
+\begin{stmt}
+\definition{2} The numbers $a, b, \ldots$ are called the \emph{field} over which the vector space is defined.
+\end{stmt}
+
+If the field consists of all real numbers, we have a \emph{real vector space}, if they are complex, we have a \emph{complex vector space}. The vectors themselves are neither real or complex; the adjective applies only to the scalars.
+
+Let us note that the above axioms imply
+\begin{itemize}[nosep]
+\item $\ket{0}$ is unique, i.e., if $\ket{0'}$ has all the properties of $\ket{0}$, then $\ket{0}=\ket{0'}$.
+\item $0\ket{V}=\ket{0}$.
+\item $\ket{-V}=-\ket{V}$.
+\item $\ket{-V}$ is the unique additive inverse of $\ket{V}$.
+\end{itemize}
+The proofs are left as to the following exercise. You don't have to know the proofs, but you do have to know the statements.
+
+\exercise{1.1.1} Verify these claims. For the first consider $\ket{0}+\ket{0'}$ and use the advertised properties of the two null vectors in turn. For the second start with $\ket{0}=(0+1)\ket{V}+\ket{-V}$. For the third, begin with $\ket{V}+(-\ket{V})=0\ket{V}=\ket{0}$. For the last, let $\ket{W}$ also satisfy $\ket{V}+\ket{W}=\ket{0}$. Since $\ket{0}$ is unique, this means $\ket{V}+\ket{W}=\ket{V}+\ket{-V}$. Take it from here.
+
+% Source PDF 22
+\origpage{3}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_01}
+  \caption{The rule for vector addition. Note that it obeys axioms (i)--(iii).}\label{fig:1.1}
+\end{figure}
+
+\exercise{1.1.2} Consider the set of all entities of the form $(a, b, c)$ where the entries are real numbers. Addition and scalar multiplication are defined as follows:\ednote{The original prints $(a,+d,\,b+e,\,c+f)$ on the right-hand side of the first rule.}
+\begin{gather*}
+(a, b, c)+(d, e, f)=(a+d,\, b+e,\, c+f)\\
+\alpha(a, b, c)=(\alpha a, \alpha b, \alpha c).
+\end{gather*}
+Write down the null vector and inverse of $(a, b, c)$. Show that vectors of the form $(a, b, 1)$ do not form a vector space.
+\exend
+
+Observe that we are using a new symbol $\ket{V}$ to denote a generic vector. This object is called \emph{ket V} and this nomenclature is due to Dirac whose notation will be discussed at some length later. We do not purposely use the symbol $\vec V$ to denote the vectors as the first step in weaning you away from the limited concept of the vector as an arrow. You are however not discouraged from associating with $\ket{V}$ the arrow-like object till you have seen enough vectors that are not arrows and are ready to drop the crutch.
+
+You were asked to verify that the set of arrows qualified as a vector space as you read the axioms. Here are some of the key ideas you should have gone over. The vector space consists of arrows, typical ones being $\vec V$ and $\vec V'$. The rule for addition is familiar: take the tail of the second arrow, put it on the tip of the first, and so on as in Fig.~1.1.
+
+Scalar multiplication by $a$ corresponds to stretching the vector by a factor $a$. This is a real vector space since stretching by a complex number makes no sense. (If $a$ is negative, we interpret it as changing the direction of the arrow as well as rescaling it by $|a|$.) Since these operations acting on arrows give more arrows, we have closure. Addition and scalar multiplication clearly have all the desired associative and distributive features. The null vector is the arrow of zero length, while the inverse of a vector is the vector reversed in direction.
+
+So the set of all arrows qualifies as a vector space. But we cannot tamper with it. For example, the set of all arrows with positive $z$-components do not form a vector space: there is no inverse.
+
+Note that so far, no reference has been made to magnitude or direction. The point is that while the arrows have these qualities, members of a vector space need not. This statement is pointless unless I can give you examples, so here are two.
+
+Consider the set of all $2\times2$ matrices. We know how to add them and multiply them by scalars (multiply all four matrix elements by that scalar). The corresponding rules obey closure, associativity, and distributive requirements. The null matrix has all zeros in it and the inverse under \emph{addition} of a matrix is the matrix with all elements negated. You must agree that here we have a genuine vector space consisting of things which don't have an obvious length or direction associated with them. When we want to highlight the fact that the matrix $M$ is an element of a vector space, we may want to refer to it as, say, ket number 4 or: $\ket{4}$.
+
+% Source PDF 23
+\origpage{4}%
+As a second example, consider all functions $f(x)$ defined in an interval $0\le x\le L$. We define scalar multiplication by $a$ simply as $af(x)$ and addition as pointwise addition: the sum of two functions $f$ and $g$ has the value $f(x)+g(x)$ at the point $x$. The null function is zero everywhere and the additive inverse of $f$ is $-f$.
+
+\exercise{1.1.3} Do functions that vanish at the end points $x=0$ and $x=L$ form a vector space? How about \emph{periodic functions} obeying $f(0)=f(L)$? How about functions that obey $f(0)=4$? If the functions do not qualify, list the things that go wrong.
+\exend
+
+The next concept is that of \emph{linear independence} of a set of vectors $\ket{1},\ket{2}\ldots\ket{n}$. First consider a linear relation of the form
+\[\sum_{i=1}^n a_i\ket{i}=\ket{0}\tag{1.1.1}\]
+
+We may assume without loss of generality that the left-hand side does not contain any multiple of $\ket{0}$, for if it did, it could be shifted to the right, and combined with the $\ket{0}$ there to give $\ket{0}$ once more. (We are using the fact that any multiple of $\ket{0}$ equals $\ket{0}$.)
+
+\begin{stmt}
+\definition{3} The set of vectors is said to be \emph{linearly independent} if the only such linear relation as Eq.~(1.1.1) is the trivial one with all $a_i=0$. If the set of vectors is not linearly independent, we say they are \emph{linearly dependent.}
+\end{stmt}
+
+Equation (1.1.1) tells us that it is not possible to write any member of the linearly independent set in terms of the others. On the other hand, if the set of vectors is linearly dependent, such a relation will exist, and it must contain at least two nonzero coefficients. Let us say $a_3\ne0$. Then we could write
+\[\ket{3}=\sum_{i=1,\ne3}^n\frac{-a_i}{a_3}\ket{i}\tag{1.1.2}\]
+thereby expressing $\ket{3}$ in terms of the others.
+
+As a concrete example, consider two nonparallel vectors $\ket{1}$ and $\ket{2}$ in a plane. These form a linearly independent set. There is no way to write one as a multiple of the other, or equivalently, no way to combine them to get the null vector. On the other hand, if the vectors are parallel, we can clearly write one as a multiple of the other or equivalently play them against each other to get 0.
+
+Notice I said 0 and not $\ket{0}$. This is, strictly speaking, incorrect since a set of vectors can only add up to a vector and not a number. It is, however, common to represent the null vector by 0.
+
+Suppose we bring in a third vector $\ket{3}$ also in the plane. If it is parallel to either of the first two, we already have a linearly dependent set. So let us suppose it is not. But even now the three of them are \emph{linearly dependent}. This is because we can write one of them, say $\ket{3}$, as a linear combination of the other two. To find the combination, draw a line from the tail of $\ket{3}$ in the direction of $\ket{1}$. Next draw a line antiparallel to $\ket{2}$ from the tip of $\ket{3}$. These lines will intersect since $\ket{1}$ and $\ket{2}$ are
+% Source PDF 24
+\origpage{5}%
+not parallel by assumption. The intersection point $P$ will determine how much of $\ket{1}$ and $\ket{2}$ we want: we go from the tail of $\ket{3}$ to $P$ using the appropriate multiple of $\ket{1}$ and go from $P$ to the tip of $\ket{3}$ using the appropriate multiple of $\ket{2}$.
+
+\exercise{1.1.4} Consider three elements from the vector space of real $2\times2$ matrices:
+\[\ket{1}=\begin{bmatrix}0&1\\0&0\end{bmatrix}\quad
+\ket{2}=\begin{bmatrix}1&1\\0&1\end{bmatrix}\quad
+\ket{3}=\begin{bmatrix}-2&-1\\0&-2\end{bmatrix}\]
+
+Are they linearly independent? Support your answer with details. (Notice we are calling these matrices vectors and using kets to represent them to emphasize their role as elements of a vector space.
+
+\exercise{1.1.5} Show that the following row vectors are linearly dependent: $(1, 1, 0)$, $(1, 0, 1)$, and $(3, 2, 1)$. Show the opposite for $(1, 1, 0)$, $(1, 0, 1)$, and $(0, 1, 1)$.
+\exend
+
+\begin{stmt}
+\definition{4} A vector space has \emph{dimension n} if it can accommodate a maximum of $n$ linearly independent vectors. It will be denoted by $\Vs^n(R)$ if the field is real and by $\Vs^n(C)$ if the field is complex.
+\end{stmt}
+
+In view of the earlier discussions, the plane is two-dimensional and the set of all arrows not limited to the plane define a three-dimensional vector space. How about $2\times2$ matrices? They form a four-dimensional vector space. Here is a proof. The following vectors are linearly independent:
+\[\ket{1}=\begin{bmatrix}1&0\\0&0\end{bmatrix}\quad
+\ket{2}=\begin{bmatrix}0&1\\0&0\end{bmatrix}\quad
+\ket{3}=\begin{bmatrix}0&0\\1&0\end{bmatrix}\quad
+\ket{4}=\begin{bmatrix}0&0\\0&1\end{bmatrix}\]
+since it is impossible to form linear combinations of any three of them to give the fourth any three of them will have a zero in the one place where the fourth does not. So the space is at least four-dimensional. Could it be bigger? No, since any arbitrary $2\times2$ matrix can be written in terms of them:
+\[\begin{bmatrix}a&b\\c&d\end{bmatrix}=a\ket{1}+b\ket{2}+c\ket{3}+d\ket{4}\]
+
+If the scalars $a$, $b$, $c$, $d$ are real, we have a \emph{real four-dimensional space}, if they are complex we have a \emph{complex four-dimensional space}.
+
+\begin{stmt}
+\theorem{1} Any vector $\ket{V}$ in an $n$-dimensional space can be written as a linearly combination of $n$ linearly independent vectors $\ket{1}\ldots\ket{n}$.
+\end{stmt}
+
+The proof is as follows: if there were a vector $\ket{V}$ for which this were not possible, it would join the given set of vectors and form a set of $n+1$ linearly independent vectors, which is not possible in an $n$-dimensional space by definition.
+
+% Source PDF 25
+\origpage{6}%
+\begin{stmt}
+\definition{5} A set of $n$ linearly independent vectors in an $n$-dimensional space is called a \emph{basis.}
+\end{stmt}
+
+Thus we can write, on the strength of the above
+\[\ket{V}=\sum_{i=1}^n v_i\ket{i}\tag{1.1.3}\]
+where the vectors $\ket{i}$ form a basis.
+
+\begin{stmt}
+\definition{6} The coefficients of expansion $v_i$ of a vector in terms of a linearly independent basis $(\ket{i})$ are called the \emph{components of the vector in that basis.}
+
+\medskip
+\theorem{2} The expansion in Eq.~(1.1.1) is unique.
+\end{stmt}
+
+Suppose the expansion is not unique. We must then have a second expansion:
+\[\ket{V}=\sum_{i=1}^n v_i'\ket{i}\tag{1.1.4}\]
+
+Subtracting Eq.~(1.1.4) from Eq.~(1.1.3) (i.e., multiplying the second by the scalar $-1$ and adding the two equations) we get
+\[\ket{0}=\sum_i (v_i-v_i')\ket{i}\tag{1.1.5}\]
+which implies that
+\[v_i=v_i'\tag{1.1.6}\]
+since the basis vectors are linearly independent and only a trivial linear relation between them can exist. Note that given a basis the components are unique, but if we change the basis, the components will change. We refer to $\ket{V}$ as the vector in the abstract, having an existence of its own and satisfying various relations involving other vectors. When we choose a basis the vectors assume concrete forms in terms of their components and the relation between vectors is satisfied by the components. Imagine for example three arrows in the plane, $\vec A$, $\vec B$, $\vec C$ satisfying $\vec A+\vec B=\vec C$ according to the laws for adding arrows. So far no basis has been chosen and we do not need a basis to make the statement that the vectors from a closed triangle. Now we choose a basis and write each vector in terms of the components. The components will satisfy $C_i=A_i+B_i$, $i=1, 2$. If we choose a different basis, the components will change in numerical value, but the relation between them expressing the equality of $\vec C$ to the sum of the other two will still hold between the new set of components.
+
+% Source PDF 26
+\origpage{7}%
+In the case of nonarrow vectors, adding them in terms of components proceeds as in the elementary case thanks to the axioms. If
+\begin{gather*}
+\ket{V}=\sum_i v_i\ket{i}\quad\text{and}\tag{1.1.7}\\
+\ket{W}=\sum_i w_i\ket{i}\quad\text{then}\tag{1.1.8}\\
+\ket{V}+\ket{W}=\sum_i (v_i+w_i)\ket{i}\tag{1.1.9}
+\end{gather*}
+where we have used the axioms to carry out the regrouping of terms. Here is the conclusion:
+\begin{stmt}
+To add two vectors, add their components.
+\end{stmt}
+
+There is no reference to taking the tail of one and putting it on the tip of the other, etc., since in general the vectors have no head or tail. Of course, if we are dealing with arrows, we can add them either using the tail and tip routine or by simply adding their components in a basis.
+
+In the same way, we have:
+\[a\ket{V}=a\sum_i v_i\ket{i}=\sum_i av_i\ket{i}\tag{1.1.10}\]
+In other words,
+\begin{stmt}
+To multiply a vector by a scalar, multiply all its components by the scalar.
+\end{stmt}
+
+\section{Inner Product Spaces}
+
+The matrix and function examples must have convinced you that we can have a vector space with no preassigned definition of length or direction for the elements. However, we can make up quantities that have the same properties that the lengths and angles do in the case of arrows. The first step is to define a sensible analog of the dot product, for in the case of arrows, from the dot product
+\[\vec A\cdot\vec B=|A||B|\cos\theta\tag{1.2.1}\]
+we can read off the length of say $\vec A$ as $\sqrt{|A|\cdot|A|}$ and the cosine of the angle between two vectors as $\vec A\cdot\vec B/|A||B|$. Now you might rightfully object: how can you use the dot product to define the length and angles, if the dot product itself requires knowledge of the lengths and angles? The answer is this. Recall that the dot product has a second
+% Source PDF 27
+\origpage{8}%
+equivalent expression in terms of the components:
+\[\vec A\cdot\vec B=A_xB_x+A_yB_y+A_zB_z\tag{1.2.2}\]
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_02}
+  \caption{Geometrical proof that the dot product obeys axiom (iii) for an inner product. The axiom requires that the projections obey $P_k+P_j=P_{jk}$.}\label{fig:1.2}
+\end{figure}
+Our goal is to define a similar formula for the general case where we \emph{do} have the notion of components in a basis. To this end we recall the main features of the above dot product:
+\begin{enumerate}[nosep]
+\item $\vec A\cdot\vec B=\vec B\cdot\vec A$ (symmetry)
+\item $\vec A\cdot\vec A\ge0\qquad 0$ \emph{iff} $\vec A=0$ (positive semidefiniteness)
+\item $\vec A\cdot(b\vec B+c\vec C)=b\vec A\cdot\vec B+c\vec A\cdot\vec C$ (linearity)
+\end{enumerate}
+
+The linearity of the dot product is illustrated in Fig.~1.2.
+
+We want to invent a generalization called the \emph{inner product} or \emph{scalar product} between any two vectors $\ket{V}$ and $\ket{W}$. We denote it by the symbol $\braket{V}{W}$. It is once again a number (generally complex) dependent on the two vectors. We demand that it obey the following axioms:
+\begin{itemize}[nosep]
+\item $\braket{V}{W}=\braket{W}{V}^*$ (skew-symmetry)
+\item $\braket{V}{V}\ge0\qquad 0$ \emph{iff} $\ket{V}=\ket{0}$ (positive semidefiniteness)
+\item $\bra{V}(a\ket{W}+b\ket{Z})\equiv\braket{V}{aW+bZ}=a\braket{V}{W}+b\braket{V}{Z}$ (linearity in ket)
+\end{itemize}
+\begin{stmt}
+\definition{7} A vector space with an inner product is called an \emph{inner product space.}
+\end{stmt}
+
+Notice that we have not yet given an explicit rule for actually evaluating the scalar product, we are merely demanding that any rule we come up with must have these properties. With a view to finding such a rule, let us familiarize ourselves with the axioms. The first differs from the corresponding one for the dot product and makes the inner product sensitive to the order of the two factors, with the two choices leading to complex conjugates. In a real vector space this axioms states the symmetry of the dot product under exchange of the two vectors. For the present, let us note that this axiom ensures that $\braket{V}{V}$ is real.
+
+The second axiom says that $\braket{V}{V}$ is not just real but also positive semidefinite, vanishing only if the vector itself does. If we are going to define the length of the vector as the square root of its inner product with itself (as in the dot product) this quantity had better be real and positive for all nonzero vectors.
+
+% Source PDF 28
+\origpage{9}%
+The last axiom expresses the linearity of the inner product when a linear superposition $a\ket{W}+b\ket{Z}\equiv\ket{aW+bZ}$ appears as the second vector in the scalar product. We have discussed its validity for the arrows case (Fig.~1.2).
+
+What if the first factor in the product is a linear superposition, i.e., what is $\braket{aW+bZ}{V}$? This is determined by the first axiom:
+\begin{align*}
+\braket{aW+bZ}{V}&=\braket{V}{aW+bZ}^*\quad\text{by \emph{BI}}\\
+&=(a\braket{V}{W}+b\braket{V}{Z})^*\\
+&=a^*\braket{V}{W}^*+b^*\braket{V}{Z}^*\\
+&=a^*\braket{W}{V}+b^*\braket{Z}{V}\tag{1.2.3}
+\end{align*}
+which expresses the \emph{antilinearity} of the inner product with respect to the first factor in the inner product. In other words, the inner product of a linear superposition with another vector is the corresponding superposition of inner products if the superposition occurs in the second factor, while it is the superposition with all coefficients conjugated if the superposition occurs in the first factor. This asymmetry, unfamiliar in real vector spaces, is here to stay and you will get used to it as you go along.
+
+Let us continue with inner products. Even though we are trying to shed the restricted notion of a vector as an arrow and seeking a corresponding generalization of the dot product, we still use some of the same terminology.
+
+\begin{stmt}
+\definition{8} We say that two vectors are \emph{orthogonal} or perpendicular if their inner product vanishes.
+
+\medskip
+\definition{9} We will refer to $\sqrt{\braket{V}{V}}\equiv|V|$ as the \emph{norm} or length of the vector. A \emph{normalized vector} has unit norm.
+
+\medskip
+\definition{10} A set of basis vectors all of unit norm, which are pairwise orthogonal will be called an \emph{orthonormal basis.}
+\end{stmt}
+
+We will also frequently refer to the inner or scalar product as the dot product.
+
+We are now ready to obtain a concrete formula for the inner product in terms of the components. Given $\ket{V}$ and $\ket{W}$\ednote{The coefficients $v_i$ and $w_j$ are missing from these two sums in the original.}
+\begin{align*}
+\ket{V}&=\sum_i v_i\ket{i}\\
+\ket{W}&=\sum_j w_j\ket{j}
+\end{align*}
+we follow the axioms obeyed by the inner product to obtain:
+\[\braket{V}{W}=\sum_i\sum_j v_i^*w_j\braket{i}{j}\tag{1.2.4}\]
+To go any further we have to know $\braket{i}{j}$, the inner product between basis vectors. That depends on the details of the basis vectors and all we know for sure is that
+% Source PDF 29
+\origpage{10}%
+they are linearly independent. This situation exists for arrows as well. Consider a two-dimensional problem where the basis vectors are two linearly independent but nonperpendicular vectors. If we write all vectors in terms of this basis, the dot product of any two of them will likewise be a double sum with four terms (determined by the four possible dot products between the basis vectors) as well as the vector components. However, if we use an orthonormal basis such as $\vec i$, $\vec j$, only diagonal terms like $\braket{i}{i}$ will survive and we will get the familiar result $\vec A\cdot\vec B=A_xB_x+A_yB_y$ depending only on the components.
+
+For the more general nonarrow case, we invoke Theorem 3.
+
+\begin{stmt}
+\theorem{3 (Gram-Schmidt)} Given a linearly independent basis we can form linear combinations of the basis vectors to obtain an orthonormal basis.
+\end{stmt}
+
+Postponing the proof for a moment, \emph{let us assume that the procedure has been implemented and that the current basis is orthonormal}:
+\[\braket{i}{j}=\begin{cases}1&\text{for }i=j\\0&\text{for }i\ne j\end{cases}\equiv\delta_{ij}\]
+where $\delta_{ij}$ is called the \emph{Kronecker delta symbol.} Feeding this into Eq.~(1.2.4) we find the double sum collapses to a single one due to the Kronecker delta, to give
+\[\braket{V}{W}=\sum_i v_i^*w_i\tag{1.2.5}\]
+This is the form of the inner product we will use from now on.
+
+You can now appreciate the first axiom; but for the complex conjugation of the components of the first vector, $\braket{V}{V}$ would not even be real, not to mention positive. But now it is given by
+\[\braket{V}{V}=\sum_i|v_i|^2\ge0\tag{1.2.6}\]
+and vanishes only for the null vector. This makes it sensible to refer to $\braket{V}{V}$ as the length or norm squared of a vector.
+
+Consider Eq.~(1.2.5). Since the vector $\ket{V}$ is uniquely specified by its components in a given basis, we may, in this basis, write it as a column vector:
+\[\ket{V}\to\begin{bmatrix}v_1\\v_2\\\vdots\\v_n\end{bmatrix}\quad\text{in this basis}\tag{1.2.7}\]
+% Source PDF 30
+\origpage{11}%
+Likewise
+\[\ket{W}\to\begin{bmatrix}w_1\\w_2\\\vdots\\w_n\end{bmatrix}\quad\text{in this basis}\tag{1.2.8}\]
+The inner product $\braket{V}{W}$ is given by the matrix product of the transpose conjugate of the column vector representing $\ket{V}$ with the column vector representing $\ket{W}$:
+\[\braket{V}{W}=[v_1^*, v_2^*, \ldots, v_n^*]\begin{bmatrix}w_1\\w_2\\\vdots\\w_n\end{bmatrix}\tag{1.2.9}\]
+
+\section{Dual Spaces and the Dirac Notation}
+
+There is a technical point here. The inner product is a number we are trying to generate from two kets $\ket{V}$ and $\ket{W}$, which are both represented by column vectors in some basis. Now there is no way to make a number out of two columns by direct matrix multiplication, but there is a way to make a number by matrix multiplication of a row times a column. Our trick for producing a number out of two columns has been to associate a unique row vector with one column (its transpose conjugate) and form its matrix product with the column representing the other. This has the feature that the answer depends on which of the two vectors we are going to convert to the row, the two choices ($\braket{V}{W}$ and $\braket{W}{V}$) leading to answers related by complex conjugation as per axiom 1(\emph{h}).
+
+But one can also take the following alternate view. Column vectors are concrete manifestations of an abstract vector $\ket{V}$ or ket in a basis. We can also work backward and go from the column vectors to the abstract kets. But then it is similarly possible to work backward and associate with each \emph{row vector} an abstract object $\bra{W}$, called \emph{bra-W}. Now we can name the bras as we want but let us do the following. Associated with every ket $\ket{V}$ is a column vector. Let us take its \emph{adjoint}, or transpose conjugate, and form a row vector. The abstract bra associated with this will bear the same label, i.e., it be called $\bra{V}$. Thus there are two vector spaces, the space of kets and a dual space of bras, with a ket for every bra and vice versa (the components being related by the adjoint operation). Inner products are really defined only between bras and kets and hence from elements of two distinct but related vector spaces. There is a basis of vectors $\ket{i}$ for expanding kets and a similar basis $\bra{i}$ for expanding bras. The basis ket $\ket{i}$ is represented in the basis we are using by a column vector with all zeros except for a 1 in the $i$th row, while the basis bra $\bra{i}$ is a row vector with all zeros except for a 1 in the $i$th column.
+
+% Source PDF 31
+\origpage{12}%
+All this may be summarized as follows:
+\[\ket{V}\leftrightarrow\begin{bmatrix}v_1\\v_2\\\vdots\\v_n\end{bmatrix}\leftrightarrow[v_1^*, v_2^*, \ldots v_n^*]\leftrightarrow\bra{V}\tag{1.3.1}\]
+where $\leftrightarrow$ means ``within a basis.''
+
+There is, however, nothing wrong with the first viewpoint of associating a scalar product with a pair of columns or kets (making no reference to another dual space) and living with the asymmetry between the first and second vector in the inner product (which one to transpose conjugate?). If you found the above discussion heavy going, you can temporarily ignore it. The only thing you must remember is that in the case of a general nonarrow vector space:
+\begin{itemize}[nosep]
+\item Vectors can still be assigned components in some orthonormal basis, just as with arrows, but these may be complex.
+\item The inner product of any two vectors is given in terms of these components by Eq.~(1.2.5). This product obeys all the axioms.
+\end{itemize}
+
+\subsection{Expansion of Vectors in an Orthonormal Basis}
+
+Suppose we wish to expand a vector $\ket{V}$ in an orthonormal basis. To find the components that go into the expansion we proceed as follows. We take the dot product of both sides of the assumed expansion with $\ket{j}$: (or $\bra{j}$ if you are a purist)
+\begin{align*}
+\ket{V}&=\sum_i v_i\ket{i}\tag{1.3.2}\\
+\braket{j}{V}&=\sum_i v_i\underbrace{\braket{j}{i}}_{\delta_{ij}}\tag{1.3.3}\\
+&=v_j\tag{1.3.4}
+\end{align*}
+i.e., the find the $j$th component of a vector we take the dot product with the $j$th unit vector, exactly as with arrows. Using this result we may write
+\[\ket{V}=\sum_i\ket{i}\braket{i}{V}\tag{1.3.5}\]
+Let us make sure the basis vectors look as they should. If we set $\ket{V}=\ket{j}$ in Eq.~(1.3.5), we find the correct answer: the $i$th component of the $j$th basis vector is $\delta_{ij}$. Thus for example the column representing basis vector number 4 will have a 1 in the 4th row and zero everywhere else. The abstract relation
+\[\ket{V}=\sum_i v_i\ket{i}\tag{1.3.6}\]
+% Source PDF 32
+\origpage{13}%
+becomes in this basis
+\[\begin{bmatrix}v_1\\v_2\\\vdots\\{}\\v_n\end{bmatrix}
+=v_1\begin{bmatrix}1\\0\\\vdots\\{}\\0\end{bmatrix}
++v_2\begin{bmatrix}0\\1\\0\\\vdots\\0\end{bmatrix}+\cdots
+v_n\begin{bmatrix}0\\0\\\vdots\\{}\\1\end{bmatrix}\tag{1.3.7}\]
+
+\subsection{Adjoint Operation}
+
+We have seen that we may pass from the column representing a ket to the row representing the corresponding bra by the adjoint operation, i.e., transpose conjugation. Let us now ask: if $\bra{V}$ is the bra corresponding to the ket $\ket{V}$ what bra corresponds to $a\ket{V}$ where $a$ is some scalar? By going to any basis it is readily found that
+\[a\ket{V}\to\begin{bmatrix}av_1\\av_2\\\vdots\\av_n\end{bmatrix}\to[a^*v_1^*, a^*v_2^*, \ldots, a^*v_n^*]\to\bra{V}a^*\tag{1.3.8}\]
+
+It is customary to write $a\ket{V}$ as $\ket{aV}$ and the corresponding bra as $\bra{aV}$. What we have found is that
+\[\bra{aV}=\bra{V}a^*\tag{1.3.9}\]
+
+Since the relation between bras and kets is linear we can say that if we have an equation among kets such as
+\[a\ket{V}=b\ket{W}+c\ket{Z}+\cdots\tag{1.3.10}\]
+this implies another one among the corresponding bras:
+\[\bra{V}a^*=\bra{W}b^*+\bra{Z}c^*+\cdots\tag{1.3.11}\]
+The two equations above are said to be \emph{adjoints of each other}. Just as any equation involving complex numbers implies another obtained by taking the complex conjugates of both sides, an equation between (bras) kets implies another one between (kets) bras. If you think in a basis, you will see that this follows simply from the fact that if two columns are equal, so are their transpose conjugates.
+
+Here is the rule for taking the adjoint:
+% Source PDF 33
+\origpage{14}%
+\begin{stmt}
+To take the adjoint of a linear equation relating kets (bras), replace every ket (bra) by its bra (ket) and complex conjugate all coefficients.
+\end{stmt}
+
+We can extend this rule as follows. Suppose we have an expansion for a vector:
+\[\ket{V}=\sum_{i=1}v_i\ket{i}\tag{1.3.12}\]
+in terms of basis vectors. The adjoint is
+\[\bra{V}=\sum_{i=1}\bra{i}v_i^*\]
+
+Recalling that $v_i=\braket{i}{V}$ and $v_i^*=\braket{V}{i}$, it follows that the adjoint of
+\[\ket{V}=\sum_{i=1}\ket{i}\braket{i}{V}\tag{1.3.13}\]
+is
+\[\bra{V}=\sum_{i=1}\braket{V}{i}\bra{i}\tag{1.3.14}\]
+from which comes the rule:
+\begin{stmt}
+To take the adjoint of an equation involving bras and kets and coefficients, reverse the order of all factors, exchanging bras and kets and complex conjugating all coefficients.
+\end{stmt}
+
+\subhead{Gram--Schmidt Theorem}
+
+Let us now take up the Gram--Schmidt procedure for converting a linearly independent basis into an orthonormal one. The basic idea can be seen by a simple example. Imagine the two-dimensional space of arrows in a plane. Let us take two nonparallel vectors, which qualify as a basis. To get an orthonormal basis out of these, we do the following:
+\begin{itemize}[nosep]
+\item Rescale the first by its own length, so it becomes a unit vector. This will be the first basis vector.
+\item Subtract from the second vector its projection along the first, leaving behind only the part perpendicular to the first. (Such a part will remain since by assumption the vectors are nonparallel.)
+\item Rescale the left over piece by its own length. We now have the second basis vector: it is orthogonal to the first and of unit length.
+\end{itemize}
+
+This simple example tells the whole story behind this procedure, which will now be discussed in general terms in the Dirac notation.
+
+% Source PDF 34
+\origpage{15}%
+Let $\ket{I}$, $\ket{\mathit{II}},\ldots$ be a linearly independent basis. The first vector of the orthonormal basis will be
+\[\ket{1}=\frac{\ket{I}}{|I|}\quad\text{where}\quad|I|=\sqrt{\braket{I}{I}}\]
+Clearly
+\[\braket{1}{1}=\frac{\braket{I}{I}}{|I|^2}=1\]
+As for the second vector in the basis, consider
+\[\ket{2'}=\ket{\mathit{II}}-\ket{1}\braket{1}{\mathit{II}}\]
+which is $\ket{\mathit{II}}$ minus the part pointing along the first unit vector. (Think of the arrow example as you read on.) Not surprisingly it is orthogonal to the latter:
+\[\braket{1}{2'}=\braket{1}{\mathit{II}}-\braket{1}{1}\braket{1}{\mathit{II}}=0\]
+We now divide $\ket{2'}$ by its norm to get $\ket{2}$ which will be orthogonal to the first and normalized to unity. Finally, consider
+\[\ket{3'}=\ket{\mathit{III}}-\ket{1}\braket{1}{\mathit{III}}-\ket{2}\braket{2}{\mathit{III}}\]
+which is orthogonal to both $\ket{1}$ and $\ket{2}$. Dividing by its norm we get $\ket{3}$, the third member of the orthogonal basis. There is nothing new with the generation of the rest of the basis.
+
+Where did we use the linear independence of the original basis? What if we had started with a linearly dependent basis? Then at some point a vector like $\ket{2'}$ or $\ket{3'}$ would have vanished, putting a stop to the whole procedure. On the other hand, linear independence will assure us that such a thing will never happen since it amounts to having a nontrivial linear combination of linearly independent vectors that adds up the null vector. (Go back to the equations for $\ket{2'}$ or $\ket{3'}$ and satisfy yourself that these are linear combinations of the old basis vectors.)
+
+\exercise{1.3.1} Form an orthogonal basis in two dimensions starting with $\vec A=3\vec i+4\vec j$ and $\vec B=2\vec i-6\vec j$. Can you generate another orthonormal basis starting with these two vectors? If so, produce another.
+
+% Source PDF 35
+\origpage{16}%
+\exercise{1.3.2} Show how to go from the basis
+\[\ket{I}=\begin{bmatrix}3\\0\\0\end{bmatrix}\quad
+\ket{\mathit{II}}=\begin{bmatrix}0\\1\\2\end{bmatrix}\quad
+\ket{\mathit{III}}=\begin{bmatrix}0\\2\\5\end{bmatrix}\]
+to the orthonormal basis\ednote{The third vector is printed as $\ket{\mathit{III}}$ in the original.}
+\[\ket{1}=\begin{bmatrix}1\\0\\0\end{bmatrix}\quad
+\ket{2}=\begin{bmatrix}0\\1/\sqrt5\\2/\sqrt5\end{bmatrix}\quad
+\ket{3}=\begin{bmatrix}0\\-2/\sqrt5\\1/\sqrt5\end{bmatrix}\]
+\exend
+
+When we first learn about dimensionality, we associate it with the number of perpendicular directions. In this chapter we defined in terms of the maximum number of linearly independent vectors. The following theorem connects the two definitions.
+
+\begin{stmt}
+\theorem{4} The dimensionality of a space equals $n_\perp$, the maximum number of mutually orthogonal vectors in it.
+\end{stmt}
+
+To show this, first note that any mutually orthogonal set is also linearly independent. Suppose we had a linear combination of orthogonal vectors adding up to zero. By taking the dot product of both sides with any one member and using the orthogonality we can show that the coefficient multiplying that vector had to vanish. This can clearly be done for all the coefficients, showing the linear combination is trivial.
+
+Now $n_\perp$ can only be equal to, greater than or lesser than $n$, the dimensionality of the space. The Gram--Schmidt procedure eliminates the last case by explicit construction, while the linear independence of the perpendicular vectors rules out the penultimate option.
+
+\subhead{Schwarz and Triangle Inequalities}
+
+Two powerful theorems apply to any inner product space obeying our axioms:
+\begin{stmt}
+\theorem{5} The Schwarz Inequality
+\[|\braket{V}{W}|\le|V||W|\tag{1.3.15}\]
+\theorem{6} The Triangle Inequality
+\[|V+W|\le|V|+|W|\tag{1.3.16}\]
+\end{stmt}
+
+The proof of the first will be provided so you can get used to working with bras and kets. The second will be left as an exercise.
+
+% Source PDF 36
+\origpage{17}%
+Before proving anything, note that the results are obviously true for arrows: the \emph{Schwarz inequality} says that the dot product of two vectors cannot exceed the product of their lengths and the \emph{triangle inequality} says that the length of a sum cannot exceed the sum of the lengths. This is an example which illustrates the merits of thinking of abstract vectors as arrows and guessing what properties they might share with arrows. The proof will of course have to rely on just the axioms.
+
+To prove the Schwarz inequality, consider axiom 1(i) applied to
+\[\ket{Z}=\ket{V}-\frac{\braket{W}{V}}{|W|^2}\ket{W}\tag{1.3.17}\]
+We get
+\begin{align*}
+\braket{Z}{Z}&=\Bigl\langle V-\frac{\braket{W}{V}}{|W|^2}W\Big\vert V-\frac{\braket{W}{V}}{|W|^2}W\Bigr\rangle\\
+&=\braket{V}{V}-\frac{\braket{W}{V}\braket{V}{W}}{|W|^2}-\frac{\braket{W}{V}^*\braket{W}{V}}{|W|^2}\\
+&\quad+\frac{\braket{W}{V}^*\braket{W}{V}\braket{W}{W}}{|W|^4}\\
+&\ge0\tag{1.3.18}
+\end{align*}
+where we have used the antilinearity of the inner product with respect to the bra. Using
+\[\braket{W}{V}^*=\braket{V}{W}\]
+we find\ednote{The original prints a strict inequality in (1.3.19); (1.3.18) gives $\ge$.}
+\[\braket{V}{V}\ge\frac{\braket{W}{V}\braket{V}{W}}{|W|^2}\tag{1.3.19}\]
+Cross-multiplying by $|W|^2$ and taking square roots, the result follows.
+
+\exercise{1.3.3} When will this inequality be satisfied? Does this agree with you experience with arrows?
+
+\exercise{1.3.4} Prove the triangle inequality starting with $|V+W|^2$. You must use $\Real\braket{V}{W}\le|\braket{V}{W}|$ and the Schwarz inequality. Show that the final inequality becomes an equality only if $\ket{V}=a\ket{W}$ where $a$ is a real positive scalar.
+\exend
+
+\section{Subspaces}
+
+\begin{stmt}
+\definition{11} Given a vector space $\Vs$, a subset of its elements that form a vector space among themselves\fn{Vector addition and scalar multiplication are defined the same way in the subspace as in $\Vs$.} is called a \emph{subspace}. We will denote a particular subspace $i$ of dimensionality $n_i$ by $\Vs_i^{n_i}$.
+\end{stmt}
+
+% Source PDF 37
+\origpage{18}%
+\example{1.4.1} In the space $\Vs^3(R)$, the following are some example of subspaces: (a) all vectors along the $x$ axis, the space $\Vs_x^1$; (b) all vectors along the $y$ axis, the space $\Vs_y^1$; (c) all vectors in the $x-y$ plane, the space $\Vs_{xy}^2$. Notice that all subspaces contain the null vector and that each vector is accompanied by its inverse to fulfill axioms for a vector space. Thus the set of all vectors along the positive $x$ axis alone do not form a vector space.\exdone
+
+\begin{stmt}
+\definition{12} Given two subspaces $\Vs_i^{n_i}$ and $\Vs_j^{m_j}$, we define their sum $\Vs_i^{n_i}\oplus\Vs_j^{m_j}=\Vs_k^{m_k}$ as the set containing (1) all elements of $\Vs_i^{n_i}$, (2) all elements of $\Vs_j^{m_j}$, (3) all possible linear combinations of the above. But for the elements (3), closure would be lost.
+\end{stmt}
+
+\example{1.4.2} If, for example, $\Vs_x^1\oplus\Vs_y^1$ contained only vectors along the $x$ and $y$ axes, we could, be adding two elements, one from each direction, generate one along neither. On the other hand, if we also included all linear combinations, we would get the correct answer, $\Vs_x^1\oplus\Vs_y^1=\Vs_{xy}^2$.\exdone
+
+\exercise{1.4.1*} In a space $\Vs^n$, prove that the set of all vectors $\{\ket{V_\perp^1},\ket{V_\perp^2},\ldots\}$, orthogonal to any $\ket{V}\ne\ket{0}$, form a subspace $\Vs^{n-1}$.
+
+\exercise{1.4.2} Suppose $\Vs_1^{n_1}$ and $\Vs_2^{n_2}$ are two subspaces such that any element of $\Vs_1$ is orthogonal to any element of $\Vs_2$. Show that the dimensionality of $\Vs_1\oplus\Vs_2$ is $n_1+n_2$. (Hint: Theorem 6.)
+\exend
+
+\section{Linear Operators}
+
+An operator $\Omega$ is an instruction for transforming any given vector $\ket{V}$ into another, $\ket{V'}$. The action of the operator is represented as follows:
+\[\Omega\ket{V}=\ket{V'}\tag{1.5.1}\]
+One says that the operator $\Omega$ has transformed the ket $\ket{V}$ into the ket $\ket{V'}$. We will restrict our attention throughout to operators $\Omega$ that do not take us out of the vector space, i.e., if $\ket{V}$ is an element of a space $\Vs$, so is $\ket{V'}=\Omega\ket{V}$.
+
+Operators can also act on bras:
+\[\bra{V'}\Omega=\bra{V''}\tag{1.5.2}\]
+We will only be concerned with \emph{linear operators}, i.e., ones that obey the following rules:
+\begin{gather*}
+\Omega\alpha\ket{V_i}=\alpha\Omega\ket{V_i}\tag{1.5.3a}\\
+\Omega\{\alpha\ket{V_i}+\beta\ket{V_j}\}=\alpha\Omega\ket{V_i}+\beta\Omega\ket{V_j}\tag{1.5.3b}\\
+\bra{V_i}\alpha\Omega=\bra{V_i}\Omega\alpha\tag{1.5.4a}\\
+(\bra{V_i}\alpha+\bra{V_j}\beta)\Omega=\alpha\bra{V_i}\Omega+\beta\bra{V_j}\Omega\tag{1.5.4b}
+\end{gather*}
+
+% Source PDF 38
+\origpage{19}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_03}
+  \caption{Action of the operator $\Rx$. Note that $R[\ket{2}+\ket{3}]=R\ket{2}+R\ket{3}$ as expected of a linear operator. (We will often refer to $\Rx$ as $R$ if no confusion is likely.)}\label{fig:1.3}
+\end{figure}
+
+\example{1.5.1} The simplest operator is the identity operator, $I$, which carries the instruction:
+\[I\to\text{Leave the vector alone!}\]
+Thus,
+\[I\ket{V}=\ket{V}\quad\text{for all kets }\ket{V}\tag{1.5.5}\]
+and
+\[\bra{V}I=\bra{V}\quad\text{for all bras }\bra{V}\tag{1.5.6}\]
+We next pass on to a more interesting operator on $\Vs^3(R)$:
+\[\Rx\to\text{Rotate vector by }\tfrac12\pi\text{ about the unit vector }\vect i\]
+[More generally, $R(\bm\theta)$ stands for a rotation by an angle $\theta=|\bm\theta|$ about the axis parallel to the unit vector $\hat\theta=\bm\theta/\theta$.] Let us consider the action of this operator on the three unit vectors $\vect i$, $\vect j$, and $\vect k$, which in our notation will be denoted by $\ket{1}$, $\ket{2}$, and $\ket{3}$ (see Fig.~1.3). From the figure it is clear that
+\begin{align*}
+\Rx\ket{1}&=\ket{1}\tag{1.5.7a}\\
+\Rx\ket{2}&=\ket{3}\tag{1.5.7b}\\
+\Rx\ket{3}&=-\ket{2}\tag{1.5.7c}
+\end{align*}
+Clearly $\Rx$ is linear. For instance, it is clear from the same figure that $R[\ket{2}+\ket{3}]=R\ket{2}+R\ket{3}$.\exdone
+
+The nice feature of linear operators is that once their action on the basis vectors is known, their action on any vector in the space is determined. If
+\[\Omega\ket{i}=\ket{i'}\]
+for a basis $\ket{1},\ket{2},\ldots,\ket{n}$ in $\Vs^n$, then for any $\ket{V}=\sum v_i\ket{i}$
+\[\Omega\ket{V}=\sum_i\Omega v_i\ket{i}=\sum_i v_i\Omega\ket{i}=\sum_i v_i\ket{i'}\tag{1.5.8}\]
+% Source PDF 39
+\origpage{20}%
+This is the case in the example $\Omega=\Rx$. If
+\[\ket{V}=v_1\ket{1}+v_2\ket{2}+v_3\ket{3}\]
+is any vector, then
+\[R\ket{V}=v_1R\ket{1}+v_2R\ket{2}+v_3R\ket{3}=v_1\ket{1}+v_2\ket{3}-v_3\ket{2}\]
+
+The \emph{product of two operators} stands for the instruction that the instructions corresponding to the two operators be carried out in sequence
+\[\Lambda\Omega\ket{V}=\Lambda(\Omega\ket{V})=\Lambda\ket{\Omega V}\tag{1.5.9}\]
+where $\ket{\Omega V}$ is the ket obtained by the action of $\Omega$ on $\ket{V}$. The order of the operators in a product is very important: in general,
+\[\Omega\Lambda-\Lambda\Omega\equiv[\Omega,\Lambda]\]
+called the \emph{commutator} of $\Omega$ and $\Lambda$ isn't zero. For example $\Rx$ and $R(\frac12\pi\vect j)$ do not commute, i.e., their commutator is nonzero.
+
+Two useful identities involving commutators are
+\begin{align*}
+[\Omega,\Lambda\theta]&=\Lambda[\Omega,\theta]+[\Omega,\Lambda]\theta\tag{1.5.10}\\
+[\Lambda\Omega,\theta]&=\Lambda[\Omega,\theta]+[\Lambda,\theta]\Omega\tag{1.5.11}
+\end{align*}
+Notice that apart from the emphasis on ordering, these rules resemble the chain rule in calculus for the derivative of a product.
+
+The \emph{inverse} of $\Omega$, denoted by $\Omega^{-1}$, satisfies\fn{In $\Vs^n(C)$ with $n$ finite, $\Omega^{-1}\Omega=I\Leftrightarrow\Omega\Omega^{-1}=I$. Prove this using the ideas introduced toward the end of Theorem A.1.1., Appendix A.1.}
+\[\Omega\Omega^{-1}=\Omega^{-1}\Omega=I\tag{1.5.12}\]
+Not every operator has an inverse. The condition for the existence of the inverse is given in Appendix A.1. The operator $\Rx$ has an inverse: it is $R(-\frac12\pi\vect i)$. The inverse of a product of operators is the product of the inverses in reverse:
+\[(\Omega\Lambda)^{-1}=\Lambda^{-1}\Omega^{-1}\tag{1.5.13}\]
+for only then do we have
+\[(\Omega\Lambda)(\Omega\Lambda)^{-1}=(\Omega\Lambda)(\Lambda^{-1}\Omega^{-1})=\Omega\Lambda\Lambda^{-1}\Omega^{-1}=\Omega\Omega^{-1}=I\]
+
+\section{Matrix Elements of Linear Operators}
+
+We are now accustomed to the idea of an abstract vector being represented in a basis by an $n$-tuple of numbers, called its components, in terms of which all vector
+% Source PDF 40
+\origpage{21}%
+operations can be carried out. We shall now see that in the same manner a linear operator can be represented in a basis by a set of $n^2$ numbers, written as an $n\times n$ matrix, and called its \emph{matrix elements} in that basis. Although the matrix elements, just like the vector components, are basis dependent, they facilitate the computation of all basis-independent quantities, by rendering the abstract operator more tangible.
+
+Our starting point is the observation made earlier, that the action of a linear operator is fully specified by its action on the basis vectors. If the basis vectors suffer a change
+\[\Omega\ket{i}=\ket{i'}\]
+(where $\ket{i'}$ is known), then any vector in this space undergoes a change that is readily calculable:
+\[\Omega\ket{V}=\Omega\sum_i v_i\ket{i}=\sum_i v_i\Omega\ket{i}=\sum_i v_i\ket{i'}\]
+When we say $\ket{i'}$ is known, we mean that its components in the original basis
+\[\braket{j}{i'}=\mel{j}{\Omega}{i}\equiv\Omega_{ji}\tag{1.6.1}\]
+are known. The $n^2$ numbers, $\Omega_{ij}$, are the \emph{matrix elements} of $\Omega$ in this basis. If
+\[\Omega\ket{V}=\ket{V'}\]
+then the components of the transformed ket $\ket{V'}$ are expressable in terms of the $\Omega_{ij}$ and the components of $\ket{V'}$:
+\begin{align*}
+v_i'&=\braket{i}{V'}=\mel{i}{\Omega}{V}=\bra{i}\Omega\Bigl(\sum_j v_j\ket{j}\Bigr)\\
+&=\sum_j v_j\mel{i}{\Omega}{j}\\
+&=\sum_j\Omega_{ij}v_j\tag{1.6.2}
+\end{align*}
+Equation (1.6.2) can be cast in matrix form:
+\[\begin{bmatrix}v_1'\\v_2'\\\vdots\\v_n'\end{bmatrix}=
+\begin{bmatrix}\mel{1}{\Omega}{1}&\mel{1}{\Omega}{2}&\cdots&\mel{1}{\Omega}{n}\\
+\mel{2}{\Omega}{1}&&&\\\vdots&&&\vdots\\\mel{n}{\Omega}{1}&\cdots&&\mel{n}{\Omega}{n}\end{bmatrix}
+\begin{bmatrix}v_1\\v_2\\\vdots\\v_n\end{bmatrix}\tag{1.6.3}\]
+A mnemonic: the elements of the first column are simply the components of the first transformed basis vector $\ket{1'}=\Omega\ket{1}$ in the given basis. \emph{Likewise, the elements of the $j$th column represent the image of the $j$th basis vector after $\Omega$ acts on it.}
+
+% Source PDF 41
+\origpage{22}%
+Convince yourself that the same matrix $\Omega_{ij}$ acting to the \emph{left} on the row vector corresponding to any $\bra{v'}$ gives the row vector corresponding to $\bra{v''}=\bra{v'}\Omega$.
+
+\example{1.6.1} Combining our mnemonic with the fact that the operator $\Rx$ has the following effect on the basis vectors:
+\begin{align*}
+\Rx\ket{1}&=\ket{1}\\
+\Rx\ket{2}&=\ket{3}\\
+\Rx\ket{3}&=-\ket{2}
+\end{align*}
+we can write down the matrix that represents it in the $\ket{1}$, $\ket{2}$, $\ket{3}$ basis:
+\[\Rx\leftrightarrow\begin{bmatrix}1&0&0\\0&0&-1\\0&1&0\end{bmatrix}\tag{1.6.4}\]
+For instance, the $-1$ in the third column tells us that $R$ rotates $\ket{3}$ into $-\ket{2}$. One may also ignore the mnemonic altogether and simply use the definition $R_{ij}=\mel{i}{R}{j}$ to compute the matrix.\exdone
+
+\exercise{1.6.1} An operator $\Omega$ is given by the matrix
+\[\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}\]
+What is its action?
+\exend
+
+Let us now consider certain specific operators and see how they appear in matrix form.
+
+(1) The Identity Operator I.
+\[I_{ij}=\mel{i}{I}{j}=\braket{i}{j}=\delta_{ij}\tag{1.6.5}\]
+Thus $I$ is represented by a diagonal matrix with 1's along the diagonal. You should verify that our mnemonic gives the same result.
+
+(2) The Projection Operators. Let us first get acquainted with \emph{projection operators.} Consider the expansion of an arbitrary ket $\ket{V}$ in a basis:
+\[\ket{V}=\sum_{i=1}^n\ket{i}\braket{i}{V}\]
+% Source PDF 42
+\origpage{23}%
+In terms of the objects $\ket{i}\bra{i}$, which are linear operators, and which, by definition, act on $\ket{V}$ to give $\ket{i}\braket{i}{V}$, we may write the above as
+\[\ket{V}=\Bigl(\sum_{i=1}^n\ket{i}\bra{i}\Bigr)\ket{V}\tag{1.6.6}\]
+Since Eq.~(1.6.6) is true for all $\ket{V}$, the object in the brackets must be identified with the identity (operator)
+\[I=\sum_{i=1}^n\ket{i}\bra{i}=\sum_{i=1}^n\Pj_i\tag{1.6.7}\]
+The object $\Pj_i=\ket{i}\bra{i}$ is called the \emph{projection operator} for the ket $\ket{i}$. Equation (1.6.7), which is called the \emph{completeness relation}, expresses the identity as a sum over projection operators and will be invaluable to us. (If you think that any time spent on the identity, which seems to do nothing, is a waste of time, just wait and see.)
+
+Consider
+\[\Pj_i\ket{V}=\ket{i}\braket{i}{V}=\ket{i}v_i\tag{1.6.8}\]
+
+Clearly $\Pj_i$ is linear. Notice that whatever $\ket{V}$ is, $\Pj_i\ket{V}$ is a multiple of $\ket{i}$ with a coefficient ($v_i$) which is the component of $\ket{V}$ along $\ket{i}$. Since $\Pj_i$ projects out the component of any ket $\ket{V}$ along the direction $\ket{i}$, it is called a \emph{projection operator}. The completeness relation, Eq.~(1.6.7), says that the sum of the projections of a vector along all the $n$ directions equals the vector itself. Projection operators can also act on bras in the same way:\ednote{The last bra of (1.6.9) is printed $\bra{1}$ in the original.}
+\[\bra{V}\Pj_i=\braket{V}{i}\bra{i}=v_i^*\bra{i}\tag{1.6.9}\]
+Projection operators corresponding to the basis vectors obey
+\[\Pj_i\Pj_j=\ket{i}\braket{i}{j}\bra{j}=\delta_{ij}\Pj_j\tag{1.6.10}\]
+This equation tells us that (1) once $\Pj_i$ projects out the part of $\ket{V}$ along $\ket{i}$, further applications of $\Pj_i$ make no difference; and (2) the subsequent application of $\Pj_j(j\ne i)$ will result in zero, since a vector entirely along $\ket{i}$ cannot have a projection along a perpendicular direction $\ket{j}$.
+
+% Source PDF 43
+\origpage{24}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_04}
+  \caption{$P_x$ and $P_y$ are polarizers placed in the way of a beam traveling along the $z$ axis. The action of the polarizers on the electric field $\vect E$ obeys the law of combination of projection operators: $P_iP_j=\delta_{ij}P_j$.}\label{fig:1.4}
+\end{figure}
+
+The following example from optics may throw some light on the discussion. Consider a beam of light traveling along the $z$ axis and polarized in the $x-y$ plane at an angle $\theta$ with respect to the $y$ axis (see Fig.~1.4). If a polarizer $P_y$, that only admits light polarized along the $y$ axis, is placed in the way, the projection $E\cos\theta$ along the $y$ axis is transmitted. An additional polarizer $P_y$ placed in the way has no further effect on the beam. We may equate the action of the polarizer to that of a projection operator $\Pj_y$ that acts on the electric field vector $\vect E$. If $P_y$ is followed by a polarizer $P_x$ the beam is completely blocked. Thus the polarizers obey the equation $P_iP_j=\delta_{ij}P_j$ expected of projection operators.
+
+Let us next turn to the matrix elements of $\Pj_i$. There are two approaches. The first one, somewhat indirect, gives us a feeling for what kind of an object $\ket{i}\bra{i}$ is. We know
+\[\ket{i}\leftrightarrow\begin{bmatrix}0\\0\\0\\\vdots\\1\\\vdots\\0\end{bmatrix}\]
+and
+\[\bra{i}\leftrightarrow(0, 0, \ldots, 1, 0, 0, \ldots, 0)\]
+% Source PDF 44
+\origpage{25}%
+so that
+\[\ket{i}\bra{i}\leftrightarrow\begin{bmatrix}0\\0\\\vdots\\1\\0\\\vdots\\0\end{bmatrix}(0, 0, \ldots, 1, 0, \ldots, 0)=
+\begin{bmatrix}0&&&\cdots&&&0\\&\ddots&&&&&\\&&0&&&&\\\vdots&&&1&&&\\&&&&0&&\\&&&&&\ddots&\\0&&&&&&0\end{bmatrix}\tag{1.6.11}\]
+by the rules of matrix multiplication. Whereas $\braket{V}{V'}=(1\times n$ matrix$)\times(n\times1$ matrix$)=(1\times1$ matrix$)$ is a scalar, $\ket{V}\bra{V'}=(n\times1$ matrix$)\times(1\times n$ matrix$)=(n\times n$ matrix$)$ is an operator. The inner product $\braket{V}{V'}$ represents a bra and ket which have found each other, while $\ket{V}\bra{V'}$, sometimes called the \emph{outer product}, has the two factors looking the other way for a bra or a ket to dot with.
+
+The more direct approach to the matrix elements gives
+\[(\Pj_i)_{kl}=\braket{k}{i}\braket{i}{l}=\delta_{ki}\delta_{il}=\delta_{kl}\delta_{li}\tag{1.6.12}\]
+which is of course identical to Eq.~(1.6.11). The same result also follows from mnemonic. Each projection operator has only one nonvanishing matrix element, a 1 at the $i$th element on the diagonal. The completeness relation, Eq.~(1.6.7), says that when all the $\Pj_i$ are added, the diagonal fills out to give the identity. If we form the sum over just some of the projection operators, we get the operator which projects a given vector into the subspace spanned by just the corresponding basis vectors.
+
+\subhead{Matrices Corresponding to Products of Operators}
+
+Consider next the matrices representing a product of operators. These are related to the matrices representing the individual operators by the application of Eq.~(1.6.7):
+\begin{align*}
+(\Omega\Lambda)_{ij}&=\mel{i}{\Omega\Lambda}{j}=\mel{i}{\Omega I\Lambda}{j}\\
+&=\sum_k\mel{i}{\Omega}{k}\mel{k}{\Lambda}{j}=\sum_k\Omega_{ik}\Lambda_{kj}\tag{1.6.13}
+\end{align*}
+Thus the matrix representing the product of operators is the product of the matrices representing the factors.
+
+\subhead{The Adjoint of an Operator}
+
+Recall that given a ket $\alpha\ket{V}\equiv\ket{\alpha V}$ the corresponding bra is
+\[\bra{\alpha V}=\bra{V}\alpha^*\quad\text{(and \emph{not} }\bra{V}\alpha)\]
+% Source PDF 45
+\origpage{26}%
+In the same way, given a ket
+\[\Omega\ket{V}=\ket{\Omega V}\]
+the corresponding bra is
+\[\bra{\Omega V}=\bra{V}\Omega^\dagger\tag{1.6.14}\]
+which \emph{defines} the operator $\Omega^\dagger$. One may state this equation in words: if $\Omega$ turns a ket $\ket{V}$ to $\ket{V'}$, then $\Omega^\dagger$ turns the bra $\bra{V}$ into $\bra{V'}$. Just as $\alpha$ and $\alpha^*$, $\ket{V}$ and $\bra{V}$ are related but distinct objects, so are $\Omega$ and $\Omega^\dagger$. The relation between $\Omega$, and $\Omega^\dagger$, called the \emph{adjoint} of $\Omega$ or ``omega dagger,'' is best seen in a basis:
+\begin{align*}
+(\Omega^\dagger)_{ij}&=\mel{i}{\Omega^\dagger}{j}=\braket{\Omega i}{j}\\
+&=\braket{j}{\Omega i}^*=\mel{j}{\Omega}{i}^*
+\end{align*}
+so
+\[\Omega_{ij}^\dagger=\Omega_{ji}^*\tag{1.6.15}\]
+In other words, the matrix representing $\Omega^\dagger$ is the transpose conjugate of the matrix representing $\Omega$. (Recall that the row vector representing $\bra{V}$ is the transpose conjugate of the column vector representing $\ket{V}$. \emph{In a given basis, the adjoint operation is the same as taking the transpose conjugate.})
+
+The adjoint of a product is the product of the adjoints in reverse:
+\[(\Omega\Lambda)^\dagger=\Lambda^\dagger\Omega^\dagger\tag{1.6.16}\]
+To prove this we consider $\bra{\Omega\Lambda V}$. First we treat $\Omega\Lambda$ as one operator and get
+\[\bra{\Omega\Lambda V}=\bra{(\Omega\Lambda)V}=\bra{V}(\Omega\Lambda)^\dagger\]
+Next we treat $(\Lambda V)$ as just another vector, and write
+\[\bra{\Omega\Lambda V}=\bra{\Omega(\Lambda V)}=\bra{\Lambda V}\Omega^\dagger\]
+We next pull out $\Lambda$, pushing $\Omega^\dagger$ further out:
+\[\bra{\Lambda V}\Omega^\dagger=\bra{V}\Lambda^\dagger\Omega^\dagger\]
+Comparing this result with the one obtained a few lines above, we get the desired result.
+
+Consider now an equation consisting of kets, scalars, and operators, such as
+\[\alpha_1\ket{V_1}=\alpha_2\ket{V_2}+\alpha_3\ket{V_3}\braket{V_4}{V_5}+\alpha_4\Omega\Lambda\ket{V_6}\tag{1.6.17a}\]
+% Source PDF 46
+\origpage{27}%
+What is its adjoint? Our old rule tells us that it is\ednote{The coefficient on the left is printed $\alpha_a^*$ in the original.}
+\[\bra{V_1}\alpha_1^*=\bra{V_2}\alpha_2^*+\braket{V_5}{V_4}\bra{V_3}\alpha_3^*+\bra{\Omega\Lambda V_6}\alpha_4^*\]
+In the last term we can replace $\bra{\Omega\Lambda V_6}$ by
+\[\bra{V_6}(\Omega\Lambda)^\dagger=\bra{V_6}\Lambda^\dagger\Omega^\dagger\]
+so that finally we have the adjoint of Eq.~(1.6.17a):
+\[\bra{V_1}\alpha_1^*=\bra{V_2}\alpha_2^*+\braket{V_5}{V_4}\bra{V_3}\alpha_3^*+\bra{V_6}\Lambda^\dagger\Omega^\dagger\alpha_4^*\tag{1.6.17b}\]
+The final rule for taking the adjoint of the most general equation we will ever encounter is this:
+\begin{stmt}
+When a product of operators, bras, kets, and explicit numerical coefficients is encountered, reverse the order of all factors and make the substitutions $\Omega\leftrightarrow\Omega^\dagger$, $\ket{}\leftrightarrow\bra{}$, $\alpha\leftrightarrow\alpha^*$.
+\end{stmt}
+(Of course, there is no real need to reverse the location of the scalars $\alpha$ except in the interest of uniformity.)
+
+\subhead{Hermitian, Anti-Hermitian, and Unitary Operators}
+
+We now turn our attention to certain special classes of operators that will play a major role in quantum mechanics.
+\begin{stmt}
+\definition{13} An operator $\Omega$ is \emph{Hermitian} if $\Omega^\dagger=\Omega$.
+
+\medskip
+\definition{14} An operator $\Omega$ is \emph{anti-Hermitian} if $\Omega^\dagger=-\Omega$.
+\end{stmt}
+The adjoint is to an operator what the complex conjugate is to numbers. Hermitian and anti-Hermitian operators are like pure real and pure imaginary numbers. Just as every number may be decomposed into a sum of pure real and pure imaginary parts,
+\[\alpha=\frac{\alpha+\alpha^*}{2}+\frac{\alpha-\alpha^*}{2}\]
+we can decompose every operator into its Hermitian and anti-Hermitian parts:
+\[\Omega=\frac{\Omega+\Omega^\dagger}{2}+\frac{\Omega-\Omega^\dagger}{2}\tag{1.6.18}\]
+
+\exercise{1.6.2*} Given $\Omega$ and $\Lambda$ are Hermitian what can you say about (1) $\Omega\Lambda$; (2) $\Omega\Lambda+\lambda\Omega$; (3) $[\Omega,\Lambda]$; and (4) $i[\Omega,\Lambda]$?
+\exend
+
+% Source PDF 47
+\origpage{28}%
+\begin{stmt}
+\definition{15} An operator $U$ is \emph{unitary} if
+\[UU^\dagger=I\tag{1.6.19}\]
+This equation tells us that $U$ and $U^\dagger$ are inverses of each other. Consequently, from Eq.~(1.5.12),
+\[U^\dagger U=I\tag{1.6.20}\]
+Following the analogy between operators and numbers, unitary operators are like complex numbers of unit modulus, $u=e^{i\theta}$. Just as $u^*u=1$, so is $U^\dagger U=I$.
+\end{stmt}
+
+\exercise{1.6.3*} Show that a product of unitary operators is unitary.
+\exend
+
+\begin{stmt}
+\theorem{7} Unitary operators preserve the inner product between the vectors they act on.
+\end{stmt}
+
+\proofhead Let
+\[\ket{V_1'}=U\ket{V_1}\]
+and
+\[\ket{V_2'}=U\ket{V_2}\]
+Then
+\begin{align*}
+\braket{V_2'}{V_1'}&=\braket{UV_2}{UV_1}\\
+&=\mel{V_2}{U^\dagger U}{V_1}=\braket{V_2}{V_1}\tag{1.6.21}
+\end{align*}
+\hfill(Q.E.D.)
+
+Unitary operators are the generalizations of rotation operators from $\Vs^3(R)$ to $\Vs^n(C)$, for just like rotation operators in three dimensions, they preserve the lengths of vectors and their dot products. In fact, on a real vector space, the unitarity condition becomes $U^{-1}=U^T$ ($T$ means transpose), which defines an \emph{orthogonal} or rotation matrix. [$\Rx$ is an example.]
+
+\begin{stmt}
+\theorem{8} If one treats the columns of an $n\times n$ unitary matrix as components of $n$ vectors, these vectors are orthonormal. In the same way, the rows may be interpreted as components of $n$ orthonormal vectors.
+\end{stmt}
+
+\emph{Proof 1.}\enspace According to our mnemonic, the $j$th column of the matrix representing $U$ is the image of the $j$th basis vector after $U$ acts on it. Since $U$ preserves inner products, the rotated set of vectors is also orthonormal. Consider next the rows. We now use the fact that $U^\dagger$ is also a rotation. (How else can it neutralize $U$ to give $U^\dagger U=I$?) Since the rows of $U$ are the columns of $U^\dagger$ (but for an overall complex
+% Source PDF 48
+\origpage{29}%
+conjugation which does not affect the question of orthonormality), the result we already have for the columns of a unitary matrix tells us the rows of $U$ are orthonormal.
+
+\emph{Proof 2.}\enspace Since $U^\dagger U=I$,
+\begin{align*}
+\delta_{ij}&=\mel{i}{I}{j}=\mel{i}{U^\dagger U}{j}\\
+&=\sum_k\mel{i}{U^\dagger}{k}\mel{k}{U}{j}\\
+&=\sum_k U_{ik}^\dagger U_{kj}=\sum_k U_{ki}^*U_{kj}\tag{1.6.22}
+\end{align*}
+which proves the theorem for the columns. A similar result for the rows follows if we start with the equation $UU^\dagger=I$.\quad Q.E.D.
+
+Note that $U^\dagger U=I$ and $UU^\dagger=I$ are not independent conditions.
+
+\exercise{1.6.4*} It is assumed that you know (1) what a \emph{determinant} is, (2) that $\det\Omega^T=\det\Omega$ ($T$ denotes transpose), (3) that the determinant of a product of matrices is the product of the determinants. [If you do not, verify these properties for a two-dimensional case
+\[\Omega=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}\]
+with $\det\Omega=(\alpha\delta-\beta\gamma)$.] Prove that the determinant of a unitary matrix is a complex number of unit modulus.
+
+\exercise{1.6.5*} Verify that $\Rx$ is unitary (orthogonal) by examining its matrix.
+
+\exercise{1.6.6} Verify that the following matrices are unitary:
+\[\frac{1}{2^{1/2}}\begin{bmatrix}1&i\\i&1\end{bmatrix},\qquad\frac12\begin{bmatrix}1+i&1-i\\1-i&1+i\end{bmatrix}\]
+Verify that the determinant is of the form $e^{i\theta}$ in each case. Are any of the above matrices Hermitian?
+\exend
+
+\section{Active and Passive Transformations}
+
+Suppose we subject all the vectors $\ket{V}$ in a space to a unitary transformation
+\[\ket{V}\to U\ket{V}\tag{1.7.1}\]
+Under this transformation, the matrix elements of any operator $\Omega$ are modified as follows:
+\[\mel{V'}{\Omega}{V}\to\mel{UV'}{\Omega}{UV}=\mel{V'}{U^\dagger\Omega U}{V}\tag{1.7.2}\]
+% Source PDF 49
+\origpage{30}%
+It is clear that the same change would be effected if we left the vectors alone and subjected all operators to the change
+\[\Omega\to U^\dagger\Omega U\tag{1.7.3}\]
+The first case is called an \emph{active transformation} and the second a \emph{passive transformation.} The present nomenclature is in reference to the vectors: they are affected in an active transformation and left alone in the passive case. The situation is exactly the opposite from the point of view of the operators.
+
+Later we will see that the physics in quantum theory lies in the matrix elements of operators, and that active and passive transformations provide us with two equivalent ways of describing the same physical transformation.
+
+\exercise{1.7.1*} The \emph{trace} of a matrix is defined to be the sum of its diagonal matrix elements
+\[\Tr\Omega=\sum_i\Omega_{ii}\]
+Show that
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Tr(\Omega\Lambda)=\Tr(\Lambda\Omega)$
+\item $\Tr(\Omega\Lambda\theta)=\Tr(\Lambda\theta\Omega)=\Tr(\theta\Omega\Lambda)$ (The permutations are \emph{cyclic}).
+\item The trace of an operator is unaffected by a unitary change of basis $\ket{i}\to U\ket{i}$. [Equivalently, show $\Tr\Omega=\Tr(U^\dagger\Omega U)$.]
+\end{enumerate}
+
+\exercise{1.7.2} Show that the determinant of a matrix is unaffected by a unitary change of basis. [Equivalently show $\det\Omega=\det(U^\dagger\Omega U)$.]
+\exend
+
+\section{The Eigenvalue Problem}
+
+Consider some linear operator $\Omega$ acting on an arbitrary \emph{nonzero} ket $\ket{V}$:
+\[\Omega\ket{V}=\ket{V'}\tag{1.8.1}\]
+Unless the operator happens to be a trivial one, such as the identity or its multiple, the ket will suffer a nontrivial change, i.e., $\ket{V'}$ will not be simply related to $\ket{V}$. So much for an arbitrary ket. Each operator, however, has certain kets of its own, called its \emph{eigenkets}, on which its action is simply that of rescaling:
+\[\Omega\ket{V}=\omega\ket{V}\tag{1.8.2}\]
+Equation (1.8.2) is an eigenvalue equation: $\ket{V}$ is an \emph{eigenket} of $\Omega$ with \emph{eigenvalue} $\omega$. In this chapter we will see how, given an operator $\Omega$, one can systematically determine all its eigenvalues and eigenvectors. How such an equation enters physics will be illustrated by a few examples from mechanics at the end of this section, and once we get to quantum mechanics proper, it will be eigen, eigen, eigen all the way.
+
+% Source PDF 50
+\origpage{31}%
+\example{1.8.1} To illustrate how easy the eigenvalue problem really is, we will begin with a case that will be completely solved: the case $\Omega=I$. Since
+\[I\ket{V}=\ket{V}\]
+for all $\ket{V}$, we conclude that
+\begin{enumerate}[label=(\arabic*),nosep]
+\item the only eigenvalue of $I$ is 1;
+\item all vectors are its eigenvectors with this eigenvalue.\exdone
+\end{enumerate}
+
+\example{1.8.2} After this unqualified success, we are encouraged to take on a slightly more difficult case: $\Omega=\Pj_V$, the projection operator associated with a \emph{normalized} ket $\ket{V}$. Clearly
+\begin{enumerate}[label=(\arabic*)]
+\item any ket $\alpha\ket{V}$, parallel to $\ket{V}$ is an eigenket with eigenvalue 1:
+\[\Pj_V\ket{\alpha V}=\ket{V}\braket{V}{\alpha V}=\alpha\ket{V}|V|^2=1\cdot\ket{\alpha V}\]
+\item any ket $\ket{V_\perp}$, perpendicular to $\ket{V}$, is an eigenket with eigenvalue 0:
+\[\Pj_V\ket{V_\perp}=\ket{V}\braket{V}{V_\perp}=0=0\ket{V_\perp}\]
+\item kets that are neither, i.e., kets of the form $\alpha\ket{V}+\beta\ket{V_\perp}$, are simply not eigenkets:
+\[\Pj_V(\alpha\ket{V}+\beta\ket{V_\perp})=\ket{\alpha V}\ne\gamma(\alpha\ket{V}+\beta\ket{V_\perp})\]
+\end{enumerate}
+
+Since every ket in the space falls into one of the above classes, we have found all the eigenvalues and eigenvectors.\exdone
+
+\example{1.8.3} Consider now the operator $\Rx$. We already know that it has one eigenket, the basis vector $\ket{1}$ along the $x$ axis:
+\[\Rx\ket{1}=\ket{1}\]
+Are there others? Of course, any vector $\alpha\ket{1}$ along the $x$ axis is also unaffected by the $x$ rotation. This is a general feature of the eigenvalue equation and reflects the linearity of the operator: if
+\[\Omega\ket{V}=\omega\ket{V}\]
+then
+\[\Omega\alpha\ket{V}=\alpha\Omega\ket{V}=\alpha\omega\ket{V}=\omega\alpha\ket{V}\]
+% Source PDF 51
+\origpage{32}%
+for any multiple $\alpha$. Since the eigenvalue equation fixes the eigenvector only up to an overall scale factor, we will not treat the multiples of an eigenvector as distinct eigenvectors. With this understanding in mind, let us ask if $\Rx$ has any eigenvectors besides $\ket{1}$. Our intuition says no, for any vector not along the $x$ axis necessarily gets rotated by $\Rx$ and cannot possibly transform into a multiple of itself. Since every vector is either parallel to $\ket{1}$ or isn't, we have fully solved the eigenvalue problem.
+
+The trouble with this conclusion is that it is wrong! $\Rx$ has two other eigenvectors besides $\ket{1}$. But our intuition is not to be blamed, for these vectors are in $\Vs^3(C)$ and not $\Vs^3(R)$. It is clear from this example that we need a reliable and systematic method for solving the eigenvalue problem in $\Vs^n(C)$. We now turn our attention to this very question.\exdone
+
+\subhead{The Characteristic Equation and the Solution to the Eigenvalue Problem}
+
+We begin by rewriting Eq.~(1.8.2) as
+\[(\Omega-\omega I)\ket{V}=\ket{0}\tag{1.8.3}\]
+Operating both sides with $(\Omega-\omega I)^{-1}$, assuming it exists, we get
+\[\ket{V}=(\Omega-\omega I)^{-1}\ket{0}\tag{1.8.4}\]
+Now, any finite operator (an operator with finite matrix elements) acting on the null vector can only give us a null vector. It therefore seems that in asking for a nonzero eigenvector $\ket{V}$, we are trying to get something for nothing out of Eq.~(1.8.4). This is impossible. It follows that our assumption that the operator $(\Omega-\omega I)^{-1}$ exists (as a finite operator) is false. So we ask when this situation will obtain. Basic matrix theory tells us (see Appendix A.1) that the inverse of any matrix $M$ is given by
+\[M^{-1}=\frac{\text{cofactor }M^T}{\det M}\tag{1.8.5}\]
+Now the cofactor of $M$ is finite if $M$ is. Thus what we need is the vanishing of the determinant. The condition for nonzero eigenvectors is therefore
+\[\det(\Omega-\omega I)=0\tag{1.8.6}\]
+This equation will determine the eigenvalues $\omega$. To find them, we project Eq.~(1.8.3) onto a basis. Dotting both sides with a basis bra $\bra{i}$, we get
+\[\mel{i}{\Omega-\omega I}{V}=0\]
+% Source PDF 52
+\origpage{33}%
+and upon introducing the representation of the identity [Eq.~(1.6.7)], to the left of $\ket{V}$, we get the following image of Eq.~(1.8.3):
+\[\sum_j(\Omega_{ij}-\omega\delta_{ij})v_j=0\tag{1.8.7}\]
+Setting the determinant to zero will give us an expression of the form
+\[\sum_{m=0}^n c_m\omega^m=0\tag{1.8.8}\]
+Equation (1.8.8) is called the \emph{characteristic equation} and
+\[P^n(\omega)=\sum_{m=0}^n c_m\omega^m\tag{1.8.9}\]
+is called the \emph{characteristic polynomial.} Although the polynomial is being determined in a particular basis, the eigenvalues, which are its roots, are basis independent, for they are defined by the abstract Eq.~(1.8.3), which makes no reference to any basis.
+
+Now, a fundamental result in analysis is that every $n$th-order polynomial has $n$ roots, not necessarily distinct and not necessarily real. Thus every operator in $\Vs^n(C)$ has $n$ eigenvalues. Once the eigenvalues are known, the eigenvectors may be found, at least for Hermitian and unitary operators, using a procedure illustrated by the following example. [Operators on $\Vs^n(C)$ that are not of the above variety may not have $n$ eigenvectors---see Exercise 1.8.4. Theorems 10 and 12 establish that Hermitian and unitary operators on $\Vs^n(C)$ will have $n$ eigenvectors.]
+
+\example{1.8.4} Let us use the general techniques developed above to find all the eigenvectors and eigenvalues of $\Rx$. Recall that the matrix representing it is
+\[\Rx\leftrightarrow\begin{bmatrix}1&0&0\\0&0&-1\\0&1&0\end{bmatrix}\]
+Therefore the characteristic equation is
+\[\det(R-\omega I)=\begin{vmatrix}1-\omega&0&0\\0&-\omega&-1\\0&1&-\omega\end{vmatrix}=0\]
+i.e.,
+\[(1-\omega)(\omega^2+1)=0\tag{1.8.10}\]
+% Source PDF 53
+\origpage{34}%
+with roots $\omega=1,\pm i$. We know that $\omega=1$ corresponds to $\ket{1}$. Let us see this come out of the formalism. Feeding $\omega=1$ into Eq.~(1.8.7) we find that the components $x_1$, $x_2$, and $x_3$ of the corresponding eigenvector must obey the equations
+\[\begin{bmatrix}1-1&0&0\\0&0-1&-1\\0&1&0-1\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\to
+\left.\begin{aligned}0&=0\\-x_2-x_3&=0\\x_2-x_3&=0\end{aligned}\right\}\to x_2=x_3=0\]
+Thus any vector of the form
+\[x_1\ket{1}\leftrightarrow\begin{bmatrix}x_1\\0\\0\end{bmatrix}\]
+is acceptable, as expected. It is conventional to use the freedom in scale to normalize the eigenvectors. Thus in this case a choice is
+\[\ket{\omega=1}=\ket{1}=\begin{bmatrix}1\\0\\0\end{bmatrix}\]
+I say \emph{a} choice, and not \emph{the} choice, since the vector may be multiplied by a number of modulus unity without changing the norm. There is no universally accepted convention for eliminating this freedom, except perhaps to choose the vector with real components when possible.
+
+Note that of the three simultaneous equations above, the first is not a real equation. In general, there will be only $(n-1)$ LI equations. This is the reason the norm of the vector is not fixed and, as shown in Appendix A.1, the reason the determinant vanishes.
+
+Consider next the equations corresponding to $\omega=i$. The components of the eigenvector obey the equations
+\begin{align*}
+(1-i)x_1&=0\quad(\text{i.e., }x_1=0)\\
+-ix_2-x_3&=0\quad(\text{i.e., }x_2=ix_3)\\
+x_2-ix_3&=0\quad(\text{i.e., }x_2=ix_3)
+\end{align*}
+Notice once again that we have only $n-1$ useful equations. A properly normalized solution to the above is
+\[\ket{\omega=i}\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}0\\i\\1\end{bmatrix}\]
+% Source PDF 54
+\origpage{35}%
+A similar procedure yields the third eigenvector:
+\[\ket{\omega=-i}\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}0\\-i\\1\end{bmatrix}\]
+\exdone
+
+In the above example we have introduced a popular convention: labeling the eigenvectors by the eigenvalue. For instance, the ket corresponding to $\omega=\omega_i$ is labeled $\ket{\omega=\omega_i}$ or simply $\ket{\omega_i}$. This notation presumes that to each $\omega_i$ there is just one vector labeled by it. Though this is not always the case, only a slight change in this notation will be needed to cover the general case.
+
+The phenomenon of a single eigenvalue representing more than one eigenvector is called \emph{degeneracy} and corresponds to repeated roots for the characteristic polynomial. In the face of degeneracy, we need to modify not just the labeling, but also the procedure used in the example above for finding the eigenvectors. Imagine that instead of $\Rx$ we were dealing with another operator $\Omega$ on $\Vs^3(R)$ with roots $\omega_1$ and $\omega_2=\omega_3$. It appears as if we can get two eigenvectors, by the method described above, one for each distinct $\omega$. How do we get a third? Or is there no third? These equations will be answered in all generality shortly when we examine the question of degeneracy in detail. We now turn our attention to two central theorems on Hermitian operators. These play a vital role in quantum mechanics.
+
+\begin{stmt}
+\theorem{9} The eigenvalues of a Hermitian operator are real.
+\end{stmt}
+
+\proofhead Let
+\[\Omega\ket{\omega}=\omega\ket{\omega}\]
+Dot both sides with $\bra{\omega}$:
+\[\mel{\omega}{\Omega}{\omega}=\omega\braket{\omega}{\omega}\tag{1.8.11}\]
+Take the adjoint to get
+\[\mel{\omega}{\Omega^\dagger}{\omega}=\omega^*\braket{\omega}{\omega}\]
+Since $\Omega=\Omega^\dagger$, this becomes
+\[\mel{\omega}{\Omega}{\omega}=\omega^*\braket{\omega}{\omega}\]
+Subtracting from Eq.~(1.8.11)\ednote{The bracket is printed $\langle\omega\vert v\rangle$ in the original.}
+\begin{gather*}
+0=(\omega-\omega^*)\braket{\omega}{\omega}\\
+\omega=\omega^*\quad\text{Q.E.D.}
+\end{gather*}
+
+% Source PDF 55
+\origpage{36}%
+\begin{stmt}
+\theorem{10} To every Hermitian operator $\Omega$, there exists (at least) a basis consisting of its orthonormal eigenvectors. It is diagonal in this eigenbasis and has its eigenvalues as its diagonal entries.
+\end{stmt}
+
+\proofhead Let us start with the characteristic equation. It must have at least one root, call it $\omega_1$. Corresponding to $\omega_1$ there must exist at least one nonzero eigenvector $\ket{\omega_1}$. [If not, Theorem (A.1.1) would imply that $(\Omega-\omega_1I)$ is invertible.] Consider the subspace $\Vs_{\perp1}^{n-1}$ of all vectors orthogonal to $\ket{\omega_1}$. Let us choose as our basis the vector $\ket{\omega_1}$ (normalized to unity) and any $n-1$ orthonormal vectors $\{V_{\perp1}^1,V_{\perp1}^2,\ldots,V_{\perp1}^{n-1}\}$ in $\Vs_{\perp1}^{n-1}$. In this basis $\Omega$ has the following form:
+\[\Omega\leftrightarrow\left[\begin{array}{c@{\;}c}\omega_1&\begin{matrix}0&0&0&0&\cdots&0\end{matrix}\\
+\begin{matrix}0\\0\\\vdots\\0\end{matrix}&\fbox{\rule{0pt}{8ex}\rule{8em}{0pt}}\end{array}\right]\tag{1.8.12}\]
+
+The first column is just the image of $\ket{\omega_1}$ after $\Omega$ has acted on it. Given the first column, the first row follows from the Hermiticity of $\Omega$.
+
+The characteristic equation now takes the form
+\begin{gather*}
+(\omega_1-\omega)\cdot(\text{determinant of boxed submatrix})=0\\
+(\omega_1-\omega)\sum_0^{n-1}c_m\omega^m=(\omega_1-\omega)P^{n-1}(\omega)=0
+\end{gather*}
+
+Now the polynomial $P^{n-1}$ must also generate one root, $\omega_2$, and a normalized eigenvector $\ket{\omega_2}$. Define the subspace $\Vs_{\perp1,2}^{n-2}$ of vectors in $\Vs_{\perp1}^{n-1}$ orthogonal to $\ket{\omega_2}$ (and automatically to $\ket{\omega_1}$)\ednote{The original prints $\ket{\omega_2}$ here as well.} and repeat the same procedure as before. Finally, the matrix $\Omega$ becomes, in the basis $\ket{\omega_1},\ket{\omega_2},\ldots,\ket{\omega_n}$,
+\[\Omega\leftrightarrow\begin{bmatrix}\omega_1&0&0&\cdots&0\\0&\omega_2&0&&0\\0&0&\omega_3&&0\\\vdots&&&\ddots&\\0&0&0&&\omega_n\end{bmatrix}\]
+Since every $\ket{\omega_i}$ was chosen from a space that was orthogonal to the previous ones, $\ket{\omega_1},\ket{\omega_2},\ldots,\ket{\omega_{i-1}}$; the basis of eigenvectors is orthonormal. (Notice that nowhere did we have to assume that the eigenvalues were all distinct.)\quad Q.E.D.
+
+[The analogy between real numbers and Hermitian operators is further strengthened by the fact that in a certain basis (of eigenvectors) the Hermitian operator can be represented by a matrix with all real elements.]
+
+In stating Theorem 10, it was indicated that there might exist more than one basis of eigenvectors that diagonalized $\Omega$. This happens if there is any degeneracy. Suppose $\omega_1=\omega_2=\omega$. Then we have two orthonormal vectors obeying
+% Source PDF 56
+\origpage{37}%
+\begin{gather*}
+\Omega\ket{\omega_1}=\omega\ket{\omega_1}\\
+\Omega\ket{\omega_2}=\omega\ket{\omega_2}
+\end{gather*}
+It follows that
+\[\Omega[\alpha\ket{\omega_1}+\beta\ket{\omega_2}]=\alpha\omega\ket{\omega_1}+\beta\omega\ket{\omega_2}=\omega[\alpha\ket{\omega_1}+\beta\ket{\omega_2}]\]
+for any $\alpha$ and $\beta$. Since the vectors $\ket{\omega_1}$ and $\ket{\omega_2}$ are orthogonal (and hence LI), we find that there is a whole two-dimensional subspace spanned by $\ket{\omega_1}$ and $\ket{\omega_2}$, the elements of which are eigenvectors of $\Omega$ with eigenvalue $\omega$. One refers to this space as an \emph{eigenspace} of $\Omega$ with eigenvalue $\omega$. Besides the vectors $\ket{\omega_1}$ and $\ket{\omega_2}$, there exists an infinity of orthonormal pairs $\ket{\omega_1'}$, $\ket{\omega_2'}$, obtained by a rigid rotation of $\ket{\omega_1}$, $\ket{\omega_2}$, from which we may select any pair in forming the eigenbasis of $\Omega$. In general, if an eigenvalue occurs $m_i$ times, that is, if the characteristic equation has $m_i$ of its roots equal to some $\omega_i$, there will be an eigenspace $\Vs_{\omega_i}^{m_i}$ from which we may choose any $m_i$ orthonormal vectors to form the basis referred to in Theorem 10.
+
+In the absence of degeneracy, we can prove Theorem 9 and 10 very easily. Let us begin with two eigenvectors:
+\begin{gather*}
+\Omega\ket{\omega_i}=\omega_i\ket{\omega_i}\tag{1.8.13a}\\
+\Omega\ket{\omega_j}=\omega_j\ket{\omega_j}\tag{1.8.13b}
+\end{gather*}
+Dotting the first with $\bra{\omega_j}$ and the second with $\bra{\omega_i}$, we get
+\begin{gather*}
+\mel{\omega_j}{\Omega}{\omega_i}=\omega_i\braket{\omega_j}{\omega_i}\tag{1.8.14a}\\
+\mel{\omega_i}{\Omega}{\omega_j}=\omega_j\braket{\omega_i}{\omega_j}\tag{1.8.14b}
+\end{gather*}
+Taking the adjoint of the last equation and using the Hermitian nature of $\Omega$, we get
+\[\mel{\omega_j}{\Omega}{\omega_i}=\omega_j^*\braket{\omega_j}{\omega_i}\]
+Subtracting this equation from Eq.~(1.8.14a), we get
+\[0=(\omega_i-\omega_j^*)\braket{\omega_j}{\omega_i}\tag{1.8.15}\]
+If $i=j$, we get, since $\braket{\omega_i}{\omega_i}\ne0$,
+\[\omega_i=\omega_i^*\tag{1.8.16}\]
+% Source PDF 57
+\origpage{38}%
+If $i\ne j$, we get
+\[\braket{\omega_i}{\omega_j}=0\tag{1.8.17}\]
+since $\omega_i-\omega_j^*=\omega_i-\omega_j\ne0$ by assumption. That the proof of orthogonality breaks down for $\omega_i=\omega_j$ is not surprising, for two vectors labeled by a degenerated eigenvalue could be any two members of the degenerate space which need not necessarily be orthogonal. The modification of this proof in this case of degeneracy calls for arguments that are essentially the ones used in proving Theorem 10. The advantage in the way Theorem 10 was proved first is that it suffers no modification in the degenerate case.
+
+\subhead{Degeneracy}
+
+We now address the question of degeneracy as promised earlier. Now, our general analysis of Theorem 10 showed us that in the face of degeneracy, we have not one, but an infinity of orthonormal eigenbases. Let us see through an example how this variety manifests itself when we look for eigenvectors and how it is to be handled.
+
+\example{1.8.5} Consider an operator $\Omega$ with matrix elements
+\[\Omega\leftrightarrow\begin{bmatrix}1&0&1\\0&2&0\\1&0&1\end{bmatrix}\]
+in some basis. The characteristic equation is
+\[(\omega-2)^2\omega=0\]
+i.e.,
+\[\omega=0, 2, 2\]
+The vector corresponding to $\omega=0$ is found by the usual means to be
+\[\ket{\omega=0}\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}1\\0\\-1\end{bmatrix}\]
+The case $\omega=2$ leads to the following equations for the components of the eigenvector:\ednote{The last equation is printed $x_1-x_2=0$ in the original.}
+\begin{align*}
+-x_1+x_3&=0\\
+0&=0\\
+x_1-x_3&=0
+\end{align*}
+% Source PDF 58
+\origpage{39}%
+Now we have just one equation, instead of the two $(n-1)$ we have grown accustomed to! This is a reflection of the degeneracy. For every extra appearance (besides the first) a root makes, it takes away one equation. Thus degeneracy permits us extra degrees of freedom besides the usual one (of normalization). The conditions
+\begin{gather*}
+x_1=x_3\\
+x_2\text{ arbitrary}
+\end{gather*}
+define an ensemble of vectors that are perpendicular to the first, $\ket{\omega=0}$, i.e., lie in a plane perpendicular to $\ket{\omega=0}$. This is in agreement with our expectation that a twofold degeneracy should lead to a two-dimensional eigenspace. The freedom in $x_2$ (or more precisely, the ratio $x_2/x_3$) corresponds to the freedom of orientation in this plane. Let us arbitrarily choose $x_2=1$, to get a normalized eigenvector corresponding to $\omega=2$:
+\[\ket{\omega=2}\leftrightarrow\frac{1}{3^{1/2}}\begin{bmatrix}1\\1\\1\end{bmatrix}\]
+The third vector is now chosen to lie in this plane and to be orthogonal to the second (being in this plane automatically makes it perpendicular to the first $\ket{\omega=0}$):
+\[\ket{\omega=2,\text{ second one}}\leftrightarrow\frac{1}{6^{1/2}}\begin{bmatrix}1\\-2\\1\end{bmatrix}\]
+Clearly each distinct choice of the ratio, $x_2/x_3$, gives us a distinct doublet of orthonormal eigenvectors with eigenvalue 2.\exdone
+
+Notice that in the face of degeneracy, $\ket{\omega_i}$ no longer refers to a single ket but to a generic element of the eigenspace $\Vs_{\omega_i}^{m_i}$. To refer to a particular element, we must use the symbol $\ket{\omega_i,\alpha}$, where $\alpha$ labels the ket within the eigenspace. A natural choice of the label $\alpha$ will be discussed shortly.
+
+We now consider the analogs of Theorems 9 and 10 for unitary operators.
+
+\begin{stmt}
+\theorem{11} The eigenvalues of a unitary operator are complex numbers of unit modulus.
+
+\medskip
+\theorem{12} The eigenvectors of a unitary operator are mutually orthogonal. (We assume there is no degeneracy.)
+\end{stmt}
+
+% Source PDF 59
+\origpage{40}%
+\emph{Proof of Both Theorems} (assuming no degeneracy).\quad Let
+\[U\ket{u_i}=u_i\ket{u_i}\tag{1.8.18a}\]
+and
+\[U\ket{u_j}=u_j\ket{u_j}\tag{1.8.18b}\]
+If we take the adjoint of the second equation and dot each side with the corresponding side of the first equation, we get
+\[\mel{u_j}{U^\dagger U}{u_i}=u_iu_j^*\braket{u_j}{u_i}\]
+so that
+\[(1-u_iu_j^*)\braket{u_j}{u_i}=0\tag{1.8.19}\]
+If $i=j$, we get, since $\braket{u_i}{u_i}\ne0$,
+\[u_iu_i^*=1\tag{1.8.20a}\]
+while if $i\ne j$,
+\[\braket{u_i}{u_j}=0\tag{1.8.20b}\]
+since $\ket{u_i}\ne\ket{u_j}\Rightarrow u_i\ne u_j\Rightarrow u_iu_j^*\ne u_iu_i^*\Rightarrow u_iu_j^*\ne1$.\quad(Q.E.D.)
+
+If $U$ is degenerate, we can carry out an analysis parallel to that for the Hermitian operator $\Omega$, with just one difference. Whereas in Eq.~(1.8.12), the zeros of the first row followed from the zeros of the first column and $\Omega^\dagger=\Omega$, here they follow from the requirement that the sum of the modulus squared of the elements in each row adds up to 1. Since $|u_1|=1$, all the other elements in the first row must vanish.
+
+\subhead{Diagonalization of Hermitian Matrices}
+
+Consider a Hermitian operator $\Omega$ on $\Vs^n(C)$ represented as a matrix in some orthonormal basis $\ket{1},\ldots,\ket{i},\ldots,\ket{n}$. If we trade this basis for the eigenbasis $\ket{\omega_1},\ldots,\ket{\omega_i},\ldots,\ket{\omega_n}$, the matrix representing $\Omega$ will become diagonal. Now the operator $U$ inducing the change of basis
+\[\ket{\omega_i}=U\ket{i}\tag{1.8.21}\]
+is clearly unitary, for it ``rotates'' one orthonormal basis into another. (If you wish you may apply our mnemonic to $U$ and verify its unitary nature: its columns contain the components of the eigenvectors $\ket{\omega_i}$ that are orthonormal.) This result is often summarized by the statement:
+\begin{stmt}
+Every Hermitian matrix on $\Vs^n(C)$ may be diagonalized by a unitary change of basis.
+\end{stmt}
+% Source PDF 60
+\origpage{41}%
+We may restate this result in terms of passive transformations as follows:
+\begin{stmt}
+If $\Omega$ is a Hermitian matrix, there exists a unitary matrix $U$ (built out of the eigenvectors of $\Omega$) such that $U^\dagger\Omega U$ is diagonal.
+\end{stmt}
+
+Thus the problem of finding a basis that diagonalizes $\Omega$ is equivalent to solving its eigenvalue problem.
+
+\exercise{1.8.1} (1) Find the eigenvalues and normalized eigenvectors of the matrix
+\[\Omega=\begin{bmatrix}1&3&1\\0&2&0\\0&1&4\end{bmatrix}\]
+
+(2) Is the matrix Hermitian? Are the eigenvectors orthogonal?
+
+\exercise{1.8.2*} Consider the matrix
+\[\Omega=\begin{bmatrix}0&0&1\\0&0&0\\1&0&0\end{bmatrix}\]
+
+(1) Is it Hermitian?
+
+(2) Find its eigenvalues and eigenvectors.
+
+(3) Verify that $U^\dagger\Omega U$ is diagonal, $U$ being the matrix of eigenvectors of $\Omega$.
+
+\exercise{1.8.3*} Consider the Hermitian matrix
+\[\Omega=\frac12\begin{bmatrix}2&0&0\\0&3&-1\\0&-1&3\end{bmatrix}\]
+
+(1) Show that $\omega_1=\omega_2=1$; $\omega_3=2$.
+
+(2) Show that $\ket{\omega=2}$ is any vector of the form
+\[\frac{1}{(2a^2)^{1/2}}\begin{bmatrix}0\\a\\-a\end{bmatrix}\]
+
+(3) Show that the $\omega=1$ eigenspace contains all vectors of the form
+\[\frac{1}{(b^2+2c^2)^{1/2}}\begin{bmatrix}b\\c\\c\end{bmatrix}\]
+either by feeding $\omega=1$ into the equations or by requiring that the $\omega=1$ eigenspace be orthogonal to $\ket{\omega=2}$.
+
+% Source PDF 61
+\origpage{42}%
+\exercise{1.8.4} An arbitrary $n\times n$ matrix need not have $n$ eigenvectors. Consider as an example
+\[\Omega=\begin{bmatrix}4&1\\-1&2\end{bmatrix}\]
+
+(1) Show that $\omega_1=\omega_2=3$.
+
+(2) By feeding in this value show we get only one eigenvector of the form
+\[\frac{1}{(2a^2)^{1/2}}\begin{bmatrix}+a\\-a\end{bmatrix}\]
+We cannot find another one that is LI.
+
+\exercise{1.8.5*} Consider the matrix
+\[\Omega=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}\]
+
+(1) Show that it is unitary.
+
+(2) Show that its eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$.
+
+(3) Find the corresponding eigenvectors; show that they are orthogonal.
+
+(4) Verify that $U^\dagger\Omega U=$ (diagonal matrix), where $U$ is the matrix of eigenvectors of $\Omega$.
+
+\exercise{1.8.6*} (1) We have seen that the determinant of a matrix is unchanged under a unitary change of basis. Argue now that
+\[\det\Omega=\text{product of eigenvalues of }\Omega=\prod_{i=1}^n\omega_i\]
+for a Hermitian or unitary $\Omega$.
+
+(2) Using the invariance of the trace under the same transformation, show that
+\[\Tr\Omega=\sum_{i=1}^n\omega_i\]
+
+\exercise{1.8.7} By using the results on the trace and determinant from the last problem, show that the eigenvalues of the matrix
+\[\Omega=\begin{bmatrix}1&2\\2&1\end{bmatrix}\]
+are 3 and $-1$. Verify this by explicit computation. Note that the Hermitian nature of the matrix is an essential ingredient.
+
+% Source PDF 62
+\origpage{43}%
+\exercise{1.8.8*} Consider Hermitian matrices $M^1$, $M^2$, $M^3$, $M^4$ that obey
+\[M^iM^j+M^jM^i=2\delta^{ij}I,\qquad i,j=1,\ldots,4\]
+
+(1) Show that the eigenvalues of $M^i$ are $\pm1$. (Hint: go to the eigenbasis of $M^i$, and use the equation for $i=j$.)
+
+(2) By considering the relation
+\[M^iM^j=-M^jM^i\quad\text{for }i\ne j\]
+show that $M^i$ are traceless. [Hint: $\Tr(ACB)=\Tr(CBA)$.]
+
+(3) Show that they cannot be odd-dimensional matrices.
+
+\exercise{1.8.9} A collection of masses $m_\alpha$, located at $\vect r_\alpha$ and rotating with angular velocity $\bm\omega$ around a common axis has an angular momentum
+\[\vect l=\sum_\alpha m_\alpha(\vect r_\alpha\times\vect v_\alpha)\]
+where $\vect v_\alpha=\bm\omega\times\vect r_\alpha$ is the velocity of $m_\alpha$. By using the identity
+\[\vect A\times(\vect B\times\vect C)=\vect B(\vect A\cdot\vect C)-\vect C(\vect A\cdot\vect B)\]
+show that each Cartesian component $l_i$ of $\vect l$ is given by
+\[l_i=\sum_jM_{ij}\omega_j\]
+where
+\[M_{ij}=\sum_\alpha m_\alpha[r_\alpha^2\delta_{ij}-(\vect r_\alpha)_i(\vect r_\alpha)_j]\]
+or in Dirac notation
+\[\ket{l}=M\ket{\omega}\]
+
+(1) Will the angular momentum and angular velocity always be parallel?
+
+(2) Show that the moment of inertia matrix $M_{ij}$ is Hermitian.
+
+(3) Argue now that there exist three directions for $\bm\omega$ such that $\vect l$ and $\bm\omega$ will be parallel. How are these directions to be found?
+
+(4) Consider the moment of inertia matrix of a sphere. Due to the complete symmetry of the sphere, it is clear that every direction is its eigendirection for rotation. What does this say about the three eigenvalues of the matrix $M$?
+\exend
+
+\subhead{Simultaneous Diagonalization of Two Hermitian Operators}
+
+Let us consider next the question of simultaneously diagonalizing two Hermitian operators.
+\begin{stmt}
+\theorem{13} If $\Omega$ and $\Lambda$ are two commuting Hermitian operators, there exists (at least) a basis of common eigenvectors that diagonalizes them both.
+\end{stmt}
+
+% Source PDF 63
+\origpage{44}%
+\proofhead Consider first the case where at least one of the operators is nondegenerate, i.e., to a given eigenvalue, there is just one eigenvector, up to a scale. Let us assume $\Omega$ is nondegenerate. Consider any one of its eigenvectors:
+\begin{gather*}
+\Omega\ket{\omega_i}=\omega_i\ket{\omega_i}\\
+\Lambda\Omega\ket{\omega_i}=\omega_i\Lambda\ket{\omega_i}
+\end{gather*}
+Since $[\Lambda,\Omega]=0$,
+\[\Omega\Lambda\ket{\omega_i}=\omega_i\Lambda\ket{\omega_i}\tag{1.8.22}\]
+i.e., $\Lambda\ket{\omega_i}$ is an eigenvector of $\Omega$ with eigenvalue $\omega_i$. Since this vector is unique up to a scale,
+\[\Lambda\ket{\omega_i}=\lambda_i\ket{\omega_i}\tag{1.8.23}\]
+Thus $\ket{\omega_i}$ is also an eigenvector of $\Lambda$ with eigenvalue $\lambda_i$. Since every eigenvector of $\Omega$ is an eigenvector of $\Lambda$, it is evident that the basis $\ket{\omega_i}$ will diagonalize both operators. Since $\Omega$ is nondegenerate, there is only one basis with this property.
+
+What if both operators are degenerate? By ordering the basis vectors such that the elements of each eigenspace are adjacent, we can get one of them, say $\Omega$, into the form (Theorem 10)
+\[\Omega\leftrightarrow\begin{bmatrix}\omega_1\\&\omega_1\\&&\ddots\\&&&\omega_1\\&&&&\omega_2\\&&&&&\ddots\\&&&&&&\omega_m\\&&&&&&&\omega_m\end{bmatrix}\]
+Now this basis is not unique: in every eigenspace $\Vs_{\omega_i}^{m_i}\equiv\Vs_i^{m_i}$ corresponding to the eigenvalue $\omega_i$, there exists an infinity of bases. Let us arbitrarily pick in $\Vs_{\omega_i}^{m_i}$ a set $\ket{\omega_i,\alpha}$ where the additional label $\alpha$ runs from 1 to $m_i$.
+
+How does $\Lambda$ appear in the basis? Although we made no special efforts to get $\Lambda$ into a simple form, it already has a simple form by virtue of the fact that it commutes with $\Omega$. Let us start by mimicking the proof in the nondegenerate case:
+\[\Omega\Lambda\ket{\omega_i,\alpha}=\Lambda\Omega\ket{\omega_i,\alpha}=\omega_i\Lambda\ket{\omega_i,\alpha}\]
+% Source PDF 64
+\origpage{45}%
+However, due to the degeneracy of $\Omega$, we can only conclude that
+\[\Lambda\ket{\omega_i,\alpha}\text{ lies in }\Vs_i^{m_i}\]
+Now, since vectors from different eigenspaces are orthogonal [Eq.~(1.8.15)],
+\[\mel{\omega_j,\beta}{\Lambda}{\omega_i,\alpha}=0\]
+if $\ket{\omega_i,\alpha}$ and $\ket{\omega_j,\beta}$ are basis vectors such that $\omega_i\ne\omega_j$. Consequently, in this basis,
+\[\Lambda\leftrightarrow\begin{bmatrix}\boxed{\Lambda_1}&&&0\\&\boxed{\Lambda_2}\\&&\ddots\\0&&&\boxed{\Lambda_k}\end{bmatrix}\]
+which is called a \emph{block diagonal matrix} for obvious reasons. The block diagonal form of $\Lambda$ reflects the fact that when $\Lambda$ acts on some element $\ket{\omega_i,\alpha}$ of the eigenspace $\Vs_i^{m_i}$, it turns it into another element of $\Vs_i^{m_i}$. Within each subspace $i$, $\Lambda$ is given by a matrix $\Lambda_i$, which appears as a block in the equation above. Consider a matrix $\Lambda_i$ in $\Vs_i^{m_i}$. It is Hermitian since $\Lambda$ is. It can obviously be diagonalized by trading the basis $\ket{\omega_i,1},\ket{\omega_i,2},\ldots,\ket{\omega_i,m_i}$ in $\Vs_i^{m_i}$ that we started with, for the eigenbasis of $\Lambda_i$. Let us make such a change of basis in each eigenspace, thereby rendering $\Lambda$ diagonal. Meanwhile what of $\Omega$? It remains diagonal of course, since it is indifferent to the choice of orthonormal basis in each degenerate eigenspace. If the eigenvalues of $\Lambda_i$ are $\lambda_i\up{1}$ $\lambda_i\up{2},\ldots,\lambda_i\up{m_i}$ then we end up with
+\begin{gather*}
+\Lambda\leftrightarrow\begin{bmatrix}\lambda_1\up{1}\\&\lambda_1\up{2}\\&&\ddots\\&&&\lambda_1\up{m_1}\\&&&&\lambda_2\up{1}\\&&&&&\ddots\\&&&&&&\lambda_k\up{m_k}\end{bmatrix},\\[1ex]
+\Omega\leftrightarrow\begin{bmatrix}\omega_1\\&\omega_1\\&&\ddots\\&&&\omega_1\\&&&&\omega_2\\&&&&&\ddots\\&&&&&&\omega_m\end{bmatrix}
+\end{gather*}
+\QED
+
+% Source PDF 65
+\origpage{46}%
+If $\Lambda$ is not degenerate \emph{within any given subspace}, $\lambda_i\up{k}\ne\lambda_i\up{l}$, for any $k$, $l$, and $i$, the basis we end up with is unique: the freedom $\Omega$ gave us in each eigenspace is fully eliminated by $\Lambda$. The elements of this basis may be named uniquely by the pair of indices $\omega$ and $\lambda$ as $\ket{\omega,\lambda}$, with $\lambda$ playing the role of the extra label $\alpha$. If $\Lambda$ is degenerate within an eigenspace of $\Omega$, if say $\lambda_1\up{1}=\lambda_1\up{2}$, there is a two-dimensional eigenspace from which we can choose any two orthonormal vectors for the common basis. It is then necessary to bring in a third operator $\Gamma$, that commutes with both $\Omega$ and $\Lambda$, and which will be nondegenerate in this subspace. In general, one can always find, for finite $n$, a set of operators $\{\Omega,\Lambda,\Gamma,\ldots\}$ that commute with each other and that nail down a unique, common, eigenbasis, the elements of which may be labeled unambiguously as $\ket{\omega,\lambda,\gamma,\ldots}$. In our study of quantum mechanics it will be assumed that such a \emph{complete set of commuting operators} exists if $n$ is infinite.
+
+\exercise{1.8.10*} By considering the commutator, show that the following Hermitian matrices may be simultaneously diagonalized. Find the eigenvectors common to both and verify that under a unitary transformation to this basis, both matrices are diagonalized.
+\[\Omega=\begin{bmatrix}1&0&1\\0&0&0\\1&0&1\end{bmatrix},\qquad\Lambda=\begin{bmatrix}2&1&1\\1&0&-1\\1&-1&2\end{bmatrix}\]
+
+Since $\Omega$ is degenerate and $\Lambda$ is not, you must be prudent in deciding which matrix dictates the choice of basis.
+
+\example{1.8.6} We will now discuss, in some detail, the complete solution to a problem in mechanics. It is important that you understand this example thoroughly, for it not only illustrates the use of the mathematical techniques developed in this chapter but also contains the main features of the central problem in quantum mechanics.
+
+The mechanical system in question is depicted in Fig.~1.5. The two masses $m$ are coupled to each other and the walls by springs of force constant $k$. If $x_1$ and $x_2$ measure the displacements of the masses from their equilibrium points, these coordinates obey the following equations, derived through an elementary application of Newton's laws:
+\begin{gather*}
+\ddot x_1=-\frac{2k}{m}x_1+\frac kmx_2\tag{1.8.24a}\\
+\ddot x_2=\frac kmx_1-\frac{2k}{m}x_2\tag{1.8.24b}
+\end{gather*}
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_05}
+  \caption{The coupled mass problem. All masses are $m$, all spring constants are $k$, and the displacements of the masses from equilibrium are $x_1$ and $x_2$.}\label{fig:1.5}
+\end{figure}
+
+% Source PDF 66
+\origpage{47}%
+The problem is to find $x_1(t)$ and $x_2(t)$ given the initial-value data, which in this case consist of the initial positions and velocities. If we restrict ourselves to the case of zero initial velocities, our problem is to find $x_1(t)$ and $x_2(t)$, given $x_1(0)$ and $x_2(0)$.
+
+In what follows, we will formulate the problem in the language of linear vector spaces and solve it using the machinery developed in this chapter. As a first step, we rewrite Eq.~(1.8.24) in matrix form:
+\[\begin{bmatrix}\ddot x_1\\\ddot x_2\end{bmatrix}=\begin{bmatrix}\Omega_{11}&\Omega_{12}\\\Omega_{21}&\Omega_{22}\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}\tag{1.8.25a}\]
+where the elements of the \emph{Hermitian} matrix $\Omega_{ij}$ are
+\[\Omega_{11}=\Omega_{22}=-2k/m,\qquad\Omega_{12}=\Omega_{21}=k/m\tag{1.8.25b}\]
+We now view $x_1$ and $x_2$ as components of an abstract vector $\ket{x}$, and $\Omega_{ij}$ as the matrix elements of a Hermitian operator $\Omega$. Since the vector $\ket{x}$ has two real components, it is an element of $\Vs^2(R)$, and $\Omega$ is a Hermitian operator on $\Vs^2(R)$. The abstract form of Eq.~(1.8.25a) is
+\[\ket{\ddot x(t)}=\Omega\ket{x(t)}\tag{1.8.26}\]
+Equation (1.8.25a) is obtained by projecting Eq.~(1.8.26) on the basis vectors $\ket{1}$, $\ket{2}$, which have the following physical significance:
+\begin{gather*}
+\ket{1}\leftrightarrow\begin{bmatrix}1\\0\end{bmatrix}\leftrightarrow\begin{bmatrix}\text{first mass displaced by unity}\\\text{second mass undisplaced}\end{bmatrix}\tag{1.8.27a}\\
+\ket{2}\leftrightarrow\begin{bmatrix}0\\1\end{bmatrix}\leftrightarrow\begin{bmatrix}\text{first mass undisplaced}\\\text{second mass displaced by unity}\end{bmatrix}\tag{1.8.27b}
+\end{gather*}
+An arbitrary state, in which the masses are displaced by $x_1$ and $x_2$, is given in this basis by
+\[\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}x_1+\begin{bmatrix}0\\1\end{bmatrix}x_2\tag{1.8.28}\]
+The abstract counterpart of the above equation is
+\[\ket{x}=\ket{1}x_1+\ket{2}x_2\tag{1.8.29}\]
+It is in this $\ket{1}$, $\ket{2}$ basis that $\Omega$ is represented by the matrix appearing in Eq.~(1.8.25), with elements $-2k/m$, $k/m$, etc.
+
+The basis $\ket{1}$, $\ket{2}$ is very desirable physically, for the components of $\ket{x}$ in this basis ($x_1$ and $x_2$) have the simple interpretation as displacements of the masses. However, from the standpoint of finding a mathematical solution to the initial-value problem, it is not so desirable, for the components $x_1$ and $x_2$ obey the \emph{coupled}
+% Source PDF 67
+\origpage{48}%
+differential equations (1.8.24a) and (1.8.24b). The coupling is mediated by the off-diagonal matrix elements $\Omega_{12}=\Omega_{21}=k/m$.
+
+Having identified the problem with the $\ket{1}$, $\ket{2}$ basis, we can now see how to get around it: we must switch to a basis in which $\Omega$ is diagonal. The components of $\ket{x}$ in this basis will then obey uncoupled differential equation which may be readily solved. Having found the solution, we can return to the physically preferable $\ket{1}$, $\ket{2}$ basis. This, then, is our broad strategy and we now turn to the details.
+
+From our study of Hermitian operators we know that the basis that diagonalizes $\Omega$ is the basis of its normalized eigenvectors. Let $\kI$ and $\kII$ be its eigenvectors defined by
+\begin{gather*}
+\Omega\kI=-\omega_\I^2\kI\tag{1.8.30a}\\
+\Omega\kII=-\omega_\II^2\kII\tag{1.8.30b}
+\end{gather*}
+We are departing here from our usual notation: the eigenvalue of $\Omega$ is written as $-\omega^2$ rather than as $\omega$ in anticipation of the fact that $\Omega$ has eigenvalues of the form $-\omega^2$, with $\omega$ real. We are also using the symbols $\kI$ and $\kII$ to denote what should be called $\ket{-\omega_\I^2}$ and $\ket{-\omega_\II^2}$ in our convention.
+
+It is a simple exercise (which you should perform) to solve the eigenvalue problem of $\Omega$ in the $\ket{1}$, $\ket{2}$ basis (in which the matrix elements of $\Omega$ are known) and to obtain
+\begin{gather*}
+\omega_\I=\left(\frac km\right)^{1/2},\qquad\kI\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}1\\1\end{bmatrix}\tag{1.8.31a}\\
+\omega_\II=\left(\frac{3k}{m}\right)^{1/2},\qquad\kII\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}1\\-1\end{bmatrix}\tag{1.8.31b}
+\end{gather*}
+
+If we now expand the vector $\ket{x(t)}$ in this new basis as
+\[\ket{x(t)}=\kI x_\I(t)+\kII x_\II(t)\tag{1.8.32}\]
+[in analogy with Eq.~(1.8.29)], the components $x_\I$ and $x_\II$ will evolve as follows:
+\begin{align*}
+\begin{bmatrix}\ddot x_\I\\\ddot x_\II\end{bmatrix}&=\begin{bmatrix}-\omega_\I^2&0\\0&-\omega_\II^2\end{bmatrix}\begin{bmatrix}x_\I\\x_\II\end{bmatrix}\\
+&=\begin{bmatrix}-\omega_\I^2x_\I\\-\omega_\II^2x_\II\end{bmatrix}\tag{1.8.33}
+\end{align*}
+We obtain this equation by rewriting Eq.~(1.8.24) in the $\kI$, $\kII$ basis in which $\Omega$ has its eigenvalues as the diagonal entries, and in which $\ket{x}$ has components $x_\I$ and
+% Source PDF 68
+\origpage{49}%
+$x_\II$. Alternately we can apply the operator
+\[\frac{d^2}{dt^2}-\Omega\]
+to both sides of the expansion of Eq.~(1.8.32), and get
+\[\ket{0}=\kI(\ddot x_\I+\omega_\I^2x_\I)+\kII(\ddot x_\II+\omega_\II^2x_\II)\tag{1.8.34}\]
+Since $\kI$ and $\kII$ are orthogonal, each coefficient is zero.
+
+The solution to the \emph{decoupled} equations
+\[\ddot x_i+\omega_i^2x_i=0,\qquad i=\I,\II\tag{1.8.35}\]
+subject to the condition of vanishing initial velocities, is
+\[x_i(t)=x_i(0)\cos\omega_it,\qquad i=\I,\II\tag{1.8.36}\]
+As anticipated, the components of $\ket{x}$ in the $\kI$, $\kII$ basis obey decoupled equations that can be readily solved. Feeding Eq.~(1.8.36) into Eq.~(1.8.32) we get
+\begin{align*}
+\ket{x(t)}&=\kI x_\I(0)\cos\omega_\I t+\kII x_\II(0)\cos\omega_\II t\tag{1.8.37a}\\
+&=\kI\braket{\I}{x(0)}\cos\omega_\I t+\kII\braket{\II}{x(0)}\cos\omega_\II t\tag{1.8.37b}
+\end{align*}
+Equation (1.8.37) provides the explicit solution to the initial-value problem. It corresponds to the following algorithm for finding $\ket{x(t)}$ given $\ket{x(0)}$.
+
+Step (1). Solve the eigenvalue problem of $\Omega$.
+
+Step (2). Find the coefficients $x_\I(0)=\braket{\I}{x(0)}$ and $x_\II(0)=\braket{\II}{x(0)}$ in the expansion
+\[\ket{x(0)}=\kI x_\I(0)+\kII x_\II(0)\]
+
+Step (3). Append to each coefficient $x_i(0)$ ($i=\I,\II$) a time dependence $\cos\omega_it$ to get the coefficients in the expansion of $\ket{x(t)}$.
+
+Let me now illustrate this algorithm by solving the following (general) initial-value problem: Find the future state of the system given that at $t=0$ the masses are displaced by $x_1(0)$ and $x_2(0)$.
+
+Step (1). We can ignore this step since the eigenvalue problem has been solved [Eq.~(1.8.31)].
+
+% Source PDF 69
+\origpage{50}%
+Step (2).
+\begin{gather*}
+x_\I(0)=\braket{\I}{x(0)}=\frac{1}{2^{1/2}}(1, 1)\begin{bmatrix}x_1(0)\\x_2(0)\end{bmatrix}=\frac{x_1(0)+x_2(0)}{2^{1/2}}\\
+x_\II(0)=\braket{\II}{x(0)}=\frac{1}{2^{1/2}}(1, -1)\begin{bmatrix}x_1(0)\\x_2(0)\end{bmatrix}=\frac{x_1(0)-x_2(0)}{2^{1/2}}
+\end{gather*}
+
+Step (3).
+\[\ket{x(t)}=\kI\frac{x_1(0)+x_2(0)}{2^{1/2}}\cos\omega_\I t+\kII\frac{x_1(0)-x_2(0)}{2^{1/2}}\cos\omega_\II t\]
+The explicit solution above can be made even more explicit by projecting $\ket{x(t)}$ onto the $\ket{1}$, $\ket{2}$ basis to find $x_1(t)$ and $x_2(t)$, the displacements of the masses. We get (feeding in the explicit formulas for $\omega_\I$ and $\omega_\II$)
+\begin{align*}
+x_1(t)&=\braket{1}{x(t)}\\
+&=\braket{1}{\I}\frac{x_1(0)+x_2(0)}{2^{1/2}}\cos\left[\left(\frac km\right)^{1/2}t\right]+\braket{1}{\II}\frac{x_1(0)-x_2(0)}{2^{1/2}}\cos\left[\left(\frac{3k}{m}\right)^{1/2}t\right]\\
+&=\frac12[x_1(0)+x_2(0)]\cos\left[\left(\frac km\right)^{1/2}t\right]+\frac12[x_1(0)-x_2(0)]\cos\left[\left(\frac{3k}{m}\right)^{1/2}t\right]\tag{1.8.38a}
+\end{align*}
+using the fact that
+\[\braket{1}{\I}=\braket{1}{\II}=1/2^{1/2}\]
+It can likewise be shown that
+\[x_2(t)=\frac12[x_1(0)+x_2(0)]\cos\left[\left(\frac km\right)^{1/2}t\right]-\frac12[x_1(0)-x_2(0)]\cos\left[\left(\frac{3k}{m}\right)^{1/2}t\right]\tag{1.8.38b}\]
+We can rewrite Eq.~(1.8.38) in matrix form as
+\begin{multline*}
+\begin{bmatrix}x_1(t)\\x_2(t)\end{bmatrix}=\begin{bmatrix}\dfrac{\cos[(k/m)^{1/2}t]+\cos[(3k/m)^{1/2}t]}{2}&\dfrac{\cos[(k/m)^{1/2}t]-\cos[(3k/m)^{1/2}t]}{2}\\[2ex]
+\dfrac{\cos[(k/m)^{1/2}t]-\cos[(3k/m)^{1/2}t]}{2}&\dfrac{\cos[(k/m)^{1/2}t]+\cos[(3k/m)^{1/2}t]}{2}\end{bmatrix}\\
+\times\begin{bmatrix}x_1(0)\\x_2(0)\end{bmatrix}\tag{1.8.39}
+\end{multline*}
+% Source PDF 70
+\origpage{51}%
+This completes our determination of the future state of the system given the initial state.
+
+\subhead{The Propagator}
+
+There are two remarkable features in Eq.~(1.8.39):
+\begin{enumerate}[label=(\arabic*),nosep]
+\item The final-state vector is obtained from the initial-state vector upon multiplication by a matrix.
+\item This matrix is independent of the initial state. We call this matrix the \emph{propagator.} Finding the propagator is tantamount to finding the complete solution to the problem, for given any other initial state with displacements $\bar x_1(0)$ and $\bar x_2(0)$, we get $\bar x_1(t)$ and $\bar x_2(t)$ by applying the same matrix to the initial-state vector.
+\end{enumerate}
+
+We may view Eq.~(1.8.39) as the image in the $\ket{1}$, $\ket{2}$ basis of the abstract relation
+\[\ket{x(t)}=U(t)\ket{x(0)}\tag{1.8.40}\]
+By comparing this equation with Eq.~(1.8.37b), we find the abstract representation of $U$:
+\begin{align*}
+U(t)&=\kI\bra{\I}\cos\omega_\I t+\kII\bra{\II}\cos\omega_\II t\tag{1.8.41a}\\
+&=\sum_{i=\I}^{\II}\ket{i}\bra{i}\cos\omega_it\tag{1.8.41b}
+\end{align*}
+You may easily convince yourself that if we take the matrix elements of this operator in the $\ket{1}$, $\ket{2}$ basis, we regain the matrix appearing in Eq.~(1.8.39). For example
+\begin{align*}
+U_{11}&=\mel{1}{U}{1}\\
+&=\bra{1}\left\{\kI\bra{\I}\cos\left[\left(\frac km\right)^{1/2}t\right]+\kII\bra{\II}\cos\left[\left(\frac{3k}{m}\right)^{1/2}t\right]\right\}\ket{1}\\
+&=\braket{1}{\I}\braket{\I}{1}\cos\left[\left(\frac km\right)^{1/2}t\right]+\braket{1}{\II}\braket{\II}{1}\cos\left[\left(\frac{3k}{m}\right)^{1/2}t\right]\\
+&=\frac12\left\{\cos\left[\left(\frac km\right)^{1/2}t\right]+\cos\left[\left(\frac{3k}{m}\right)^{1/2}t\right]\right\}
+\end{align*}
+
+Notice that $U(t)$ [Eq.~(1.8.41)] is determined completely by the eigenvectors and eigenvalues of $\Omega$. We may then restate our earlier algorithm as follows. To solve the equation
+\[\ket{\ddot x}=\Omega\ket{x}\]
+% Source PDF 71
+\origpage{52}%
+\begin{enumerate}[label=(\arabic*),nosep]
+\item Solve the eigenvalue problem of $\Omega$.
+\item Construct the propagator $U$ in terms of the eigenvalues and eigenvectors.
+\item $\ket{x(t)}=U(t)\ket{x(0)}$.
+\end{enumerate}
+
+\subhead{The Normal Modes}
+
+There are two initial states $\ket{x(0)}$ for which the time evolution is particularly simple. Not surprisingly, these are the eigenkets $\kI$ and $\kII$. Suppose we have $\ket{x(0)}=\kI$. Then the state at time $t$ is
+\begin{align*}
+\ket{\I(t)}&\equiv U(t)\kI\\
+&=(\kI\bra{\I}\cos\omega_\I t+\kII\bra{\II}\cos\omega_\II t)\kI\\
+&=\kI\cos\omega_\I t\tag{1.8.42}
+\end{align*}
+Thus the system starting off in $\kI$ is only modified by an overall factor $\cos\omega_\I t$. A similar remark holds with $\I\to\II$. These two modes of vibration, in which all (two) components of a vector oscillate in step are called \emph{normal modes.}
+
+The physics of the normal modes is clear in the $\ket{1}$, $\ket{2}$ basis. In this basis
+\[\kI\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}1\\1\end{bmatrix}\]
+and corresponds to a state in which both masses are displaced by equal amounts. The middle spring is then a mere spectator and each mass oscillates with a frequency $\omega_\I=(k/m)^{1/2}$ in response to the end spring nearest to it. Consequently
+\[\ket{\I(t)}\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}\cos[(k/m)^{1/2}t]\\\cos[(k/m)^{1/2}t]\end{bmatrix}\]
+
+On the other hand, if we start with
+\[\kII\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}1\\-1\end{bmatrix}\]
+the masses are displaced by equal and opposite amounts. In this case the middle spring is distorted by \emph{twice} the displacement of each mass. If the masses are adjusted by $\Delta$ and $-\Delta$, respectively, each mass feels a restoring force of $3k\Delta$ ($2k\Delta$ from the middle spring and $k\Delta$ from the end spring nearest to it). Since the effective force constant is $k_{\text{eff}}=3k\Delta/\Delta=3k$, the vibrational frequency is $(3k/m)^{1/2}$ and
+\[\ket{\II(t)}\leftrightarrow\frac{1}{2^{1/2}}\begin{bmatrix}\cos[(3k/m)^{1/2}t]\\-\cos[(3k/m)^{1/2}t]\end{bmatrix}\]
+
+If the system starts off in a linear combination of $\kI$ and $\kII$ it evolves into the corresponding linear combination of the normal modes $\ket{\I(t)}$ and $\ket{\II(t)}$. This
+% Source PDF 72
+\origpage{53}%
+is the content of the propagator equation
+\begin{align*}
+\ket{x(t)}&=U(t)\ket{x(0)}\\
+&=\kI\braket{\I}{x(0)}\cos\omega_\I t+\kII\braket{\II}{x(0)}\cos\omega_\II t\\
+&=\ket{\I(t)}\braket{\I}{x(0)}+\ket{\II(t)}\braket{\II}{x(0)}
+\end{align*}
+
+Another way to see the simple evolution of the initial states $\kI$ and $\kII$ is to determine the matrix representing $U$ in the $\kI$, $\kII$ basis:
+\[U\underset{\substack{\I,\II\\\text{basis}}}{\longleftrightarrow}\begin{bmatrix}\cos\omega_\I t&0\\0&\cos\omega_\II t\end{bmatrix}\tag{1.8.43}\]
+You should verify this result by taking the appropriate matrix elements of $U(t)$ in Eq.~(1.8.41b). Since each column above is the image of the corresponding basis vectors ($\kI$ or $\kII$) after the action of $U(t)$, (which is to say, after time evolution), we see that the initial states $\kI$ and $\kII$ evolve simply in time.
+
+The central problem in quantum mechanics is very similar to the simple example that we have just discussed. The state of the system is described in quantum theory by a ket $\ket{\psi}$ which obeys the Schr\"odinger equation
+\[i\hbar\ket{\dot\psi}=H\ket{\psi}\]
+where $\hbar$ is a constant related to Planck's constant $h$ by $\hbar=h/2\pi$, and $H$ is a \emph{Hermitian} operator called the Hamiltonian. The problem is to find $\ket{\psi(t)}$ given $\ket{\psi(0)}$. [Since the equation is first order in $t$, no assumptions need be made about $\ket{\dot\psi(0)}$, which is determined by the Schr\"odinger equation to be $(-i/\hbar)H\ket{\psi(0)}$.]
+
+In most cases, $H$ is a time-independent operator and the algorithm one follows in solving this initial-value problem is completely analogous to the one we have just seen:
+
+Step (1). Solve the eigenvalue problem of $H$.
+
+Step (2). Find the propagator $U(t)$ in terms of the eigenvectors and eigenvalues of $H$.
+
+Step (3). $\ket{\psi(t)}=U(t)\ket{\psi(0)}$.
+
+You must of course wait till Chapter 4 to find out the physical interpretation of $\ket{\psi}$, the actual form of the operator $H$, and the precise relation between $U(t)$ and the eigenvalues and eigenvectors of $H$.\exdone
+
+\exercise{1.8.11} Consider the coupled mass problem discussed above.
+
+(1) Given that the initial state is $\ket{1}$, in which the first mass is displaced by unity and the second is left alone, calculate $\ket{1(t)}$ by following the algorithm.
+
+(2) Compare your result with that following from Eq.~(1.8.39).
+
+% Source PDF 73
+\origpage{54}%
+\exercise{1.8.12} Consider once again the problem discussed in the previous example. (1) Assuming that
+\[\ket{\ddot x}=\Omega\ket{x}\]
+has a solution
+\[\ket{x(t)}=U(t)\ket{x(0)}\]
+find the differential equation satisfied by $U(t)$. Use the fact that $\ket{x(0)}$ is arbitrary.
+
+(2) Assuming (as is the case) that $\Omega$ and $U$ can be simultaneously diagonalized, solve for the elements of the matrix $U$ in this common basis and regain Eq.~(1.8.43). Assume $\ket{\dot x(0)}=0$.
+\exend
+
+\section{Functions of Operators and Related Concepts}
+
+We have encountered two types of objects that act on vectors: scalars, which commute with each other and with all operators; and operators, which do not generally commute with each other. It is customary to refer to the former as $c$ numbers and the latter as $q$ numbers. Now, we are accustomed to functions of $c$ numbers such as $\sin(x)$, $\log(x)$, etc. We wish to examine the question whether functions of $q$ numbers can be given a sensible meaning. We will restrict ourselves to those functions that can be written as a power series. Consider a series
+\[f(x)=\sum_{n=0}^\infty a_nx^n\tag{1.9.1}\]
+where $x$ is a $c$ number. We define the same function of an operator or $q$ number to be
+\[f(\Omega)=\sum_{n=0}^\infty a_n\Omega^n\tag{1.9.2}\]
+This definition makes sense only if the sum converges to a definite limit. To see what this means, consider a common example:\ednote{The original prints the lower limit in (1.9.3) as $n=1$; compare (1.9.6).}
+\[e^\Omega=\sum_{n=0}^\infty\frac{\Omega^n}{n!}\tag{1.9.3}\]
+Let us restrict ourselves to Hermitian $\Omega$. By going to the eigenbasis of $\Omega$ we can readily perform the sum of Eq.~(1.9.3). Since
+\[\Omega=\begin{bmatrix}\omega_1\\&\omega_2\\&&\ddots\\&&&\omega_n\end{bmatrix}\tag{1.9.4}\]
+% Source PDF 74
+\origpage{55}%
+and
+\begin{gather*}
+\Omega^m=\begin{bmatrix}\omega_1^m\\&\omega_2^m\\&&\ddots\\&&&\omega_n^m\end{bmatrix}\tag{1.9.5}\\[1ex]
+e^\Omega=\begin{bmatrix}\displaystyle\sum_{m=0}^\infty\frac{\omega_1^m}{m!}\\&\ddots\\&&\displaystyle\sum_{m=0}^\infty\frac{\omega_n^m}{m!}\end{bmatrix}\tag{1.9.6}
+\end{gather*}
+Since each sum converges to the familiar limit $e^{\omega_i}$, the operator $e^\Omega$ is indeed well defined by the power series in this basis (and therefore in any other).
+
+\exercise{1.9.1*} We know that the series
+\[f(x)=\sum_{n=0}^\infty x^n\]
+may be equated to the function $f(x)=(1-x)^{-1}$ if $|x|<1$. By going to the eigenbasis, examine when the $q$ number power series
+\[f(\Omega)=\sum_{n=0}^\infty\Omega^n\]
+of a Hermitian operator $\Omega$ may be identified with $(1-\Omega)^{-1}$.
+
+\exercise{1.9.2*} If $H$ is a Hermitian operator, show that $U=e^{iH}$ is unitary. (Notice the analogy with $c$ numbers: if $\theta$ is real, $u=e^{i\theta}$ is a number of unit modulus.)
+
+\exercise{1.9.3} For the case above, show that $\det U=e^{i\Tr H}$.
+\exend
+
+\subhead{Derivatives of Operators with Respect to Parameters}
+
+Consider next an operator $\theta(\lambda)$ that depends on a parameter $\lambda$. Its derivative with respect to $\lambda$ is defined to be
+\[\frac{d\theta(\lambda)}{d\lambda}=\lim_{\Delta\lambda\to0}\left[\frac{\theta(\lambda+\Delta\lambda)-\theta(\lambda)}{\Delta\lambda}\right]\]
+If $\theta(\lambda)$ is written as a matrix in some basis, then the matrix representing $d\theta(\lambda)/d\lambda$ is obtained by differentiating the matrix elements of $\theta(\lambda)$. A special case of $\theta(\lambda)$ we
+% Source PDF 75
+\origpage{56}%
+are interested in is
+\[\theta(\lambda)=e^{\lambda\Omega}\]
+where $\Omega$ is Hermitian. We can show, by going to the eigenbasis of $\Omega$, that
+\[\frac{d\theta(\lambda)}{d\lambda}=\Omega e^{\lambda\Omega}=e^{\lambda\Omega}\Omega=\theta(\lambda)\Omega\tag{1.9.7}\]
+The same result may be obtained, even if $\Omega$ is not Hermitian, by working with the power series, provided it exists:
+\[\frac{d}{d\lambda}\sum_{n=0}^\infty\frac{\lambda^n\Omega^n}{n!}=\sum_{n=1}^\infty\frac{n\lambda^{n-1}\Omega^n}{n!}=\Omega\sum_{n=1}^\infty\frac{\lambda^{n-1}\Omega^{n-1}}{(n-1)!}=\Omega\sum_{m=0}^\infty\frac{\lambda^m\Omega^m}{m!}=\Omega e^{\lambda\Omega}\]
+
+Conversely, we can say that if we are confronted with the differential Eq.~(1.9.7), its solution is given by
+\[\theta(\lambda)=c\exp\left(\int_0^\lambda\Omega\,d\lambda'\right)=c\exp(\Omega\lambda)\]
+(It is assumed here that the exponential exists.) In the above, $c$ is a constant (operator) of integration. The solution $\theta=e^{\Omega\lambda}$ corresponds to the choice $c=\mathrm I$.
+
+In all the above operations, we see that $\Omega$ behaves as if it were just a $c$ number. Now, the real difference between $c$ numbers and $q$ numbers is that the latter do not generally commute. However, if only one $q$ number (or powers of it) enter the picture, everything commutes and we can treat them as $c$ numbers. If one remembers this mnemonic, one can save a lot of time.
+
+If, on the other hand, more than one $q$ number is involved, the order of the factors is all important. For example, it is true that
+\[e^{\alpha\Omega}e^{\beta\Omega}=e^{(\alpha+\beta)\Omega}\]
+as may be verified by a power-series expansion, while it is not true that
+\[e^{\alpha\Omega}e^{\beta\theta}=e^{\alpha\Omega+\beta\theta}\]
+or that
+\[e^{\alpha\Omega}e^{\beta\theta}e^{-\alpha\Omega}=e^{\beta\theta}\]
+unless $[\Omega,\theta]=0$. Likewise, in differentiating a product, the chain rule is
+\[\frac{d}{d\lambda}e^{\lambda\Omega}e^{\lambda\theta}=\Omega e^{\lambda\Omega}e^{\lambda\theta}+e^{\lambda\Omega}e^{\lambda\theta}\theta\tag{1.9.8}\]
+% Source PDF 76
+\origpage{57}%
+We are free to move $\Omega$ through $e^{\lambda\Omega}$ and write the first term as
+\[e^{\lambda\Omega}\Omega e^{\lambda\theta}\]
+but not as
+\[e^{\lambda\Omega}e^{\lambda\theta}\Omega\]
+unless $[\Omega,\theta]=0$.
+
+\section{Generalization to Infinite Dimensions}
+
+In all of the preceding discussions, the dimensionality $(n)$ of the space was unspecified but assumed to be some finite number. We now consider the generalization of the preceding concepts to infinite dimensions.
+
+Let us begin by getting acquainted with an infinite-dimensional vector. Consider a function defined in some interval, say, $a\le x\le b$. A concrete example is provided by the displacement $f(x,t)$ of a string clamped at $x=0$ and $x=L$ (Fig.~1.6).
+
+Suppose we want to communicate to a person on the moon the string's displacement $f(x)$, at some time $t$. One simple way is to divide the interval $0-L$ into 20 equal parts, measure the displacement $f(x_i)$ at the 19 points $x=L/20, 2L/20,\ldots,19L/20$, and transmit the 19 values on the wireless. Given these $f(x_i)$, our friend on the moon will be able to reconstruct the approximate picture of the string shown in Fig.~1.7.
+
+If we wish to be more accurate, we can specify the values of $f(x)$ at a larger number of points. Let us denote by $f_n(x)$ the discrete approximation to $f(x)$ that coincides with it at $n$ points and vanishes in between. Let us now interpret the ordered $n$-tuple $\{f_n(x_1),f_n(x_2),\ldots,f_n(x_n)\}$ as components of a ket $\ket{f_n}$ in a vector space $\Vs^n(R)$:
+\[\ket{f_n}\leftrightarrow\begin{bmatrix}f_n(x_1)\\f_n(x_2)\\\vdots\\f_n(x_n)\end{bmatrix}\tag{1.10.1}\]
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_06}
+  \caption{The string is clamped at $x=0$ and $x=L$. It is free to oscillate in the plane of the paper.}\label{fig:1.6}
+\end{figure}
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_07}
+  \caption{The string as reconstructed by the person on the moon.}\label{fig:1.7}
+\end{figure}
+
+% Source PDF 77
+\origpage{58}%
+\noindent The basis vectors in this space are
+\[\ket{x_i}\leftrightarrow\begin{bmatrix}0\\0\\\vdots\\1\\0\\\vdots\\0\end{bmatrix}\leftarrow i\text{th place}\tag{1.10.2}\]
+corresponding to the discrete function which is unity at $x=x_i$ and zero elsewhere. The basis vectors satisfy
+\begin{gather*}
+\braket{x_i}{x_j}=\delta_{ij}\text{ (orthogonality)}\tag{1.10.3}\\
+\sum_{i=1}^n\ket{x_i}\bra{x_i}=\mathrm I\text{ (completeness)}\tag{1.10.4}
+\end{gather*}
+
+Try to imagine a space containing $n$ mutually perpendicular axes, one for each point $x_i$. Along each axis is a unit vector $\ket{x_i}$. The function $f_n(x)$ is represented by a vector whose projection along the $i$th direction is $f_n(x_i)$:
+\[\ket{f_n}=\sum_{i=1}^nf_n(x_i)\ket{x_i}\tag{1.10.5}\]
+To every possible discrete approximation $g_n(x)$, $h_n(x)$, etc., there is a corresponding ket $\ket{g_n}$, $\ket{h_n}$, etc., and vice versa. You should convince yourself that if we define vector addition as the addition of the components, and scalar multiplication as the multiplication of each component by the scalar, then the set of all kets representing discrete functions that vanish at $x=0$, $L$ and that are specified at $n$ points in between, forms a vector space.
+
+We next define the inner product in this space:
+\[\braket{f_n}{g_n}=\sum_{i=1}^nf_n(x_i)g_n(x_i)\tag{1.10.6}\]
+Two functions $f_n(x)$ and $g_n(x)$ will be said to be orthogonal if $\braket{f_n}{g_n}=0$.
+
+Let us now forget the man on the moon and consider the maximal specification of the string's displacement, by giving its value at every point in the interval $0-L$. In this case $f_\infty(x)\equiv f(x)$ is specified by an ordered infinity of numbers: an $f(x)$ for each point $x$. Each function is now represented by a ket $\ket{f_\infty}$ in an infinite-dimensional vector space and vice versa. Vector addition and scalar multiplication are defined just as before. Consider, however, the inner product. For finite $n$ it was
+% Source PDF 78
+\origpage{59}%
+defined as
+\[\braket{f_n}{g_n}=\sum_{i=1}^nf_n(x_i)g_n(x_i)\]
+in particular
+\[\braket{f_n}{f_n}=\sum_{i=1}^n[f_n(x_i)]^2\]
+If we now let $n$ go to infinity, so does the sum, for practically any function. What we need is the redefinition of the inner product for finite $n$ in such a way that as $n$ tends to infinity, a smooth limit obtains. The natural choice is of course
+\[\braket{f_n}{g_n}=\sum_{i=1}^nf_n(x_i)g_n(x_i)\Delta,\qquad\Delta=L/(n+1)\tag{1.10.6$'$}\]
+If we now let $n$ go to infinity, we get, by the usual definition of the integral,
+\begin{gather*}
+\braket{f}{g}=\int_0^Lf(x)g(x)\,dx\tag{1.10.7}\\
+\braket{f}{f}=\int_0^Lf^2(x)\,dx\tag{1.10.8}
+\end{gather*}
+If we wish to go beyond the instance of the string and consider complex functions of $x$ as well, in some interval $a\le x\le b$, the only modification we need is in the inner product:
+\[\braket{f}{g}=\int_a^bf^*(x)g(x)\,dx\tag{1.10.9}\]
+
+What are the basis vectors in this space and how are they normalized? We know that each point $x$ gets a basis vector $\ket{x}$. The orthogonality of two different axes requires that
+\[\braket{x}{x'}=0,\qquad x\ne x'\tag{1.10.10}\]
+What if $x=x'$? Should we require, as in the finite-dimensional case, $\braket{x}{x}=1$? The answer is no, and the best way to see it is to deduce the correct normalization. We start with the natural generalization of the completeness relation Eq.~(1.10.4) to the case where the kets are labeled by a continuous index $x'$:
+\[\int_a^b\ket{x'}\bra{x'}\,dx'=\mathrm I\tag{1.10.11}\]
+% Source PDF 79
+\origpage{60}%
+where, as always, the identity is required to leave each ket unchanged. Dotting both sides of Eq.~(1.10.11) with some arbitrary ket $\ket{f}$ from the right and the basis bra $\bra{x}$ from the left,
+\[\int_a^b\braket{x}{x'}\braket{x'}{f}\,dx'=\mel{x}{\mathrm I}{f}=\braket{x}{f}\tag{1.10.12}\]
+Now, $\braket{x}{f}$, the projection of $\ket{f}$ along the basis ket $\ket{x}$, is just $f(x)$. Likewise $\braket{x'}{f}=f(x')$. Let the inner product $\braket{x}{x'}$ be some unknown function $\delta(x,x')$. Since $\delta(x,x')$ vanishes if $x\ne x'$ we can restrict the integral to an infinitesimal region near $x'=x$ in Eq.~(1.10.12):\ednote{The original refers here to Eq.~(1.10.2).}
+\[\int_{x-\varepsilon}^{x+\varepsilon}\delta(x,x')f(x')\,dx'=f(x)\tag{1.10.13}\]
+In this infinitesimal region, $f(x')$ (for any reasonably smooth $f$) can be approximated by its value at $x'=x$, and pulled out of the integral:
+\[f(x)\int_{x-\varepsilon}^{x+\varepsilon}\delta(x,x')\,dx'=f(x)\tag{1.10.14}\]
+so that
+\[\int_{x-\varepsilon}^{x+\varepsilon}\delta(x,x')\,dx'=1\tag{1.10.15}\]
+Clearly $\delta(x,x')$ cannot be finite at $x'=x$, for then its integral over an infinitesimal region would also be infinitesimal. In fact $\delta(x,x')$ should be infinite in such a way that its integral is unity. Since $\delta(x,x')$ depends only on the difference $x-x'$, let us write it as $\delta(x-x')$. The ``function,'' $\delta(x-x')$, with the properties
+\[\begin{aligned}\delta(x-x')&=0,&&x\ne x'\\\int_a^b\delta(x-x')\,dx'&=1,&&a<x<b\end{aligned}\tag{1.10.16}\]
+is called the \emph{Dirac delta function} and fixes the normalization of the basis vectors:
+\[\braket{x}{x'}=\delta(x-x')\tag{1.10.17}\]
+It will be needed any time the basis kets are labeled by a continuous index such as $x$. Note that it is defined only in the context of an integration: the integral of the delta function $\delta(x-x')$ with any smooth function $f(x')$ is $f(x)$. One sometimes calls
+% Source PDF 80
+\origpage{61}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig01_08}
+  \caption{(a) The Gaussian $g_\Delta$ approaches the delta function as $\Delta\to0$. (b) Its derivative $(dg/dx)(x-x')$ approaches $\delta'(x-x')$ as $\Delta\to0$.}\label{fig:1.8}
+\end{figure}
+the delta function the sampling function, since it samples the value of the function $f(x')$ at one point\fn{We will often omit the limits of integration if they are unimportant.}\ednote{The variable of integration is printed $dx$ in (1.10.18) and (1.10.21).}
+\[\int\delta(x-x')f(x')\,dx'=f(x)\tag{1.10.18}\]
+
+The delta function does not look like any function we have seen before, its values being either infinite or zero. It is therefore useful to view it as the limit of a more conventional function. Consider a Gaussian
+\[g_\Delta(x-x')=\frac{1}{(\pi\Delta^2)^{1/2}}\exp\left[-\frac{(x-x')^2}{\Delta^2}\right]\tag{1.10.19}\]
+as shown in Fig.~1.8a. The Gaussian is centered at $x'=x$, has width $\Delta$, maximum height $(\pi\Delta^2)^{-1/2}$,\ednote{The original prints the height as $(\pi\Delta^2)^{1/2}$; compare (1.10.19).} and unit area, independent of $\Delta$. As $\Delta$ approaches zero, $g_\Delta$ becomes a better and better approximation to the delta function.\fn{A fine point that will not concern you till Chapter 8: This formula for the delta function is valid even if $\Delta^2$ is pure imaginary, say, equal to $i\beta^2$. First we see from Eq.~(A.2.5) that $g$ has unit area. Consider next the integral of $g$ times $f(x')$ over a region in $x'$ that includes $x$. For the most part, we get zero because $f$ is smooth and $g$ is wildly oscillating as $\beta\to0$. However, at $x=x'$, the derivative of the phase of $g$ vanishes and the oscillations are suspended. Pulling $f(x'=x)$ out of the integral, we get the desired result.}
+
+It is obvious from the Gaussian model that the delta function is even. This may be verified as follows:
+\[\delta(x-x')=\braket{x}{x'}=\braket{x'}{x}^*=\delta(x'-x)^*=\delta(x'-x)\]
+since the delta function is real.
+
+Consider next an object that is even more peculiar than the delta function: its derivative with respect to the \emph{first} argument $x$:
+\[\delta'(x-x')=\frac{d}{dx}\delta(x-x')=-\frac{d}{dx'}\delta(x-x')\tag{1.10.20}\]
+What is the action of this function under the integral? The clue comes from the Gaussian model. Consider $dg_\Delta(x-x')/dx=-dg_\Delta(x-x')/dx'$ as a function of $x'$. As
+% Source PDF 81
+\origpage{62}%
+$g_\Delta$ shrinks, each bump at $\pm\varepsilon$ will become, up to a scale factor, the $\delta$ function. The first one will sample $-f(x-\varepsilon)$ and the second one $+f(x+\varepsilon)$, again up to a scale, so that
+\[\int\delta'(x-x')f(x')\,dx'\propto f(x+\varepsilon)-f(x-\varepsilon)=2\varepsilon\left.\frac{df}{dx'}\right|_{x'=x}\]
+The constant of proportionality happens to be $1/2\varepsilon$ so that
+\[\int\delta'(x-x')f(x')\,dx'=\left.\frac{df}{dx'}\right|_{x'=x}=\frac{df(x)}{dx}\tag{1.10.21}\]
+This result may be verified as follows:
+\begin{align*}
+\int\delta'(x-x')f(x')\,dx'&=\int\frac{d\delta(x-x')}{dx}f(x')\,dx'=\frac{d}{dx}\int\delta(x-x')f(x')\,dx'\\
+&=\frac{d}{dx}f(x)
+\end{align*}
+Note that $\delta'(x-x')$ is an odd function. This should be clear from Fig.~1.8b or Eq.~(1.10.20). An equivalent way to describe the action of the $\delta'$ function is by the equation
+\[\delta'(x-x')=\delta(x-x')\frac{d}{dx'}\tag{1.10.22}\]
+\emph{where it is understood that both sides appear in an integral over $x'$ and that the differential operator acts on any function that accompanies the $\delta'$ function in the integrand.} In this notation we can describe the action of higher derivatives of the delta function:
+\[\frac{d^n\delta(x-x')}{dx^n}=\delta(x-x')\frac{d^n}{dx'^n}\tag{1.10.23}\]
+
+We will now develop an alternate representation of the delta function. We know from basic Fourier analysis that, given a function $f(x)$, we may define its transform
+\[f(k)=\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^\infty e^{-ikx}f(x)\,dx\tag{1.10.24}\]
+% Source PDF 82
+\origpage{63}%
+and its inverse
+\[f(x')=\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^\infty e^{ikx'}f(k)\,dk\tag{1.10.25}\]
+Feeding Eq.~(1.10.24) into Eq.~(1.10.25), we get
+\[f(x')=\int_{-\infty}^\infty\left(\frac{1}{2\pi}\int_{-\infty}^\infty dk\,e^{ik(x'-x)}\right)f(x)\,dx\]
+Comparing this result with Eq.~(1.10.18), we see that
+\[\frac{1}{2\pi}\int_{-\infty}^\infty dk\,e^{ik(x'-x)}=\delta(x'-x)\tag{1.10.26}\]
+
+\exercise{1.10.1*} Show that $\delta(ax)=\delta(x)/|a|$. [Consider $\int\delta(ax)\,d(ax)$. Remember that $\delta(x)=\delta(-x)$.]
+
+\exercise{1.10.2*} Show that
+\[\delta(f(x))=\sum_i\frac{\delta(x_i-x)}{|df/dx_i|}\]
+where $x_i$ are the zeros of $f(x)$. Hint: Where does $\delta(f(x))$ blow up? Expand $f(x)$ near such points in a Taylor series, keeping the first nonzero term.
+
+\exercise{1.10.3*} Consider the \emph{theta function} $\theta(x-x')$ which vanishes if $x-x'$ is negative and equals 1 if $x-x'$ is positive. Show that $\delta(x-x')=d/dx\,\theta(x-x')$.
+\exend
+
+\subhead{Operators in Infinite Dimensions}
+
+Having acquainted ourselves with the elements of this function space, namely, the kets $\ket{f}$ and the basis vectors $\ket{x}$, let us turn to the (linear) operators that act on them. Consider the equation
+\[\Omega\ket{f}=\ket{\tilde f}\]
+Since the kets are in correspondence with the functions, $\Omega$ takes the function $f(x)$ into another, $\tilde f(x)$. Now, one operator that does such a thing is the familiar differential operator, which, acting on $f(x)$, gives $\tilde f(x)=df(x)/dx$. In the function space we can describe the action of this operator as
+\[D\ket{f}=\ket{df/dx}\]
+where $\ket{df/dx}$ is the ket corresponding to the function $df/dx$. What are the matrix elements of $D$ in the $\ket{x}$ basis? To find out, we dot both sides of the above equation
+% Source PDF 83
+\origpage{64}%
+with $\bra{x}$,
+\[\mel{x}{D}{f}=\left\langle x\left|\frac{df}{dx}\right.\right\rangle=\frac{df(x)}{dx}\]
+and insert the resolution of identity at the right place
+\[\int\mel{x}{D}{x'}\braket{x'}{f}\,dx'=\frac{df}{dx}\tag{1.10.27}\]
+Comparing this to Eq.~(1.10.21), we deduce that
+\[\mel{x}{D}{x'}=D_{xx'}=\delta'(x-x')=\delta(x-x')\frac{d}{dx'}\tag{1.10.28}\]
+It is worth remembering that $D_{xx'}=\delta'(x-x')$ \emph{is to be integrated over the second index $(x')$ and pulls out the derivative of $f$ at the first index $(x)$}. Some people prefer to integrate $\delta'(x-x')$ over the first index, in which case it pulls out $-df/dx'$. Our convention is more natural if one views $D_{xx'}$ as a matrix acting to the \emph{right} on the components $f_{x'}\equiv f(x')$ of a vector $\ket{f}$. Thus the familiar differential operator is an infinite-dimensional matrix with the elements given above. Normally one doesn't think of $D$ as a matrix for the following reason. Usually when a matrix acts on a vector, there is a sum over a common index. In fact, Eq.~(1.10.27) contains such a sum over the index $x'$. If, however, we feed into this equation the value of $D_{xx'}$, the delta function renders the integration trivial:
+\[\int\delta(x-x')\frac{d}{dx'}f(x')\,dx'=\left.\frac{df}{dx'}\right|_{x'=x}=\frac{df}{dx}\]
+Thus the action of $D$ is simply to apply $d/dx$ to $f(x)$ with no sum over a common index in sight. Although we too will drop the integral over the common index ultimately, we will continue to use it for a while to remind us that $D$, like all linear operators, is a matrix.
+
+Let us now ask if $D$ is Hermitian and examine its eigenvalue problem. If $D$ were Hermitian, we would have
+\[D_{xx'}=D_{x'x}^*\]
+But this is not the case:
+\[D_{xx'}=\delta'(x-x')\]
+while
+\[D_{x'x}^*=\delta'(x'-x)^*=\delta'(x'-x)=-\delta'(x-x')\]
+% Source PDF 84
+\origpage{65}%
+But we can easily convert $D$ to a Hermitian matrix by multiplying it with a pure imaginary number. Consider
+\[K=-iD\]
+which satisfies
+\[K_{x'x}^*=[-i\delta'(x'-x)]^*=+i\delta'(x'-x)=-i\delta'(x-x')=K_{xx'}\]
+It turns out that despite the above, the operator $K$ is not guaranteed to be Hermitian, as the following analysis will indicate. Let $\ket{f}$ and $\ket{g}$ be two kets in the function space, whose images in the $X$ basis are two functions $f(x)$ and $g(x)$ in the interval $a-b$. If $K$ is Hermitian, it must also satisfy
+\[\mel{g}{K}{f}=\braket{g}{Kf}=\braket{Kf}{g}^*=\mel{f}{K^\dagger}{g}^*=\mel{f}{K}{g}^*\]
+So we ask
+\begin{gather*}
+\begin{aligned}
+&\int_a^b\int_a^b\braket{g}{x}\mel{x}{K}{x'}\braket{x'}{f}\,dx\,dx'\\
+&\qquad\overset?=\left(\int_a^b\int_a^b\braket{f}{x}\mel{x}{K}{x'}\braket{x'}{g}\,dx\,dx'\right)^*
+\end{aligned}\\
+\int_a^bg^*(x)\left[-\frac{i\,df(x)}{dx}\right]dx\overset?=\left\{\int_a^bf^*(x)\left[-\frac{i\,dg(x)}{dx}\right]dx\right\}^*=i\int_a^b\frac{dg^*}{dx}f(x)\,dx
+\end{gather*}
+Integrating the left-hand side by parts gives
+\[-ig^*(x)f(x)\Big|_a^b+i\int_a^b\frac{dg^*(x)}{dx}f(x)\,dx\]
+So $K$ is Hermitian only if the \emph{surface term} vanishes:
+\[-ig^*(x)f(x)\Big|_a^b=0\tag{1.10.29}\]
+In contrast to the finite-dimensional case, $K_{xx'}=K_{x'x}^*$ is not a sufficient condition for $K$ to be Hermitian. One also needs to look at the behavior of the functions at the end points $a$ and $b$. Thus $K$ is Hermitian in the space consists of functions that obey Eq.~(1.10.29). One set of functions that obey this condition are the possible configurations $f(x)$ of the string clamped at $x=0$, $L$, since $f(x)$ vanishes at the end points. But condition (1.10.29) can also be fulfilled in another way. Consider functions in our own three-dimensional space, parametrized by $r$, $\theta$, and $\phi$ ($\phi$ is the angle measured around the $z$ axis). Let us require that these functions be single
+% Source PDF 85
+\origpage{66}%
+valued. In particular, if we start at a certain point and go once around the $z$ axis, returning to the original point, the function must take on its original value, i.e.,
+\[f(\phi)=f(\phi+2\pi)\]
+In the space of such periodic functions, $K=-i\,d/d\phi$ is a Hermitian operator. The surface term vanishes because the contribution from one extremity cancels that from the other:
+\[-ig^*(\phi)f(\phi)\Big|_0^{2\pi}=-i[g^*(2\pi)f(2\pi)-g^*(0)f(0)]=0\]
+
+In the study of quantum mechanics, we will be interested in functions defined over the full interval $-\infty\le x\le+\infty$. They fall into two classes, those that vanish as $|x|\to\infty$, and those that do not, the latter behaving as $e^{ikx}$, $k$ being a real parameter that labels these functions. It is clear that $K=-i\,d/dx$ is Hermitian when sandwiched between two functions of the first class or a function from each, since in either case the surface term vanishes. When sandwiched between two functions of the second class, the Hermiticity hinges on whether
+\[e^{ikx}e^{-ik'x}\Big|_{-\infty}^\infty\overset?=0\]
+If $k=k'$, the contribution from one end cancels that from the other. If $k\ne k'$, the answer is unclear since $e^{i(k-k')x}$ oscillates, rather than approaching a limit as $|x|\to\infty$. Now, there exists a way of defining a limit for such functions that cannot make up their minds: the limit as $|x|\to\infty$ is defined to be the average over a large interval. According to this prescription, we have, say as $x\to\infty$,\ednote{The upper limit is printed $\lambda+\Delta$ in the original.}
+\[\lim_{x\to\infty}e^{ikx}e^{-ik'x}=\lim_{\substack{L\to\infty\\\Delta\to\infty}}\frac1\Delta\int_L^{L+\Delta}e^{i(k-k')x}\,dx=0\qquad\text{if }k\ne k'\]
+and so $K$ is Hermitian in this space.
+
+We now turn to the eigenvalue problem of $K$. The task seems very formidable indeed, for we have now to find the roots of an infinite-order characteristic polynomial and get the corresponding eigenvectors. It turns out to be quite simple and you might have done it a few times in the past without giving yourself due credit. Let us begin with
+\[K\ket{k}=k\ket{k}\tag{1.10.30}\]
+% Source PDF 86
+\origpage{67}%
+Following the standard procedure,
+\begin{gather*}
+\mel{x}{K}{k}=k\braket{x}{k}\\
+\int\mel{x}{K}{x'}\braket{x'}{k}\,dx'=k\psi_k(x)\tag{1.10.31}\\
+-i\frac{d}{dx}\psi_k(x)=k\psi_k(x)
+\end{gather*}
+where by definition $\psi_k(x)=\braket{x}{k}$. This equation could have been written directly had we made the immediate substitution $K=-i\,d/dx$ in the $X$ basis. From now on we shall resort to this shortcut unless there are good reasons for not doing so.
+
+The solution to the above equation is simply
+\[\psi_k(x)=A\,e^{ikx}\tag{1.10.32}\]
+where $A$, the overall scale, is a free parameter, unspecified by the eigenvalue problem. So the eigenvalue problem of $K$ is fully solved: any real number $k$ is an eigenvalue, and the corresponding eigenfunction is given by $A\,e^{ikx}$. As usual, the freedom in scale will be used to normalize the solution. We choose $A$ to be $(1/2\pi)^{1/2}$ so that\ednote{The original prints $(1/2\pi)^{-1/2}$; compare the next formula.}
+\[\ket{k}\leftrightarrow\frac{1}{(2\pi)^{1/2}}e^{ikx}\]
+and
+\[\braket{k}{k'}=\int_{-\infty}^\infty\braket{k}{x}\braket{x}{k'}\,dx=\frac{1}{2\pi}\int_{-\infty}^\infty e^{-i(k-k')x}\,dx=\delta(k-k')\tag{1.10.33}\]
+(Since $\braket{k}{k}$ is infinite, no choice of $A$ can normalize $\ket{k}$ to unity. The delta function normalization is the natural one when the eigenvalue spectrum is continuous.)
+
+The attentive reader may have a question at this point.
+
+``Why was it assumed that the eigenvalue $k$ was real? It is clear that the function $A\,e^{ikx}$ with $k=k_1+ik_2$ also satisfies Eq.~(1.10.31).''
+
+The answer is, yes, there are eigenfunctions of $K$ with complex eigenvalues. If, however, our space includes such functions, $K$ must be classified a non-Hermitian operator. (The surface term no longer vanishes since $e^{ikx}$ blows up exponentially as $x$ tends to either $+\infty$ or $-\infty$, depending on the sign of the imaginary part $k_2$.) In restricting ourselves to real $k$ we have restricted ourselves to what we will call the \emph{physical Hilbert space}, which is of interest in quantum mechanics. This space is defined as the space of functions that can be either normalized to unity or to the Dirac delta function and plays a central role in quantum mechanics. (We use the qualifier ``physical'' to distinguish it from the Hilbert space as defined by mathematicians, which contain only \emph{proper vectors}, i.e., vectors normalizable to unity. The role of the \emph{improper vectors} in quantum theory will be clear later.)
+
+% Source PDF 87
+\origpage{68}%
+We will assume that the theorem proved for finite dimensions, namely, that the eigenfunctions of a Hermitian operator form a complete basis, holds in the Hilbert\fn{Hereafter we will omit the qualifier ``physical.''} space. (The trouble with infinite-dimensional spaces is that even if you have an infinite number of orthonormal eigenvectors, you can never be sure you have them all, since adding or subtracting a few still leaves you with an infinite number of them.)
+
+Since $K$ is a Hermitian operator, functions that were expanded in the $X$ basis with components $f(x)=\braket{x}{f}$ must also have an expansion in the $K$ basis. To find the components, we start with a ket $\ket{f}$, and do the following:
+\[f(k)=\braket{k}{f}=\int_{-\infty}^\infty\braket{k}{x}\braket{x}{f}\,dx=\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^\infty e^{-ikx}f(x)\,dx\tag{1.10.34}\]
+The passage back to the $X$ basis is done as follows:\ednote{The first bracket under the integral is printed $\braket{k}{k}$ in the original.}
+\[f(x)=\braket{x}{f}=\int_{-\infty}^\infty\braket{x}{k}\braket{k}{f}\,dk=\frac{1}{(2\pi)^{1/2}}\int_{-\infty}^\infty e^{ikx}f(k)\,dk\tag{1.10.35}\]
+Thus the familiar Fourier transform is just the passage from one complete basis $\ket{x}$ to another, $\ket{k}$. Either basis may be used to expand functions that belong to the Hilbert space.
+
+The matrix elements of $K$ are trivial in the $K$ basis:
+\[\mel{k}{K}{k'}=k'\braket{k}{k'}=k'\delta(k-k')\tag{1.10.36}\]
+
+Now, we know where the $K$ basis came from: it was generated by the Hermitian operator $K$. Which operator is responsible for the orthonormal $X$ basis? Let us call it the operator $X$. The kets $\ket{x}$ are its eigenvectors with eigenvalue $x$:
+\[X\ket{x}=x\ket{x}\tag{1.10.37}\]
+Its matrix elements in the $X$ basis are
+\[\mel{x'}{X}{x}=x\delta(x'-x)\tag{1.10.38}\]
+To find its action on functions, let us begin with
+\[X\ket{f}=\ket{\tilde f}\]
+and follow the routine:
+\begin{gather*}
+\mel{x}{X}{f}=\int\mel{x}{X}{x'}\braket{x'}{f}\,dx'=xf(x)=\braket{x}{\tilde f}=\tilde f(x)\\
+\therefore\quad\tilde f(x)=xf(x)
+\end{gather*}
+% Source PDF 88
+\origpage{69}%
+Thus the effect of $X$ is to multiply $f(x)$ by $x$. As in the case of the $K$ operator, one generally suppresses the integral over the common index since it is rendered trivial by the delta function. We can summarize the action of $X$ in Hilbert space as
+\[X\ket{f(x)}=\ket{xf(x)}\tag{1.10.39}\]
+where as usual $\ket{xf(x)}$ is the ket corresponding to the function $xf(x)$.
+
+There is a nice reciprocity between the $X$ and $K$ operators which manifests itself if we compute the matrix elements of $X$ in the $K$ basis:\fn{In the last step we have used the fact that $\delta(k'-k)=\delta(k-k')$.}
+\begin{align*}
+\mel{k}{X}{k'}&=\frac{1}{2\pi}\int_{-\infty}^\infty e^{-ikx}\,x\,e^{ik'x}\,dx\\
+&=+i\frac{d}{dk}\left(\frac{1}{2\pi}\int_{-\infty}^\infty e^{i(k'-k)x}\,dx\right)=i\delta'(k-k')
+\end{align*}
+Thus if $\ket{g(k)}$ is a ket whose image in the $k$ basis is $g(k)$, then
+\[X\ket{g(k)}=\left|\frac{i\,dg(k)}{dk}\right\rangle\tag{1.10.40}\]
+In summary then, in the $X$ basis, $X$ acts as $x$ and $K$ as $-i\,d/dx$ [on the functions $f(x)$], while in the $K$ basis, $K$ acts like $k$ and $X$ like $i\,d/dk$ [on $f(k)$]. Operators with such an interrelationship are said to be \emph{conjugate} to each other.
+
+The conjugate operators $X$ and $K$ do not commute. Their commutator may be calculated as follows. Let us operate $X$ and $K$ in both possible orders on some ket $\ket{f}$ and follow the action in the $X$ basis:
+\begin{align*}
+X\ket{f}&\to xf(x)\\
+K\ket{f}&\to-i\frac{df(x)}{dx}
+\end{align*}
+So
+\begin{align*}
+XK\ket{f}&\to-ix\frac{df(x)}{dx}\\
+KX\ket{f}&\to-i\frac{d}{dx}xf(x)
+\end{align*}
+Therefore
+\[[X,K]\ket{f}\to-ix\frac{df}{dx}+ix\frac{df}{dx}+if=if\to iI\ket{f}\]
+% Source PDF 89
+\origpage{70}%
+Since $\ket{f}$ is an arbitrary ket, we now have the desired result:
+\[[X,K]=iI\tag{1.10.41}\]
+
+This brings us to the end of our discussion on Hilbert space, except for a final example. Although there are many other operators one can study in this space, we restricted ourselves to $X$ and $K$ since almost all the operators we will need for quantum mechanics are functions of $X$ and $P=\hbar K$, where $\hbar$ is a constant to be defined later.
+
+\example{1.10.1: A Normal Mode Problem in Hilbert Space} Consider a string of length $L$ clamped at its two ends $x=0$ and $L$. The displacement $\psi(x,t)$ obeys the differential equation
+\[\frac{\partial^2\psi}{\partial t^2}=\frac{\partial^2\psi}{\partial x^2}\tag{1.10.42}\]
+Given that at $t=0$ the displacement is $\psi(x,0)$ and the velocity $\dot\psi(x,0)=0$, we wish to determine the time evolution of the string.
+
+But for the change in dimensionality, the problem is identical to that of the two coupled masses encountered at the end of Section 1.8 [see Eq.~(1.8.26)]. It is recommended that you go over that example once to refresh your memory before proceeding further.
+
+We first identify $\psi(x,t)$ as components of a vector $\ket{\psi(t)}$ in a Hilbert space, the elements of which are in correspondence with possible displacements $\psi$, i.e., functions that are continuous in the interval $0\le x\le L$ and vanish at the end points. You may verify that these functions do form a vector space.
+
+The analog of the operator $\Omega$ in Eq.~(1.8.26) is the operator $\partial^2/\partial x^2$. We recognize this to be minus the square of the operator $K\leftrightarrow-i\partial/\partial x$. Since $K$ acts on a space in which $\psi(0)=\psi(L)=0$, it is Hermitian, and so is $K^2$. Equation (1.10.42) has the abstract counterpart
+\[\ket{\ddot\psi(t)}=-K^2\ket{\psi(t)}\tag{1.10.43}\]
+We solve the initial-value problem by following the algorithm developed in Example 1.8.6:
+
+Step (1). Solve the eigenvalue problem of $-K^2$.
+
+Step (2). Construct the propagator $U(t)$ in terms of the eigenvectors and eigenvalues.
+
+Step (3).
+\[\ket{\psi(t)}=U(t)\ket{\psi(0)}\tag{1.10.44}\]
+
+% Source PDF 90
+\origpage{71}%
+The equation to solve is
+\[K^2\ket{\psi}=k^2\ket{\psi}\tag{1.10.45}\]
+In the $X$ basis, this becomes
+\[-\frac{d^2}{dx^2}\psi_k(x)=k^2\psi_k(x)\tag{1.10.46}\]
+the general solution to which is
+\[\psi_k(x)=A\cos kx+B\sin kx\tag{1.10.47}\]
+where $A$ and $B$ are arbitrary. However, not all these solutions lie in the Hilbert space we are considering. We want only those that vanish at $x=0$ and $x=L$. At $x=0$ we find
+\[\psi_k(0)=0=A\tag{1.10.48a}\]
+while at $x=L$ we find
+\[0=B\sin kL\tag{1.10.48b}\]
+If we do not want a trivial solution ($A=B=0$) we must demand
+\[\sin kL=0,\quad kL=m\pi,\qquad m=1, 2, 3,\ldots\tag{1.10.49}\]
+We do not consider negative $m$ since it doesn't lead to any further LI solutions $[\sin(-x)=-\sin x]$. The allowed eigenvectors thus form a discrete set labeled by an integer $m$:
+\[\psi_m(x)=\left(\frac2L\right)^{1/2}\sin\left(\frac{m\pi x}{L}\right)\tag{1.10.50}\]
+where we have chosen $B=(2/L)^{1/2}$ so that\ednote{The upper limits of the integrals in (1.10.51) and (1.10.57) are printed $\lambda$ in the original.}
+\[\int_0^L\psi_m(x)\psi_{m'}(x)\,dx=\delta_{mm'}\tag{1.10.51}\]
+Let us associate with each solution labeled by the integer $m$ an abstract ket $\ket{m}$:
+\[\ket{m}\xrightarrow[X\text{ basis}]{}(2/L)^{1/2}\sin\left(\frac{m\pi x}{L}\right)\tag{1.10.52}\]
+% Source PDF 91
+\origpage{72}%
+If we project $\ket{\psi(t)}$ on the $\ket{m}$ basis, in which $K$ is diagonal with eigenvalues $(m\pi/L)^2$, the components $\braket{m}{\psi(t)}$ will obey the decoupled equations
+\[\frac{d^2}{dt^2}\braket{m}{\psi(t)}=-\left(\frac{m^2\pi^2}{L^2}\right)\braket{m}{\psi(t)},\qquad m=1, 2,\ldots\tag{1.10.53}\]
+in analogy with Eq.~(1.8.33). These equations may be readily solved (subject to the condition of vanishing initial velocities) as
+\[\braket{m}{\psi(t)}=\braket{m}{\psi(0)}\cos\left(\frac{m\pi t}{L}\right)\tag{1.10.54}\]
+Consequently
+\begin{align*}
+\ket{\psi(t)}&=\sum_{m=1}^\infty\ket{m}\braket{m}{\psi(t)}\\
+&=\sum_{m=1}^\infty\ket{m}\braket{m}{\psi(0)}\cos\omega_mt,\qquad\omega_m=\frac{m\pi}{L}\tag{1.10.55}
+\end{align*}
+or
+\[U(t)=\sum_{m=1}^\infty\ket{m}\bra{m}\cos\omega_mt,\qquad\omega_m=\frac{m\pi}{L}\tag{1.10.56}\]
+The propagator equation
+\[\ket{\psi(t)}=U(t)\ket{\psi(0)}\]
+becomes in the $\ket{x}$ basis
+\begin{align*}
+\braket{x}{\psi(t)}&=\psi(x,t)\\
+&=\mel{x}{U(t)}{\psi(0)}\\
+&=\int_0^L\mel{x}{U(t)}{x'}\braket{x'}{\psi(0)}\,dx'\tag{1.10.57}
+\end{align*}
+It follows from Eq.~(1.10.56) that
+\begin{align*}
+\mel{x}{U(t)}{x'}&=\sum_m\braket{x}{m}\braket{m}{x'}\cos\omega_mt\\
+&=\sum_m\left(\frac2L\right)\sin\left(\frac{m\pi x}{L}\right)\sin\left(\frac{m\pi x'}{L}\right)\cos\omega_mt\tag{1.10.58}
+\end{align*}
+% Source PDF 92
+\origpage{73}%
+Thus, given any $\psi(x',0)$, we can get $\psi(x,t)$ by performing the integral in Eq.~(1.10.57), using $\mel{x}{U(t)}{x'}$ from Eq.~(1.10.58). If the propagator language seems too abstract, we can begin with Eq.~(1.10.55). Dotting both sides with $\bra{x}$, we get
+\begin{align*}
+\psi(x,t)&=\sum_{m=1}^\infty\braket{x}{m}\braket{m}{\psi(0)}\cos\omega_mt\\
+&=\sum_{m=1}^\infty\left(\frac2L\right)^{1/2}\sin\left(\frac{m\pi x}{L}\right)\cos\omega_mt\braket{m}{\psi(0)}\tag{1.10.59}
+\end{align*}
+Given $\ket{\psi(0)}$, one must then compute
+\[\braket{m}{\psi(0)}=\left(\frac2L\right)^{1/2}\int_0^L\sin\left(\frac{m\pi x}{L}\right)\psi(x,0)\,dx\]
+Usually we will find that the coefficients $\braket{m}{\psi(0)}$ fall rapidly with $m$ so that a few leading terms may suffice to get a good approximation.\exdone
+
+\exercise{1.10.4} A string is displaced as follows at $t=0$:
+\begin{align*}
+\psi(x,0)&=\frac{2xh}{L},&&0\le x\le\frac L2\\
+&=\frac{2h}{L}(L-x),&&\frac L2\le x\le L
+\end{align*}
+Show that
+\[\psi(x,t)=\sum_{m=1}^\infty\sin\left(\frac{m\pi x}{L}\right)\cos\omega_mt\cdot\left(\frac{8h}{\pi^2m^2}\right)\sin\left(\frac{\pi m}{2}\right)\]

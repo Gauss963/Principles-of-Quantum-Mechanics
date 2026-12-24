@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[thin] (-.3,0)--(5.2,0) (0,-.3)--(0,3.4);
+\draw[construction] (0,2.6) node[left,black] {$x_f$}--(4.5,2.6);
+\draw[construction] (4.05,2.6)--(4.05,0) node[below,black] {$t$};
+\draw[construction] (4.5,2.6)--(4.5,0) node[below right=1pt and -4pt,black] {$t+\Delta t$};
+\draw[profile,domain=0:4.05,samples=60] plot (\x,{2.6*(\x/4.05)^2.2});
+\draw[load arrow,-,domain=0:4.5,samples=60] plot (\x,{2.6*(\x/4.5)^2.2});
+\node at (2.55,1.45) {$x_{\cl}(t)$};
+\draw[FieldTeal,thin,<->] (4.05,2.6)--(4.05,2.06);
+\node[FieldTeal] at (3.3,2.25) {$\eta(t_f)$};
+\end{tikzpicture}
