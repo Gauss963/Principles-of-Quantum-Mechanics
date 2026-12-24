@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[->] (-.6,0)--(6.2,0) node[below] {$r$}; \draw (0,-2.1)--(0,2.6);
+\draw[load arrow,-,dash pattern=on 6pt off 2pt on 1pt off 2pt] plot[domain=.86:5.8,samples=60] (\x,{1.9/(\x*\x)-.03});
+\node at (1.25,2.4) {$V_c$};
+\draw[profile] plot[domain=.655:1.75,samples=60] (\x,{1.9/(\x*\x)-1.9})--(1.75,.62) plot[domain=1.75:5.8,samples=60] (\x,{1.9/(\x*\x)+.03});
+\node at (.36,1.6) {$V_{\text{eff}}$};
+\draw[construction] (0,.62) node[left,black] {$V_{\max}$}--(1.75,.62);
+\draw[direction,-] (.905,.42)--(1.75,.42) (2.2,.42)--(5.4,.42) node[right,black] {$E_0$};
+\draw[construction] (0,-1.9) node[left,black] {$-V_0$}--(1.75,-1.9)--(1.75,0); \node[right] at (1.8,-1.8) {$V(r)$};
+\end{tikzpicture}

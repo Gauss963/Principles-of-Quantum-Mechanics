@@ -1,0 +1,90 @@
+% Source PDF 684
+\chapter*{Answers to Selected Exercises}
+\addcontentsline{toc}{chapter}{Answers to Selected Exercises}
+\markboth{Answers to Selected Exercises}{Answers to Selected Exercises}
+\origpage{665}%
+\begingroup
+% \ans{exercise}{part}: hanging entry; \anspart{part}: a further part of the same exercise
+\newcommand{\answers}[1]{\section*{Chapter #1}}
+\newcommand{\ans}[2]{\par\medskip\noindent\hangindent=5.4em\hangafter=1\makebox[3.6em][l]{#1.}\makebox[1.8em][l]{#2}\ignorespaces}
+\newcommand{\anspart}[1]{\par\smallskip\noindent\hangindent=5.4em\hangafter=1\hspace*{3.6em}\makebox[1.8em][l]{#1}\ignorespaces}
+\newcommand{\anscont}{\par\smallskip\noindent\hangindent=5.4em\hangafter=0 }
+
+\answers{1}
+\ans{1.8.1}{(1)} $\ket{\omega=1}\to\begin{bmatrix}1\\0\\0\end{bmatrix},\qquad\ket{\omega=2}\to\dfrac1{(30)^{1/2}}\begin{bmatrix}-5\\-2\\1\end{bmatrix},\qquad\ket{\omega=4}\to\dfrac1{(10)^{1/2}}\begin{bmatrix}1\\0\\3\end{bmatrix}$
+\anspart{(2)} No, no.
+\ans{1.8.2}{(1)} Yes
+\anspart{(2)} $\ket{\omega=0}\to\begin{bmatrix}0\\1\\0\end{bmatrix},\qquad\ket{\omega=1}\to\dfrac1{2^{1/2}}\begin{bmatrix}1\\0\\1\end{bmatrix},\qquad\ket{\omega=-1}\to\dfrac1{2^{1/2}}\begin{bmatrix}-1\\0\\1\end{bmatrix}$
+\ans{1.8.10}{} $\omega=0,0,2$; $\lambda=2,3,-1$.
+
+\answers{4}
+\ans{4.2.1}{(1)} $1,0,-1$
+\anspart{(2)} $\langle L_x\rangle=0$, $\langle L_x^2\rangle=1/2$, $\Delta L_x=1/2^{1/2}$
+\anspart{(3)} $\ket{L_x=1}\to\begin{bmatrix}1/2\\1/2^{1/2}\\1/2\end{bmatrix},\qquad\ket{L_x=0}\to\begin{bmatrix}-1/2^{1/2}\\0\\1/2^{1/2}\end{bmatrix},$
+\anscont $\ket{L_x=-1}\to\begin{bmatrix}1/2\\-1/2^{1/2}\\1/2\end{bmatrix}$
+
+% Source PDF 685
+\origpage{666}%
+\anspart{(4)} $P(L_x=1)=1/4,\qquad P(L_x=0)=1/2,\qquad P(L_x=-1)=1/4$
+\anspart{(5)} $\ket\psi\to\dfrac1{(1/4+1/2)^{1/2}}\begin{bmatrix}1/2\\0\\1/2^{1/2}\end{bmatrix}=$ projection of $\ket\psi$ on the $L_z^2=1$ eigenspace. $P(L_z^2=1)=3/4$. If $L_z$ is measured $P(L_z=1)=1/3$, $P(L_z=-1)=2/3$. Yes, the state changes.
+\anspart{(6)} No. To see this right away note that if $\delta_1=\delta_2=\delta_3=0$, $\ket\psi=\ket{L_x=1}$ and if $\delta_1=\delta_3=0$ and $\delta_2=\pi$, $\ket\psi=\ket{L_x=-1}$. [See answer to part (3).] The vectors $\ket\psi$ and $e^{i\theta}\ket\psi$ are physically equivalent only in the sense that they generate the same probability distribution for any observable. This does not mean that when the vector $\ket\psi$ appears as a part of a linear combination it can be multiplied by an arbitrary phase factor. In our example one can only say, for instance, that\ednote{The label of the last ket in the next equation is printed $L_z=-i$ in the original.}
+\anscont $\begin{aligned}\ket\psi'&=e^{-i\delta_1}\ket\psi\\&=\frac12\ket{L_z=1}+\frac{e^{i(\delta_2-\delta_1)}}{2^{1/2}}\ket{L_z=0}+\frac{e^{i(\delta_3-\delta_1)}}2\ket{L_z=-1}\end{aligned}$
+\anscont is physically equivalent to $\ket\psi$. Although $\ket\psi'$ has different coefficients from $\ket\psi$ in the linear expansion, it has the same ``direction'' as $\ket\psi$. In summary, then, the relative phases $\delta_2-\delta_1$ and $\delta_3-\delta_1$ are physically relevant but the overall phase is not, as you will have seen in the calculation of $P(L_x=0)$.
+
+\answers{5}
+\ans{5.4.2}{(a)} $R=(maV_0)^2/(\hbar^4k^2+m^2a^2V_0^2)$; $T=1-R$
+\anspart{(b)} $T=(\cosh^22\kappa a+\alpha^2\sinh^22\kappa a)^{-1}$ where $i\kappa$ is the complex wave number for $|x|\le a$ and $\alpha=(V_0-2E)/[4E(V_0-E)]^{1/2}$.
+
+\answers{7}
+\ans{7.4.2}{} $0$, $0$, $(n+1/2)\hbar/m\omega$, $(n+1/2)m\omega\hbar$, $(n+1/2)\hbar$. Note that the recipe $m\omega\to(m\omega)^{-1}$ is at work here.
+\ans{7.4.5}{(1)} $(1/2^{1/2})(\ket0e^{-i\omega t/2}+\ket1e^{-3i\omega t/2})$
+\anspart{(2)} $\langle X(t)\rangle=(\hbar/2m\omega)^{1/2}\cos\omega t$, $\langle P(t)\rangle=-(m\omega\hbar/2)^{1/2}\sin\omega t$
+\anspart{(3)} $\langle\dot X(t)\rangle=(i\hbar)^{-1}\langle[X,H]\rangle=\langle P(t)\rangle/m$, $\langle\dot P(t)\rangle=-m\omega^2\langle X(t)\rangle$. By eliminating $\langle\dot P\rangle$ we can get an equation for $\langle X(t)\rangle$ and vice versa and solve it using the initial values $\langle X(0)\rangle$ and $\langle P(0)\rangle$, e.g., $\langle X(t)\rangle=\langle X(0)\rangle\cos\omega t+[\langle P(0)\rangle/m\omega]\sin\omega t$.\ednote{The coefficient of $\sin\omega t$ is printed $\langle P(0)\rangle/m$ in the original. The first equation of motion requires $\langle P(0)\rangle/m\omega$.}
+
+% Source PDF 686
+\origpage{667}%
+\answers{10}
+\ans{10.3.2}{} $3^{-1/2}[\ket{334}+\ket{343}+\ket{433}]$
+
+\answers{12}
+\ans{12.6.1}{} $E=-\hbar^2/2\mu a_0^2,\qquad V=-\hbar^2/\mu a_0r$
+
+\answers{13}
+\ans{13.3.1}{} Roughly 200 MeV.
+\ans{13.3.2}{} Roughly 1 \AA.
+
+\answers{14}
+\ans{14.3.5}{} $M=\left(\dfrac{\alpha+\delta}2\right)I+\left(\dfrac{\beta+\gamma}2\right)\sigma_x+i\left(\dfrac{\beta-\gamma}2\right)\sigma_y+\left(\dfrac{\alpha-\delta}2\right)\sigma_z$\ednote{The denominator of the $\sigma_y$ term is printed $s$ in the original.}
+\ans{14.3.7}{(1)} $2^{1/4}(\cos\pi/8+i(\sin\pi/8)\sigma_x)$.
+\anspart{(2)} $2/3I-1/3\sigma_x$.
+\anspart{(3)} $\sigma_x$
+\ans{14.4.4}{} Roughly $2\times10^{-9}$ second.
+\ans{14.4.6}{} $(e\hbar/2mc)\tanh(e\hbar B/2mckT)\vect k$
+\ans{14.5.2}{(1)} Roughly one part in a million.
+\anspart{(2)} $10^{10}$ G.
+\ans{14.5.3}{} $1/2$, $1/4$, $0$.
+\ans{14.5.4}{} $\left(\dfrac{1+\cos\theta}2\right)^2$
+
+\answers{15}
+\ans{15.2.2}{(1)} $\begin{aligned}[t]
+&\braket{1\;1,\,1/2(-1/2)}{3/2\;1/2}=(1/3)^{1/2}\\
+&\braket{1\;0,\,1/2\;1/2}{3/2\;1/2}=(2/3)^{1/2}\\
+&\braket{1\;1,\,1/2(-1/2)}{1/2\;1/2}=(2/3)^{1/2}\\
+&\braket{1\;0,\,1/2\;1/2}{1/2\;1/2}=-(1/3)^{1/2}\end{aligned}$
+% Source PDF 687
+\origpage{668}%
+\anspart{(2)} $\begin{aligned}[t]
+&\ket{jm}=\ket{2,1}=2^{-1/2}\ket{m_1=1,m_2=0}+2^{-1/2}\ket{m_1=0,m_2=1}\\
+&\ket{2,0}=6^{-1/2}\ket{1,-1}+(\tfrac23)^{1/2}\ket{0,0}+(\tfrac16)^{1/2}\ket{-1,1}\\
+&\ket{1,1}=2^{-1/2}\ket{1,0}-2^{-1/2}\ket{0,1}\\
+&\ket{1,0}=2^{-1/2}\ket{1,-1}-2^{-1/2}\ket{-1,1}\\
+&\ket{0,0}=3^{-1/2}\ket{1,-1}-3^{-1/2}\ket{0,0}+3^{-1/2}\ket{-1,1}\end{aligned}$
+\anscont The others are either zero, obvious, or follow from Eq.~(15.2.11).
+\ans{15.2.6}{} $\Pj_+=\dfrac{(2\vect L\cdot\vect S)/\hbar^2+l+1}{2l+1},\qquad\Pj_-=\dfrac{l-(2\vect L\cdot\vect S)/\hbar^2}{2l+1}$
+
+\answers{16}
+\ans{16.1.2}{} $E(a_0)=10E_0/\pi^2$
+\ans{16.1.3}{} $-ma_0^2V_0^2/\pi\hbar^2$
+\ans{16.1.4}{} $E(a_0)=\tfrac12\hbar\omega(\tfrac{12}{11})^{1/2}$
+\ans{16.2.1}{} Roughly $1.5\times10^{17}$ seconds or $10^{10}$ years.
+\par\endgroup

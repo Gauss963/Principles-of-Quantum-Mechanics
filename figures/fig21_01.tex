@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[->] (-2.6,0)--(3,0) node[right] {$x$};
+\draw[->] (0,-1.5)--(0,2) node[above] {$z$};
+\draw[->] (-1.05,-1.35)--(1.05,1.35) node[above right] {$y$};
+\draw[profile,very thick] (0,0) ellipse (2.1 and .8);
+\draw[profile,very thick,->] (285:2.1 and .8) arc[start angle=285,end angle=305,x radius=2.1,y radius=.8];
+\node at (1.45,-1.0) {$B_2$};
+\draw[direction] (-1.1,1.25)--(-1.1,2) node[midway,right] {$B_1$};
+\draw[load arrow] (0,-1.95)--(0,-1.4) node[midway,left] {$I$};
+\end{tikzpicture}

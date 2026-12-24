@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\fill (0,0) circle (1.6pt) node[below=2pt] {Source};
+\foreach \a/\b in {1.15/1.75,-.95/.95,-1.75/-1.15}{\fill[section hatch] (2.6,\a) rectangle (2.78,\b); \draw (2.6,\a) rectangle (2.78,\b);}
+\draw[profile] (0,0)--(2.69,1.05); \draw[profile] (0,0)--(2.69,-1.05);
+\draw[profile,postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Latex}}}] (2.69,1.05)--(6.9,0) node[midway,above=2pt,black] {$P_1$};
+\draw[profile,postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Latex}}}] (2.69,-1.05)--(6.9,0) node[midway,below=2pt,black] {$P_2$};
+\draw (6.9,-1.7)--(6.9,1.7) node[right] {Screen}; \node[right] at (6.9,0) {$\vect r$};
+\fill[section hatch] (3.6,0) circle (.28); \draw (3.6,0) circle (.28);
+\draw[direction] (4.02,0) arc[start angle=0,end angle=355,radius=.42];
+\draw[direction] (4.18,0) arc[start angle=0,end angle=355,radius=.58];
+\node at (4.45,.25) {$\vect A$};
+\node[font=\scriptsize,fill=white,inner sep=.6pt] at (3.6,0) {$B\ne0$};
+\end{tikzpicture}

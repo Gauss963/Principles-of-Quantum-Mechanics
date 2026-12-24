@@ -1,6 +1,6 @@
 # Principles-of-Quantum-Mechanics
 
-R. Shankar, *Principles of Quantum Mechanics* (2nd ed.) 的 LaTeX 重排版，目前包含書前內容與第 1–10 章。
+R. Shankar, *Principles of Quantum Mechanics* (2nd ed.) 的 LaTeX 重排版，包含全書：書前內容、第 1–21 章、附錄、習題解答、常數表與索引。
 
 編譯：`latexmk -xelatex main.tex`
 

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[direction] (0,0)--(0,2.2) node[right,black] {$z$};
+\draw[direction] (0,0)--(3.2,0) node[right,black] {$y$};
+\draw[direction] (0,0)--(-2.9,-1.45) node[below left=-2pt,black] {$x$};
+\draw[load arrow,-,decorate,decoration={snake,amplitude=1.3mm,segment length=4.2mm}] (-.1,-.12)--(-1.75,-1.6);
+\node[right] at (-1.6,-1.55) {incident wave};
+\draw[profile] (0,0)--(2.0,1.95) (0,0)--(2.4,1.5);
+\draw (1.55,1.51) arc[start angle=44,end angle=32,radius=2.16]; \node at (1.98,1.53) {$d\Omega$};
+\draw[profile] (2.75,2.05) ellipse[x radius=.2,y radius=.33,rotate=-35] node[right=8pt,black] {detector};
+\draw[angle arc,<->] (0,.75) arc[start angle=90,end angle=38,radius=.75]; \node at (.32,.95) {$\theta$};
+\fill (0,0) circle (2.4pt) node[below right] {atom};
+\end{tikzpicture}

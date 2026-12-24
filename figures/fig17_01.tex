@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\coordinate (O) at (0,0);
+\draw[direction] (O)--(0,2.2) node[above,black] {$\ket{3^0}$};
+\draw[load arrow] (O)--(-.62,1.95) node[above left=-1pt,black] {$\ket3$};
+\draw[construction,solid] (-1.75,.05) arc[start angle=175,end angle=-75,x radius=1.95,y radius=1] ;
+\draw[direction] (O)--(1.95,0) node[above right=-1pt,black] {$\ket{\bar2^0}$};
+\draw[load arrow] (O)--(1.95,-.45) node[right,black] {$\ket2$};
+\draw[construction] (1.95,0)--(1.95,-.45);
+\draw[->,profile] (O)--(1.25,-.75) node[below right=-2pt,black] {$\ket{2^0}$};
+\draw[->,profile] (O)--(-1.75,-.75) node[below left=-2pt,black] {$\ket{1^0}$};
+\draw[direction] (O)--(-.72,-1) node[left=1pt,black] {$\ket{\bar1^0}$};
+\draw[load arrow] (O)--(-.72,-1.6) node[below,black] {$\ket1$};
+\draw[construction] (-.72,-1)--(-.72,-1.6);
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[->] (-3.2,0)--(4.0,0) node[right] {$z$}; \draw (-3.2,-1.85)--(3.6,2.081);
+\draw[profile] plot[smooth,tension=.6] coordinates {(-3.2,.1)(-2.2,.11)(-1.0,.24)(.2,.52)(1.5,1.03)(3.55,2.18)};
+\draw[profile,->] (-2.35,.105)--(-2.1,.113); \draw[profile,->] (2.3,1.47)--(2.55,1.615);
+\draw[load arrow,-] plot[smooth,tension=.6] coordinates {(3.7,-.1)(2.2,-.11)(1.0,-.24)(-.2,-.52)(-1.5,-1.03)(-3.15,-1.95)};
+\draw[load arrow] (2.5,-.105)--(2.25,-.11); \draw[load arrow] (-2.3,-1.47)--(-2.55,-1.615);
+\fill (0,0) circle (1.8pt) (.2,.52) circle (1.8pt) (-.2,-.52) circle (1.8pt);
+\draw[direction] (0,0)--(.2,.52); \draw[direction] (0,0)--(-.2,-.52);
+\draw[->] (-.33,-.47)--(.07,.57); \node at (-.22,.3) {$\vect r$};
+\node[right] at (.18,.38) {$\vect r_1$}; \node[right] at (-.12,-.42) {$\vect r_2$};
+\draw[angle arc] (.75,0) arc[start angle=0,end angle=30,radius=.75]; \node at (.95,.24) {$\theta$};
+\node[above] at (-2.7,.1) {Projectile}; \node[below] at (3.1,-.1) {Target};
+\draw[->] (3.1,.1)--(3.1,.55) node[left] {$y$}; \draw[->] (3.1,.1)--(3.4,.42) node[right] {$x$};
+\end{tikzpicture}

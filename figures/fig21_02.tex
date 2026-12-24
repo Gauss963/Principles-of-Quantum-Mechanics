@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small,x=1.15cm,y=1.15cm]
+\draw (-2,-.12) rectangle (2,2.5); \draw (-2,0)--(2,0); \draw (0,-.12)--(0,2.5);
+\begin{scope}\clip (-2,-.12) rectangle (2,2.5);
+\draw[profile] plot[domain=-1.65:1.65,samples=121] (\x,{(\x*\x-1)*(\x*\x-1)});\end{scope}
+\foreach \x in {-1,1} \draw (\x,.05)--(\x,-.05) node[below=4pt] {\scriptsize$\x$};
+\foreach \y in {.5,1,1.5,2} \draw (.05,\y)--(-.05,\y) node[left=-1pt] {\scriptsize$\y$};
+\node[right] at (.02,2.3) {$V(x)$}; \node[above] at (1.8,0) {$x$};
+\node at (0,-.85) {Potential $V(x)$ for real time};
+\begin{scope}[xshift=5.7cm,yshift=2.75cm]
+\draw (-2,.12) rectangle (2,-2.5); \draw (-2,0)--(2,0); \draw (0,.12)--(0,-2.5);
+\begin{scope}\clip (-2,.12) rectangle (2,-2.5);
+\draw[load arrow,-] plot[domain=-1.65:1.65,samples=121] (\x,{-(\x*\x-1)*(\x*\x-1)});\end{scope}
+\foreach \x in {-1,1} \draw (\x,-.05)--(\x,.05) node[above=4pt] {\scriptsize$\x$};
+\foreach \y in {-.5,-1,-1.5,-2} \draw (.05,\y)--(-.05,\y) node[left=-1pt] {\scriptsize$\y$};
+\node[right] at (.02,-2.25) {$V(x)$}; \node[below] at (1.8,0) {$x$};
+\node at (0,-3.22) {Potential $V(x)$ in imaginary time};
+\end{scope}
+\end{tikzpicture}

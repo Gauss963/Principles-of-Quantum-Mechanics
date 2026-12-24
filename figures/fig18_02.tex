@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[direction] (-.4,.06)--(6.6,-.35) node[right,black] {$\vect k$};
+\foreach \s/\c in {1/{load arrow},-1/{direction}}{
+ \draw[\c,-] plot[domain=0:6,samples=90] ({\x+.3*\s*sin(90*\x)},{-.055*\x+\s*sin(90*\x)*(\s>0?1:.75)});
+ \foreach \x in {.35,.7,1,1.3,1.65,2.35,2.7,3,3.3,3.65,4.35,4.7,5,5.3,5.65}
+  \draw[\c,thin,-{Latex[length=1.6mm]}] (\x,{-.055*\x})--({\x+.3*\s*sin(90*\x)},{-.055*\x+\s*sin(90*\x)*(\s>0?1:.75)});}
+\node[above] at (1.35,.98) {$\vect E$}; \node[below] at (.6,-.85) {$\vect B$};
+\end{tikzpicture}

@@ -1,0 +1,188 @@
+% Source PDF 674
+\appendix
+\chapter*{Appendix}
+\addcontentsline{toc}{chapter}{Appendix}
+\markboth{Appendix}{Appendix}
+\setcounter{chapter}{1}\setcounter{section}{0}
+\origpage{655}%
+
+\section{Matrix Inversion}
+
+This brief section is included only to help you understand Eq.~(1.8.5) in the main text and is by no means comprehensive.
+
+Consider the inversion of a $3\times3$ matrix
+\[M=\begin{bmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{bmatrix}\tag{A.1.1}\]
+The elements of $M$ have been named in this way rather than as $M_{ij}$, for in the following discussion we will treat the rows as components of the vectors $\vect A$, $\vect B$, and $\vect C$, i.e., in the notation of vector analysis (which we will follow in this section),
+\[\vect A=a_1\vect i+a_2\vect j+a_3\vect k\text{ and so on}\]
+Consider next a triplet of vectors
+\[\begin{aligned}
+\vect A_R&=\vect B\times\vect C\\
+\vect B_R&=\vect C\times\vect A\\
+\vect C_R&=\vect A\times\vect B
+\end{aligned}\tag{A.1.2}\]
+% Source PDF 675
+\origpage{656}%
+which are said to be \emph{reciprocal} to $\vect A$, $\vect B$, and $\vect C$. In general,
+\[\vect A\cdot\vect A_R\ne0,\qquad\vect A\cdot\vect B_R=\vect A\cdot\vect C_R=0\qquad\text{and cyclic permutations}\tag{A.1.3}\]
+If we construct now a matrix $\bar M$ (called the \emph{cofactor} transpose of $M$) whose \emph{columns} are the reciprocal vectors,
+\[\bar M=\begin{bmatrix}(a_R)_1&(b_R)_1&(c_R)_1\\(a_R)_2&(b_R)_2&(c_R)_2\\(a_R)_3&(b_R)_3&(c_R)_3\end{bmatrix}\]
+then
+\[M\cdot\bar M=\begin{bmatrix}\vect A\cdot\vect A_R&\vect A\cdot\vect B_R&\vect A\cdot\vect C_R\\\vect B\cdot\vect A_R&\vect B\cdot\vect B_R&\vect B\cdot\vect C_R\\\vect C\cdot\vect A_R&\vect C\cdot\vect B_R&\vect C\cdot\vect C_R\end{bmatrix}=\begin{bmatrix}\vect A\cdot\vect A_R&0&0\\0&\vect B\cdot\vect B_R&0\\0&0&\vect C\cdot\vect C_R\end{bmatrix}\tag{A.1.4}\]
+Now all three diagonal elements are equal:
+\begin{align*}
+\vect A\cdot\vect A_R&=\vect A\cdot(\vect B\times\vect C)=\vect B\cdot(\vect C\times\vect A)=\vect B\cdot\vect B_R=\vect C\cdot(\vect A\times\vect B)=\vect C\cdot\vect C_R\\
+&=\det M\tag{A.1.5}
+\end{align*}
+where the last equality follows from the fact that the cross product may be written as a determinant:
+\[\vect B\times\vect C=\begin{vmatrix}\vect i&\vect j&\vect k\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}\tag{A.1.6}\]
+(We shall follow the convention of using two vertical lines to denote a determinant.)
+
+Hence the inverse of the matrix $M$ is given by
+\[M^{-1}=\frac{\bar M}{\det M}\tag{A.1.7}\]
+
+When does $\det M$ vanish? If one of the vectors, say $\vect C$, is a linear combination of the other two; for if
+\[\vect C=\alpha\vect A+\beta\vect B\]
+then
+\[\vect A\cdot(\vect B\times\vect C)=\vect A\cdot(\vect B\times\alpha\vect A)+\vect A\cdot(\vect B\times\beta\vect B)=\vect B\cdot(\alpha\vect A\times\vect A)=0\]
+% Source PDF 676
+\origpage{657}%
+Thus the determinant vanishes if the rows of the matrix are not linearly independent (LI) and vice versa. If the matrix is used to represent three simultaneous equations, it means not all three equations are independent. The method can be generalized for inverting $n\times n$ matrices, with real or complex elements. One defines a cross product of $n-1$ vectors as
+\[\vect A_1\times\vect A_2\times\cdots\vect A_{n-1}=\begin{vmatrix}\vect i&\vect j&\vect k&\cdots&\\(a_1)_1&(a_1)_2&&\cdots&\\&&&\vdots&\\(a_{n-1})_1&(a_{n-1})_2&&\cdots&(a_{n-1})_n\end{vmatrix}\tag{A.1.8}\]
+The resulting vector is orthogonal to the ones in the product, changes sign when we interchange any two of the adjacent ones, and so on, just like its three-dimensional counterpart. If we have a matrix $M$, whose $n$ rows may be identified with $n$ vectors, $\vect A_1,\vect A_2,\ldots,\vect A_n$, then the cofactor transpose has as its columns the reciprocal vectors $\vect A_{1R},\ldots,\vect A_{nR}$, where
+\[\vect A_{jR}=\vect A_{j+1}\times\vect A_{j+2}\times\cdots\vect A_n\times\vect A_1\times\cdots\vect A_{j-1}\tag{A.1.9}\]
+
+One tricky point: the cross product is defined to be orthogonal to the vectors in the product with respect to an inner product
+\[\vect A\cdot\vect B=\sum A_iB_i\]
+and \emph{not}
+\[\vect A\cdot\vect B=\sum A_i^*B_i\]
+even when the components of $\vect A$ are complex. There is no contradiction here, for the vectors $\vect A_1,\ldots,\vect A_n$ are fictitious objects that enter a mnemonic and not the elements of the space $\Vs^n(C)$ on which the operator acts.
+
+\exercise{A.1.1} Using the method described above, show that
+\[\begin{bmatrix}2&1&3\\0&1&2\\-1&1&1\end{bmatrix}^{-1}=\begin{bmatrix}1&-2&1\\2&-5&4\\-1&3&-2\end{bmatrix}\]
+and
+\[\begin{bmatrix}2&1&3\\4&1&2\\0&-1&2\end{bmatrix}^{-1}=\frac1{12}\begin{bmatrix}-4&5&1\\8&-4&-8\\4&-2&2\end{bmatrix}\]
+\exend
+
+% Source PDF 677
+\origpage{658}%
+\theorem{A.1.1} If $\Omega\ket V=\ket0$ implies $\ket V=\ket0$ then $\Omega^{-1}$ exists.
+
+\proofhead Let $\ket{V_1},\ldots,\ket{V_n}$ be a LI basis in $\Vs^n$. Then another LI basis is generated by the action of $\Omega$, i.e., $\Omega\ket{V_1},\ldots,\Omega\ket{V_n}$ is also a LI basis. To see this, let us assume the contrary, that there exists a relation of the form
+\[\sum_i\alpha_i\Omega\ket{V_i}=0\]
+with not all $\alpha_i=0$. Upon pulling out $\Omega$, because it is linear, we get
+\[\Omega\left(\sum_i\alpha_i\ket{V_i}\right)=0\]
+which, when combined with the assumed property of $\Omega$, implies that
+\[\sum_i\alpha_i\ket{V_i}=\ket0\]
+with not all $\alpha_i=0$, which is not true. So we can conclude that every vector $\ket{V'}$ in $\Vs^n$ may be written as a \emph{unique} linear combination in the new basis generated by $\Omega$ as
+\[\ket{V'}=\sum_i\alpha_i\Omega\ket{V_i}\]
+In terms of $\ket V=\sum\alpha_i\ket{V_i}$, we see that \emph{every} $\ket{V'}$ in $\Vs^n$ may be written as
+\[\ket{V'}=\Omega\ket V\]
+where $\ket V$ is \emph{unique}. In other words, we can think of \emph{every} $\ket{V'}$ in $\Vs^n$ as arising from a \emph{unique} source $\ket V$ in $\Vs^n$ under the action of $\Omega$. Define an operator $\Lambda$ whose action on any vector $\ket{V'}$ in $\Vs^n$ is to take it back to its unique source $\ket V$. (If the source of $\ket{V'}$ were not unique---say, because there are two vectors $\ket{V_1}$ and $\ket{V_2}$ that are mapped into $\ket{V'}$ by $\Omega$---then we could not define $\Lambda$, for acting on $\ket{V'}$, it would not know whether to give $\ket{V_1}$ or $\ket{V_2}$.) The action of $\Lambda$ is then
+\[\Lambda\ket{V'}=\ket V,\quad\text{where }\ket{V'}=\Omega\ket V\]
+We may identify $\Lambda$ as the inverse of $\Omega$,
+\[\Lambda=\Omega^{-1}\quad\text{or}\quad\Lambda\Omega=I\]
+since for any $\ket{V'}$ in $\Vs^n$
+\[\Lambda\ket{V'}=\Lambda\Omega\ket V=\ket V\tag*{Q.E.D.}\]
+
+% Source PDF 678
+\origpage{659}%
+\section{Gaussian Integrals}
+
+We discuss here all the Gaussian integrals that we will need. Consider
+\[I_0(\alpha)=\int_{-\infty}^\infty e^{-\alpha x^2}\,dx,\qquad\alpha>0\tag{A.2.1}\]
+This integral cannot be evaluated by conventional methods. The trick is to consider
+\[I_0^2(\alpha)=\int_{-\infty}^\infty e^{-\alpha x^2}\,dx\int_{-\infty}^\infty e^{-\alpha y^2}\,dy=\int_{-\infty}^\infty\int_{-\infty}^\infty e^{-\alpha(x^2+y^2)}\,dx\,dy\]
+Switching to polar coordinates in the $x$--$y$ plane,
+\begin{align*}
+I_0^2(\alpha)&=\int_0^\infty\int_0^{2\pi}e^{-\alpha\rho^2}\rho\,d\rho\,d\phi\\
+&=\pi/\alpha
+\end{align*}
+Therefore
+\[I_0(\alpha)=(\pi/\alpha)^{1/2}\tag{A.2.2}\]
+By differentiating with respect to $\alpha$ we can get all the integrals of the form
+\[I_{2n}(\alpha)=\int_{-\infty}^\infty x^{2n}e^{-\alpha x^2}\,dx\]
+For example,
+\begin{align*}
+I_2(\alpha)&=\int_{-\infty}^\infty x^2e^{-\alpha x^2}\,dx=-\pd{}\alpha\int_{-\infty}^\infty e^{-\alpha x^2}\,dx\\
+&=-\pd{}\alpha I_0(\alpha)=\frac1{2\alpha}\left(\frac\pi\alpha\right)^{1/2}\tag{A.2.3}
+\end{align*}
+The integrals $I_{2n+1}(\alpha)$ vanish because these are integrals of odd functions over an even interval $-\infty$ to $+\infty$. Equations (A.2.2) and (A.2.3) are valid even if $\alpha$ is purely imaginary.
+
+Consider next
+\[I_0(\alpha,\beta)=\int_{-\infty}^\infty e^{-\alpha x^2+\beta x}\,dx\tag{A.2.4}\]
+% Source PDF 679
+\origpage{660}%
+By completing the square on the exponent, we get
+\[I_0(\alpha,\beta)=e^{\beta^2/4\alpha}\int_{-\infty}^\infty e^{-\alpha(x-\beta/2\alpha)^2}\,dx=e^{\beta^2/4\alpha}\left(\frac\pi\alpha\right)^{1/2}\tag{A.2.5}\]
+These results are valid even if $\alpha$ and $\beta$ are complex, provided $\Real\alpha>0$. Finally, by applying to both sides of the equation
+\[\int_0^\infty e^{-\alpha r}\,dr=\frac1\alpha\]
+the operator $(-d/d\alpha)^n$, we obtain
+\[\int_0^\infty r^ne^{-\alpha r}\,dr=\frac{n!}{\alpha^{n+1}}\]
+Consider this integral with $\alpha=1$ and $n$ replaced by $z-1$, where $z$ is an arbitrary complex number. This defines the \emph{gamma function} $\Gamma(z)$
+\[\Gamma(z)=\int_0^\infty r^{z-1}e^{-r}\,dr\]
+For real, positive and integral $z$,
+\[\Gamma(z)=(z-1)!\]
+
+\section{Complex Numbers}
+
+A complex variable $z$ can be written in terms of two real variables $x$ and $y$, and $i=(-1)^{1/2}$, as
+\[z=x+iy\tag{A.3.1}\]
+Its \emph{complex conjugate} $z^*$ is defined to be
+\[z^*=x-iy\tag{A.3.2}\]
+One may invert these two equations to express the \emph{real and imaginary parts}, $x$ and $y$, as
+\[x=\tfrac12(z+z^*),\qquad y=(z-z^*)/2i\tag{A.3.3}\]
+% Source PDF 680
+\origpage{661}%
+The \emph{modulus squared} of $z$, defined to be $zz^*$, equals
+\[zz^*\equiv|z|^2=(x+iy)(x-iy)=x^2+y^2\tag{A.3.4}\]
+You may verify that $z=z'$ implies that $x=x'$ and $y=y'$ by considering the modulus of $z-z'$.
+
+From the power-series expansions
+\begin{align*}
+\sin x&=x-x^3/3!+x^5/5!-\cdots\\
+\cos x&=1-x^2/2!+x^4/4!-\cdots
+\end{align*}
+one can deduce that
+\[e^{ix}=\cos x+i\sin x\tag{A.3.5}\]
+It is clear that $e^{ix}$ has unit modulus ($x$ is real).
+
+The expression $z=x+iy$ gives $z$ in \emph{Cartesian form}. The \emph{polar form} is
+\begin{align*}
+z=x+iy&=(x^2+y^2)^{1/2}\left[\frac x{(x^2+y^2)^{1/2}}+i\frac y{(x^2+y^2)^{1/2}}\right]\\
+&=\rho(\cos\theta+i\sin\theta)\\
+&=\rho e^{i\theta}
+\end{align*}
+where
+\[\rho=(x^2+y^2)^{1/2}\quad\text{and}\quad\theta=\tan^{-1}(y/x)\tag{A.3.6}\]
+Clearly
+\[|z|=\rho\tag{A.3.7}\]
+Each complex number $z=x+iy$ may be visualized as a point $(x,y)$ in the $x$--$y$ plane. This plane is also called the \emph{complex $z$ plane}.
+
+\section{The \texorpdfstring{$i\varepsilon$}{i epsilon} Prescription}
+
+We will now derive and interpret the formula
+\[\frac1{x\mp i\varepsilon}=\mathscr P\frac1x\pm i\pi\delta(x)\tag{A.4.1}\]
+% Source PDF 681
+\origpage{662}%
+where $\varepsilon\to0$ is a positive infinitesimally small quantity. Consider an integral of the form
+\[I=\lim_{\varepsilon\to0}\int_{-\infty}^\infty\frac{f(x)\,dx}{x-i\varepsilon}.\tag{A.4.2}\]
+Viewing this as the integral on the real axis of the complex $z=x+iy$ plane, we see that the integrand has an explicit pole at $z=i\varepsilon$ in addition to any singularities $f$ might have. We assume $f$ has no singularities on or infinitesimally close to the real axis. As long as $\varepsilon$ is fixed, there is no problem with the integral. For example, if $f$ has some poles in the upper half-plane and vanishes fast enough to permit our closing the contour in the upper half-plane, the integral equals $2\pi i$ times the sum of the residues of the poles of $f$ and the pole at $z=i\varepsilon$. Likewise, if we change the sign of the $\varepsilon$ term, we simply drop the contribution from the explicit pole, which is now in the lower half-plane.
+
+What if $\varepsilon\to0$? Now the pole is going to ram (from above) into our contour which runs along the $x$-axis. So we prepare for this as follows. Since the only singularity near the real axis is the explicit pole at $z=i\varepsilon$, we make the following deformation of the contour without changing the value of $I$: the contour runs along the real axis from $-\infty$ to $-\varepsilon'$, ($\varepsilon'$ is another positive infinitesimal) goes around counterclockwise, below the origin in a semicircle of radius $\varepsilon'$, and resumes along the real axis from $x=\varepsilon'$ to $\infty$. The nice thing is that we can now set $\varepsilon=0$, which brings the pole to the origin. The three parts of the integration contour contribute as follows:
+\begin{align*}
+I&=\lim_{\varepsilon'\to0}\left[\int_{-\infty}^{-\varepsilon'}\frac{f(x)\,dx}x+\int_{\varepsilon'}^\infty\frac{f(x)\,dx}x+i\pi f(0)\right]\\
+&\equiv\mathscr P\int_{-\infty}^\infty\frac{f(x)\,dx}x+i\pi f(0).\tag{A.4.3}
+\end{align*}
+The sum of the two integrals in the limit $\varepsilon'\to0$ is defined as the \emph{principal value integral} denoted by the symbol $\mathscr P$. In the last term, which is restricted to the infinitesimal neighbourhood of the origin, we have set the argument of the smooth function $f$ to zero and done the integral of $dz/z$ counterclockwise around the \emph{semicircle} to get $i\pi$.
+
+Eq.~(A.4.1) is a compact way to say all this. It is understood that Eq.~(A.4.1) is to be used inside an integral only and that inside an integral the factor $1/(x-i\varepsilon)$ leads to two terms: the first, $\mathscr P(1/x)$, leads to the principal value integral, and the second, $i\pi\delta(x)$, leads to $i\pi f(0)$.
+
+It is clear that if we reverse the sign of the $\varepsilon$ term, we change the sign of the delta function since the semicircle now goes around the pole in the clockwise direction. The principal part is not sensitive to this change of direction and is unaffected.
+
+It is clear that if we replace $x$ by $x-a$ the pole moves from the origin to $x=a$ and $f(0)$ gets replaced by $f(a)$ so that we may write
+\[\frac1{(x-a)\mp i\varepsilon}=\mathscr P\frac1{(x-a)}\pm i\pi\delta(x-a)\tag{A.4.4}\]
+It is clear that the limits on $x$ need not be $\pm\infty$ for the formula to work.
+
+% Source PDF 682
+\origpage{663}%
+Finally, note that according to Eq.~(A.4.4) the difference between the integrals with two signs of $\varepsilon$ is just $2\pi if(a)$. This too agrees with the present analysis in terms of the integral $I$ in Eq.~(A.4.2) since in the difference of the two integrals the contribution along the real axis cancels due to opposite directions of travel except for the part near the pole where the difference of the two semicircles (one going above and one going below the pole) is a circle around the pole.

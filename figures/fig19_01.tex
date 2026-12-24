@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw (0,0) ellipse[x radius=1.15,y radius=1.75];
+\foreach \y/\l in {1.4/{-.25,.25},1.05/{-.75,-.25,.25,.65},.7/{-.75,-.25},.35/{-.75,-.25,.7},-.35/{-.75,-.25,.25,.65},-.7/{-.75,-.25,.25,.65},-1.05/{-.75,-.25,.25,.65},-1.4/{-.25,.25}}
+ \foreach \x in \l \draw[direction,thin,-{Latex[length=1.5mm]}] (\x-.13,\y)--(\x+.13,\y);
+\draw[->] (0,0)--(0,1.75); \node[fill=white,inner sep=.8pt,font=\scriptsize] at (.02,1.23) {$\rho_{\max}$};
+\draw[load arrow] (0,0)--(.33,.68); \node[font=\scriptsize] at (.42,.3) {$\langle\bm\rho\rangle$};
+\draw[profile] plot[smooth] coordinates {(0,.62)(.15,.66)(.33,.82)(.51,.66)(.68,.62)};
+\fill (0,0) circle (1.3pt);
+\draw[->] (0,0)--(5.4,0) node[right] {$z$}; \node[below] at (1.45,0) {$\vect k_0$};
+\draw (2.1,.09)--(2.1,-.09); \draw[<->,thin] (2.1,0)--(2.1,.42) node[above,font=\scriptsize] {$r_0$};
+\draw[section hatch] plot[smooth cycle] coordinates {(2.6,.28)(2.8,.24)(2.98,.26)(2.96,-.02)(2.99,-.3)(2.78,-.34)(2.68,-.18)(2.7,.05)(2.58,.14)};
+\draw plot[smooth cycle] coordinates {(2.6,.28)(2.8,.24)(2.98,.26)(2.96,-.02)(2.99,-.3)(2.78,-.34)(2.68,-.18)(2.7,.05)(2.58,.14)};
+\draw[profile] (2.85,.1)--(4.75,2.35) (2.85,.1)--(5.0,2.12);
+\draw[line width=1.8pt] (4.75,2.35)--(5.0,2.12); \node[right] at (5.02,2.3) {detector};
+\draw[thin] (3.85,1.28) -- (4.0,1.16); \node at (3.62,1.45) {$d\Omega$};
+\draw[angle arc,->] (3.95,0) arc[start angle=0,end angle=46,radius=1.1]; \node at (4.05,.55) {$\theta$};
+\end{tikzpicture}

@@ -1,5 +1,5 @@
 % R. Shankar, PRINCIPLES OF QUANTUM MECHANICS (Second edition)
-% LaTeX transcription of the front matter and Chapters 1-10.
+% LaTeX transcription of the complete book (front matter, Chapters 1-21, appendix, answers, index).
 % Compile with: latexmk -xelatex main.tex   (or: tectonic main.tex)
 \documentclass[11pt,a4paper,twoside,openany]{book}
 
@@ -138,7 +138,7 @@
   \renewcommand{\thefootnote}{\ensuremath{\ast}}%
   \footnote[0]{\emph{Transcription note.} #1}%
   \endgroup}
-% The index retains the folios of the scanned edition (unused until the index is transcribed).
+% The index retains the folios of the scanned edition.
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\Real}{Re}
@@ -185,7 +185,7 @@
   {\large PLENUM PRESS $\bullet$ NEW YORK AND LONDON\par}
   \vspace{0.5cm}
   {\small \copyright 1994, 1980 Plenum Press, New York. ISBN 0-306-44790-8.\par}
-  {\small This \LaTeX{} transcription was prepared for readability; the text follows the second edition and covers Chapters 1--10.\par}
+  {\small This \LaTeX{} transcription was prepared for readability; the text follows the second edition.\par}
 \end{titlepage}
 
 \thispagestyle{empty}
@@ -217,5 +217,16 @@ To\\[1ex]\textbf{My Parents}\\[1ex]and to\\[1ex]\textbf{Uma, Umesh, Ajeet, Meera
 \input{chapter14}
 \input{chapter15}
 \input{chapter16}
+\input{chapter17}
+\input{chapter18}
+\input{chapter19}
+\input{chapter20}
+\input{chapter21}
+
+% ================= Back matter =================
+\input{appendix}
+\input{answers}
+\input{constants}
+\input{index}
 
 \end{document}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw[->] (-.5,-.05)--(-.5,.4) node[midway,right] {$E$};
+\draw (0,0)--(4.4,0) node[right] {$0$};
+\foreach \y in {.5,.57,.64,.71,.78} \draw[profile] (.5,\y)--(3.7,\y);
+\foreach \y in {-.5,-.57,-.64,-.71,-.78} \draw[load arrow,-] (.5,\y)--(3.7,\y);
+\node[right] at (3.75,.5) {$m$}; \node[right] at (3.75,-.5) {$-m$};
+\end{tikzpicture}

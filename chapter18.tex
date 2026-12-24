@@ -1,0 +1,1037 @@
+% Source PDF 492
+\chapter{Time-Dependent Perturbation Theory}
+\origpage{473}%
+
+\section{The Problem}
+
+Except for the problem of magnetic resonance, we have avoided studying phenomena governed by a time-dependent Hamiltonian. Whereas in the time-independent case the problem of solving the equation
+\[i\hbar\ket{\dot\psi}=H\ket\psi\tag{18.1.1}\]
+reduced to solving the eigenvalue problem of $H$, in the time-dependent case a frontal attack on the full time-dependent Schr\"odinger equation becomes inevitable.
+
+In this chapter we consider the perturbative solution to a class of phenomena described by
+\[H(t)=H^0+H^1(t)\tag{18.1.2}\]
+where $H^0$ is a time-independent piece whose eigenvalue problem has been solved and $H^1$ is a small time-dependent perturbation. For instance, $H^0$ could be the hydrogen atom Hamiltonian and $H^1$ the addition due to a weak external electromagnetic field. Whereas in the time-independent case one is interested in the eigenvectors and eigenvalues of $H$, the typical question one asks here is the following. If at $t=0$ the system is in the eigenstate $\ket{i^0}$ of $H^0$, what is the amplitude for it to be in the eigenstate $\ket{f^0}$ $(f\ne i)$ at a later time $t$? Our goal is to set up a scheme in which the answer may be computed in a perturbation series in powers of $H^1$. To zeroth order, the answer to the question raised is clearly zero, for the only effect of $H^0$ is to multiply $\ket{i^0}$ by a phase factor $\exp(-iE_i^0t/\hbar)$, which does not alter its orthogonality to $\ket{f^0}$. But as soon as we let $H^1$ enter the picture, i.e., work to nonzero order, the eigenstates of $H^0$ cease to be stationary and $\ket{i^0}$ can evolve into a state with a projection along $\ket{f^0}$.
+
+% Source PDF 493
+\origpage{474}%
+The next section begins with a simple derivation of the first-order transition amplitude for the process $i\to f$ and is followed by several applications and discussions of special types of perturbations (sudden, adiabatic, periodic, etc.). In Section 3 the expressions for the transition amplitude to any order are derived, following a scheme more abstract than the one used in Section 2. Sections 4 and 5 are concerned with electromagnetic interactions. Section 4 contains a brief summary of relevant concepts from classical electrodynamics, followed by a general discussion of several fine points of the electromagnetic interaction at the classical and quantum levels. It therefore has little to do with perturbation theory. However, it paves the way for the last section, in which first-order perturbation theory is applied to the study of the interaction of atoms with the electromagnetic field. Two illustrative problems are considered, one in which the field is treated classically and the other in which it is treated quantum mechanically.
+
+\section{First-Order Perturbation Theory}
+
+Our problem is to solve Eq.~(18.1.1) to first order in $H^1$. Since the eigenkets $\ket{n^0}$ of $H^0$ form a complete basis, we can always expand
+\[\ket{\psi(t)}=\sum_nc_n(t)\ket{n^0}\tag{18.2.1}\]
+To find $c_n(t)$ given $c_n(0)$ is equivalent to finding $\ket{\psi(t)}$ given $\ket{\psi(0)}$. Now $c_n(t)$ changes with time because of $H^0$ and $H^1$. Had $H^1$ been absent, we would know
+\[c_n(t)=c_n(0)e^{-iE_n^0t/\hbar}\tag{18.2.2}\]
+Let us use this information and write
+\[\ket{\psi(t)}=\sum_nd_n(t)e^{-iE_n^0t/\hbar}\ket{n^0}\tag{18.2.3}\]
+If $d_n$ changes with time, it is because of $H^1$. So we expect that the time evolution of $d_n$ can be written in a nice power series in $H^1$. The equation of motion for $d_f(t)$ is found by operating both sides of Eq.~(18.2.3) with $(i\hbar\partial/\partial t-H^0-H^1)$ to get
+\[0=\sum_n[i\hbar\dot d_n-H^1(t)d_n]e^{-iE_n^0t/\hbar}\ket{n^0}\tag{18.2.4}\]
+and then dotting with $\bra{f^0}\exp(iE_f^0t/\hbar)$:
+\[i\hbar\dot d_f=\sum_n\mel{f^0}{H^1(t)}{n^0}e^{i\omega_{fn}t}d_n(t)\tag{18.2.5a}\]
+% Source PDF 494
+\origpage{475}%
+where
+\[\omega_{fn}=\frac{E_f^0-E_n^0}\hbar\tag{18.2.5b}\]
+Notice that $H^0$ has been eliminated in Eq.~(18.2.5), which is exact and fully equivalent to Eq.~(18.1.1). Let us now consider the case where at $t=0$, the system is in the state $\ket{i^0}$, i.e.,
+\[d_n(0)=\delta_{ni}\tag{18.2.6}\]
+and ask what $d_f(t)$ is. To \emph{zeroth order}, we ignore the right-hand side of Eq.~(18.2.5) completely, because of the explicit $H^1$, and get
+\[\dot d_f=0\tag{18.2.7}\]
+in accordance with our expectations. To \emph{first order}, we use the zeroth-order $d_n$ in the right-hand side because $H^1$ is itself of first order. This gives us the first-order equation
+\[\dot d_f(t)=\frac{-i}\hbar\mel{f^0}{H^1(t)}{i^0}e^{i\omega_{fi}t}\tag{18.2.8}\]
+the solution to which, with the right initial conditions, is
+\[d_f(t)=\delta_{fi}-\frac i\hbar\int_0^t\mel{f^0}{H^1(t')}{i^0}e^{i\omega_{fi}t'}\,dt'\tag{18.2.9}\]
+Since we now know $d$ to first order, we can feed it into the right-hand side of Eq.~(18.2.5) to get an equation for $d$ that is good to second order. Although we can keep going to any desired order in this manner, we stop with the first, since a more compact scheme for calculating transition amplitudes to any desired order will be set up in the next section. At this point we merely note that the first-order calculation is reliable if $|d_f(t)|\ll1$ $(f\ne i)$. If this condition is violated, our calculation becomes internally inconsistent, for we can no longer approximate $d_n(t)$ by $\delta_{ni}$ in the right-hand side of Eq.~(18.2.5).
+
+Let us apply our first-order result to a simple problem. Consider a one-dimensional harmonic oscillator in the ground state $\ket0$\fn{We shall denote the $n$th unperturbed state by $\ket n$ and not $\ket{n^0}$ in this discussion.} of the unperturbed Hamiltonian at $t=-\infty$. Let a perturbation
+\[H^1(t)=-e\mathcal EXe^{-t^2/\tau^2}\tag{18.2.10}\]
+% Source PDF 495
+\origpage{476}%
+be applied between $t=-\infty$ and $+\infty$. What is the probability that the oscillator is in the state $\ket n$ at $t=\infty$? According to Eq.~(18.2.9), for $n\ne0$,
+\[d_n(\infty)=\frac{-i}\hbar\int_{-\infty}^\infty(-e\mathcal E)\mel nX0e^{-t^2/\tau^2}e^{in\omega t}\,dt\tag{18.2.11}\]
+Since
+\[X=\left(\frac\hbar{2m\omega}\right)^{1/2}(a+a^\dagger)\]
+only $d_1(\infty)\ne0$. We find that it is (using $a^\dagger\ket0=\ket1$)\ednote{In both lines of (18.2.12) a script $\Ham$ is printed in place of $\mathcal E$ in the original.}
+\begin{align*}
+d_1(\infty)&=\frac{ie\mathcal E}\hbar\left(\frac\hbar{2m\omega}\right)^{1/2}\int_{-\infty}^\infty e^{-t^2/\tau^2}e^{i\omega t}\,dt\\
+&=\frac{ie\mathcal E}\hbar\left(\frac\hbar{2m\omega}\right)^{1/2}\cdot(\pi\tau^2)^{1/2}e^{-\omega^2\tau^2/4}\tag{18.2.12}
+\end{align*}
+Thus the probability of the transition $0\to1$ is\fn{Since $d_n(t)$ and $c_n(t)$ differ only by a phase factor, $P(n)=|c_n|^2=|d_n|^2$.}
+\[P_{0\to1}=|d_1|^2=\frac{e^2\mathcal E^2\pi\tau^2}{2m\omega\hbar}e^{-\omega^2\tau^2/2}\tag{18.2.13}\]
+This result will be used shortly.
+
+\exercise{18.2.1} Show that if $H^1(t)=-e\mathcal EX/[1+(t/\tau)^2]$, then, to first order,
+\[P_{0\to1}=\frac{e^2\mathcal E^2\pi^2\tau^2}{2m\omega\hbar}e^{-2\omega\tau}\]
+\exend
+
+\exercise{18.2.2*} A hydrogen atom is in the ground state at $t=-\infty$. An electric field $\vect E(t)=(\vect k\mathcal E)e^{-t^2/\tau^2}$ is applied until $t=\infty$. Show that the probability that the atom ends up in any of the $n=2$ states is, to first order,
+\[P(n=2)=\left(\frac{e\mathcal E}\hbar\right)^2\left(\frac{2^{15}a_0^2}{3^{10}}\right)\pi\tau^2e^{-\omega^2\tau^2/2}\]
+where $\omega=(E_{2lm}-E_{100})/\hbar$. Does the answer depend on whether or not we incorporate spin in the picture?
+\exend
+
+We now turn our attention to different types of perturbations.
+
+% Source PDF 496
+\origpage{477}%
+\subhead{The Sudden Perturbation}
+
+Consider a system whose Hamiltonian changes abruptly over a small time interval $\varepsilon$. What is the change in the state vector as $\varepsilon\to0$? We can find the answer without resorting to perturbation theory. Assuming that the change occurred around $t=0$, we get, upon integrating Schr\"odinger's equation between $t=-\varepsilon/2$ and $\varepsilon/2$,
+\begin{align*}
+\ket{\psi(\varepsilon/2)}-\ket{\psi(-\varepsilon/2)}&=\ket{\psi_{\text{after}}}-\ket{\psi_{\text{before}}}\\
+&=\frac{-i}\hbar\int_{-\varepsilon/2}^{\varepsilon/2}H(t)\ket{\psi(t)}\,dt\tag{18.2.14}
+\end{align*}
+Since the integrand on the right-hand side is finite, the integral is of order $\varepsilon$. In the limit $\varepsilon\to0$, we get
+\[\ket{\psi_{\text{after}}}=\ket{\psi_{\text{before}}}\tag{18.2.15}\]
+An instantaneous change in $H$ produces no instantaneous change in $\ket\psi$.\fn{We are assuming $H$ is finite in the integral $(-\varepsilon/2,\varepsilon/2)$. If it has a delta function spike, it can produce a change in $\ket\psi$, see Exercise 18.2.6.} Now the limit $\varepsilon\to0$ is unphysical. The utility of the above result lies in the fact that it is an excellent approximation if $H$ changes over a time that is very small compared to the natural time scale of the system. The latter may be estimated semiclassically; several examples follow in a moment. For the present, let us consider the case of an oscillator to which is applied the perturbation in Eq.~(18.2.10). It is clear that whatever be the time scale of this system, the change in the state vector must vanish as $\tau$, the width of the Gaussian pulse, vanishes. This means in particular that the system initially in the ground state must remain there after the pulse, i.e., the $0\to1$ transition probability must vanish. This being an exact result, we expect that if the transition probability is calculated perturbatively, it must vanish to any given order. (This is like saying that if an analytic function vanishes identically, then so does every term in its Taylor expansion.) Turning to the first-order probability for $0\to1$ in Eq.~(18.2.13), we see that indeed it vanishes as $\tau$ tends to zero.
+
+A more realistic problem, where $\varepsilon$ is fixed, involves a $1s$ electron bound to a nucleus of charge $Z$ which undergoes $\beta$ decay by emitting a \emph{relativistic} electron and changing its charge to $(Z+1)$. The time the emitted electron takes to get out of the $n=1$ shell is
+\[\tau\simeq a_0/Zc\tag{18.2.16}\]
+whereas the characteristic time for the $1s$ electron is
+\[T\simeq\frac{\text{size of state}}{\text{velocity of }e^-}\simeq\frac{a_0}Z\bigg/Z\alpha c=\frac{a_0}{Z^2\alpha c}\tag{18.2.17}\]
+so that
+\[\tau/T=Z\alpha\]
+% Source PDF 497
+\origpage{478}%
+For $Z$ small, we may apply the sudden approximation and conclude that the state of the atomic electron is the same just before and just after $\beta$ decay. Of course, this state is not an eigenstate of the charge $(Z+1)$ ion, but rather a superposition of such states (see Exercise 18.2.4).
+
+\exercise{18.2.3*} Consider a particle in the ground state of a box of length $L$. Argue on semiclassical grounds that the natural time period associated with it is $T\simeq mL^2/\hbar\pi$. If the box expands symmetrically to double its size in time $\tau\ll T$ what is the probability of catching the particle in the ground state of the new box? (See Exercise (5.2.1).)
+\exend
+
+\exercise{18.2.4*} In the $\beta$ decay $\mathrm H^3$ (two neutrons + one proton in the nucleus) $\to(\mathrm{He}^3)^+$ (two protons + one neutron in the nucleus), the emitted electron has a kinetic energy of 16 keV. Argue that the sudden approximation may be used to describe the response of an electron that is initially in the $1s$ state of $\mathrm H^3$. Show that the amplitude for it to be in the ground state of $(\mathrm{He}^3)^+$ is $16(2)^{1/2}/27$. What is the probability for it to be in the state
+\[\ket{n=16,l=3,m=0}\text{ of }(\mathrm{He}^3)^+?\]
+\exend
+
+\exercise{18.2.5} An oscillator is in the ground state of $H=H^0+H^1$, where the time-independent perturbation $H^1$ is the linear potential $(-fx)$. If at $t=0$, $H^1$ is abruptly turned off, show that the probability that the system is in the $n$th eigenstate of $H^0$ is given by the Poisson distribution
+\[P(n)=\frac{e^{-\lambda}\lambda^n}{n!},\quad\text{where}\quad\lambda=\frac{f^2}{2m\omega^3\hbar}\]
+Hint: Use the formula
+\[\exp[A+B]=\exp[A]\exp[B]\exp[-\tfrac12[A,B]]\]
+where $[A,B]$ is a $c$ number.
+\exend
+
+\exercise{18.2.6*} Consider a system subject to a perturbation $H^1(t)=H^1\delta(t)$. Show that if at $t=0^-$ the system is in the state $\ket{i^0}$, the amplitude to be in a state $\ket{f^0}$ at $t=0^+$ is, to first order,
+\[d_f=\frac{-i}\hbar\mel{f^0}{H^1}{i^0}\qquad(f\ne i)\]
+Notice that (1) the state of the system \emph{does} change instantaneously; (2) Even though the perturbation is ``infinite'' at $t=0$, we can still use first-order perturbation theory if the ``area under it'' is small enough.
+\exend
+
+\subhead{The Adiabatic Perturbation}
+
+We now turn to the other extreme and consider a system whose Hamiltonian $H(t)$ changes very slowly from $H(0)$ to $H(\tau)$ in a time $\tau$. If the system starts out at $t=0$ in an eigenstate $\ket{n(0)}$ of $H(0)$, where will it end at time $\tau$? The \emph{adiabatic theorem} asserts that if the rate of change of $H$ is slow enough, the system will end
+% Source PDF 498
+\origpage{479}%
+up in the corresponding eigenket $\ket{n(\tau)}$ of $H(\tau)$.\fn{This is again a result that is true to any given order in perturbation theory. We shall exploit this fact in a moment.} Rather than derive the theorem and the precise definition of ``slow enough'' we consider a few illustrative examples.
+
+Consider a particle in a box of length $L(0)$. If the box expands slowly to a length $L(\tau)$, the theorem tells us that a particle that was in the $n$th state of the box of length $L(0)$ will now be in the $n$th state of the box of length $L(\tau)$. But how slow is slow enough?
+
+There are two ways to estimate this. The first is a semiclassical method and goes as follows. The momentum of the particle is of the order (dropping factors of order unity like $\pi$, $n$, etc.)
+\[p\simeq\frac\hbar L\tag{18.2.18}\]
+and the time it takes to finish one full oscillation is of the order
+\[T\simeq\frac Lv=\frac{mL}p\simeq\frac{mL^2}\hbar\tag{18.2.19}\]
+We can say the expansion or contraction is slow if the fractional change in the length of the box per cycle is much smaller than unity:
+\[\frac{|\Delta L|_{\text{per cycle}}}L\simeq\frac{|dL/dt|mL^2/\hbar}L=\frac{mL}\hbar\left|\frac{dL}{dt}\right|\ll1\tag{18.2.20}\]
+This can also be written as
+\[\frac{v_{\text{walls}}}{v_{\text{particle}}}\ll1\tag{18.2.21}\]
+The second approach is less intuitive\fn{The logic behind this approach and its superiority over the intuitive one will become apparent shortly in an example where we recover the results of time-independent perturbation theory from the time-dependent one.} and it estimates $T$ as
+\[T\sim\frac1{\omega_{\min}}\tag{18.2.22}\]
+% Source PDF 499
+\origpage{480}%
+where $\omega_{\min}$ is the smallest of the transition frequencies between the initial state $i$ and any \emph{accessible} final state $f$;\fn{This is a state for which $\mel{f^0}{H^1}{i^0}\ne0$.} it is the smallest of
+\[\omega_{fi}=\frac{E_f^0-E_i^0}\hbar\tag{18.2.23}\]
+In the present case, since $E_n^0=(n^2\hbar^2\pi^2/2mL^2)$, energy differences are of the order $\hbar^2/mL^2$ and
+\[T\sim\frac1{\omega_{\min}}\simeq\frac{mL^2}\hbar\tag{18.2.24}\]
+which coincides with Eq.~(18.2.19). This is not surprising, for we can also write $T$ in Eq.~(18.2.19) as
+\[T\simeq\frac{mL^2}\hbar\simeq\frac1{E_i^0/\hbar}\sim\frac1{\omega_i}\tag{18.2.25}\]
+Thus $T$ in Eq.~(18.2.19) is $\sim\hbar/E_i^0$, while $T$ in Eq.~(18.2.24) is $\sim\hbar/|E_f^0-E_i^0|_{\min}$. Since the energy levels of a quantum system are all of the same order of magnitude (say a Rydberg or $\hbar\omega$), energies and energy differences are of the same order of magnitude and the two estimates for $T$ are equivalent, unless \emph{the levels are degenerate or nearly so}. In this case, it is $T\sim1/\omega_{\min}$ that is to be trusted, for it exposes the instability of a degenerate or nearly degenerate system. An explicit example that follows later will illustrate this.
+
+Let us consider one more example of the adiabatic theorem, an oscillator subject to the perturbation
+\[H^1(t)=-e\mathcal EXe^{-t^2/\tau^2}\tag{18.2.26}\]
+between $-\infty\le t\le\infty$. We expect that if $\tau$, which measures the time over which $H^1$ grows from 0 to its peak, tends to infinity, the change in the system will be adiabatic. Thus, if a system starts in the ground state of $H(-\infty)=H^0$ at $t=-\infty$, it will end up in the ground state of $H(\infty)=H(-\infty)=H^0$. Our first-order formula, Eq.~(18.2.13), for $P_{0\to1}$ conforms with this expectation and vanishes exponentially as $\omega\tau\to\infty$. Our formula also tells us what large $\tau$ means: it means
+\[\omega\tau\gg1,\qquad\tau\gg1/\omega\tag{18.2.27}\]
+This is what we would expect from the semiclassical estimate or the estimate $T\sim1/\omega_{\min}$ and the condition $\tau\gg T$.
+
+The adiabatic theorem suggests a way of recovering the results of time-independent perturbation theory from time-dependent theory. Consider a Hamiltonian $H(t)$
+% Source PDF 500
+\origpage{481}%
+which changes continuously from $H^0$ at $t=-\infty$ to $H^0+H^1$ at $t=0$:
+\[H(t)=H^0+e^{t/\tau}H^1,\qquad-\infty\le t\le0\tag{18.2.28}\]
+As $\tau$, the rise time of the exponential, goes to infinity, the adiabatic theorem assures us that an eigenstate $\ket{n^0}$ of $H^0$ at $t=-\infty$ will evolve into the eigenstate $\ket n$ of $H$ at $t=0$. If we calculate the state at $t=0$ to a \emph{given order} in \emph{time-dependent} theory and let $\tau\to\infty$, we should get the \emph{time-independent} formula for the state $\ket n$ \emph{to that order}. To first order, we know that the projection of the state at $t=0$ along $\ket{m^0}$ $(m\ne n)$ is
+\begin{align*}
+d_m(0)&=\frac{-i}\hbar\int_{-\infty}^0\mel{m^0}{H^1}{n^0}e^{t/\tau}e^{i\omega_{mn}t}\,dt\\
+&=\frac{(-i/\hbar)\mel{m^0}{H^1}{n^0}}{1/\tau+i\omega_{mn}}\tag{18.2.29}
+\end{align*}
+If we now let $\tau\to\infty$, we regain the familiar result
+\[\braket{m^0}n=\frac{\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}\tag{18.2.30}\]
+In practice, $\tau\to\infty$ is replaced by some large $\tau$. Equation (18.2.29) tells us what large $\tau$ means: it is defined by
+\[|1/\tau|\ll|\omega_{\min}|\]
+or
+\[\tau\gg1/\omega_{\min}\tag{18.2.31}\]
+Thus we see that $T\simeq1/\omega_{\min}$ is indeed the reliable measure of the natural time scale of the system. In particular, if the system is degenerate (or nearly so), $T\to\infty$ and it becomes impossible, in practice, to change the state of the system adiabatically.
+
+Let us wind up the discussion on the adiabatic approximation by observing its similarity to the WKB approximation. The former tells us that if the Hamiltonian changes \emph{in time} from $H^0$ to $H^0+H^1$, the eigenstate $\ket{n^0}$ evolves smoothly into its counterpart $\ket n$ in the limit $\tau/T\to\infty$, where $\tau$ is the duration over which the Hamiltonian changes and $T$ is the \emph{natural time scale} for the system. The latter tells us that if the potential changes \emph{in space} from $V^0$ to $V^1$, a plane wave of momentum $p^0=[2m(E-V^0)]^{1/2}$ evolves smoothly into a plane wave of momentum $p^1=[2m(E-V^1)]^{1/2}$ in the limit $L/\lambda\to\infty$, where $L$ is the \emph{length} over which $V$ changes and $\lambda=2\pi\hbar/p$ is \emph{natural length scale} for the system.
+
+We shall return to adiabatic evolutions in Chapter 21.
+
+% Source PDF 501
+\origpage{482}%
+\subhead{The Periodic Perturbation}
+
+Consider a system that is subject to a periodic perturbation, say an atom placed between the plates of a condenser connected to an alternating current (ac) source or in the way of a monochromatic light beam. While in reality these perturbations vary as sines and cosines, we consider here the case
+\[H^1(t)=H^1e^{-i\omega t}\tag{18.2.32}\]
+Which is easier to handle mathematically. The sines and cosines can be handled by expressing them in terms of exponentials.
+
+Let us say the system comes into contact with this perturbation at $t=0$. The amplitude for transition from $\ket{i^0}$ to $\ket{f^0}$ in time $t$ $(i\ne f)$ is
+\begin{align*}
+d_f(t)&=\left(\frac{-i}\hbar\right)\int_0^t\mel{f^0}{H^1}{i^0}e^{i(\omega_{fi}-\omega)t'}\,dt'\tag{18.2.33}\\
+&=\frac{-i}\hbar\mel{f^0}{H^1}{i^0}\frac{e^{i(\omega_{fi}-\omega)t}-1}{i(\omega_{fi}-\omega)}\tag{18.2.34}
+\end{align*}
+The probability for the transition $i\to f$ is
+\[P_{i\to f}=|d_f|^2=\frac1{\hbar^2}|\mel{f^0}{H^1}{i^0}|^2\left\{\frac{\sin[(\omega_{fi}-\omega)t/2]}{(\omega_{fi}-\omega)\frac12t}\right\}^2t^2\tag{18.2.35}\]
+Since the function $(\sin^2x)/x^2$ is peaked at the origin and has a width $\Delta x\simeq\pi$, we find that the system likes to go to states $f$ such that
+\[|(\omega_{fi}-\omega)t/2|\lesssim\pi\]
+or
+\[E_f^0t=(E_i^0t+\hbar\omega t)\pm2\hbar\pi\]
+or
+\[E_f^0-E_i^0=\hbar\omega\pm\frac{2\hbar\pi}t=\hbar\omega\left(1\pm\frac{2\pi}{\omega t}\right)\tag{18.2.36}\]
+For small $t$, the system shows no particular preference for the level with $E_f^0=E_i^0+\hbar\omega$. Only when $\omega t\gg2\pi$ does it begin to favor $E_f^0=E_i^0+\hbar\omega$. The reason is simple. You and I know the perturbation has a frequency $\omega$, say, because we set the dial on the ac source or tuned our laser to frequency $\omega$. But the system goes by what it knows, starting from the time it made contact with the perturbation. In the beginning, it will not even know it is dealing with a periodic perturbation; it must wait a few cycles to get the message. Thus it can become selective only after a few cycles, i.e., after $\omega t\gg2\pi$. What does it do meanwhile? It Fourier-analyzes the pulse
+% Source PDF 502
+\origpage{483}%
+into its frequency components and its transition amplitude to a state with $E_f^0=E_i^0+\hbar\omega_{fi}$ is proportional to the Fourier component at $\omega=\omega_{fi}$. The $t'$ integral in Eq.~(18.2.33) is precisely this Fourier transform.\fn{The inability of a system to assign a definite frequency to an external perturbation until many cycles have elapsed is a purely classical effect. The quantum mechanics comes in when we relate frequency to energy.}
+
+What happens if we wait a long time? To find out, we consider the case of a system exposed to the perturbation from $t=-T/2$ to $T/2$ and let $T\to\infty$. Equation (18.2.33) becomes
+\begin{align*}
+d_f&=\lim_{T\to\infty}\frac{-i}\hbar\int_{-T/2}^{T/2}H_{fi}^1e^{i(\omega_{fi}-\omega)t'}\,dt'\tag{18.2.37}\\
+&=\frac{-2\pi i}\hbar H_{fi}^1\delta(\omega_{fi}-\omega)\tag{18.2.38}
+\end{align*}
+and
+\[P_{i\to f}=\frac{4\pi^2}{\hbar^2}\cdot|H_{fi}^1|^2\delta(\omega_{fi}-\omega)\delta(\omega_{fi}-\omega)\tag{18.2.39}\]
+
+We handle the product of $\delta$ functions as follows:
+\[\delta\delta=\lim_{T\to\infty}\delta(\omega_{fi}-\omega)\frac1{2\pi}\int_{-T/2}^{T/2}e^{i(\omega_{fi}-\omega)t}\,dt\tag{18.2.40}\]
+Since the $\delta$ function in front of the integral vanishes unless $\omega_{fi}=\omega$, we may set $\omega_{fi}=\omega$ in the integral to obtain
+\[\delta\delta=\delta(\omega_{fi}-\omega)\lim_{T\to\infty}\frac T{2\pi}\tag{18.2.41}\]
+Feeding this into Eq.~(18.2.39) for $P_{i\to f}$, and dividing by $T$, we get the \emph{average transition rate}:
+\[R_{i\to f}=\frac{P_{i\to f}}T=\frac{2\pi}\hbar|\mel{f^0}{H^1}{i^0}|^2\delta(E_f^0-E_i^0-\hbar\omega)\tag{18.2.42}\]
+This is called \emph{Fermi's golden rule} and has numerous applications, some of which will be discussed later in this chapter and in the next chapter. You may be worried about the $\delta$ function in $R_{i\to f}$ and in particular whether first-order perturbation theory is to be trusted when the rate comes out infinite! As we will see, in all practical applications the $\delta$ function will get integrated over for one reason or another. The validity of the first-order formula will then depend only on the area under the $\delta$ function. (Recall Exercise 18.2.6.)
+
+% Source PDF 503
+\section{Higher Orders in Perturbation Theory}
+\origpage{484}%
+
+In\fn{This section may be skimmed through by a reader pressured for time. (This note is attached to the heading in the original.)} Section 18.2 we derived a formula for the transition amplitude from $\ket{i^0}$ to $\ket{f^0}$ to first order in perturbation theory. The procedure for going to higher orders was indicated but not pursued. We address that problem here, using a more abstract formalism, desirable for its compactness and the insight it gives us into the anatomy of the perturbation series.
+
+The basic idea behind the approach is the same as in Section 18.2: we want to isolate the time evolution generated by $H^1$, for $H^0$ by itself causes no transitions between its own eigenstates $\ket{i^0}$ and $\ket{f^0}$. To do this, we must get acquainted with other \emph{equivalent} descriptions of quantum dynamics besides the one we have used so far. The description we are familiar with is called the \emph{Schr\"odinger picture}. In this picture the state of the particle is described by a vector $\ket{\psi_S(t)}$. (We append a subscript $S$ to all quantities that appear in the Schr\"odinger picture to distinguish them from their counterparts in other pictures.) The physics is contained in the inner products $\braket{\omega_S}{\psi_S(t)}$ which give the probabilities
+\[P(\omega,t)=|\braket{\omega_S}{\psi_S(t)}|^2\tag{18.3.1}\]
+for obtaining the result $\omega$ when $\Omega$ is measured. Here $\ket{\omega_S}$ is the normalized eigenket of the operator $\Omega_S(X_S,P_S)$ with eigenvalue $\omega$. Since $X_S$ and $P_S$ are time independent so are $\Omega_S$ and $\ket{\omega_S}$. Thus the physics is contained in the dot product of the moving ket $\ket{\psi_S(t)}$ with the stationary kets $\ket{\omega_S}$.
+
+The time evolution of $\ket{\psi_S(t)}$ is given in general by
+\[i\hbar\frac d{dt}\ket{\psi_S(t)}=H_S\ket{\psi_S(t)}\tag{18.3.2a}\]
+and in our problem by
+\[i\hbar\frac d{dt}\ket{\psi_S(t)}=[H_S^0+H_S^1(t)]\ket{\psi_S(t)}\tag{18.3.2b}\]
+The expectation values change according to
+\[i\hbar\frac d{dt}\langle\Omega_S\rangle=\langle[\Omega_S,H_S]\rangle\tag{18.3.3}\]
+If we define a propagator $U_S(t,t_0)$ by
+\[\ket{\psi_S(t)}=U_S(t,t_0)\ket{\psi_S(t_0)}\tag{18.3.4}\]
+% Source PDF 504
+\origpage{485}%
+it follows from Eq.~(18.3.2) [because $\ket{\psi_S(t_0)}$ is arbitrary] that
+\[i\hbar\frac{dU_S}{dt}=H_SU_S\tag{18.3.5}\]
+Here are some formulas (true for all propagators $U$) that will be useful in what follows (recall Eq.~(4.3.16)):
+\[\begin{gathered}
+U^\dagger U=I\\
+U(t_3,t_2)U(t_2,t_1)=U(t_3,t_1)\\
+U(t_1,t_1)=I\\
+U^\dagger(t_1,t_2)=U(t_2,t_1)
+\end{gathered}\tag{18.3.6}\]
+
+\subhead{The Interaction Picture}
+
+Since $U_S(t,t_0)$ is a unitary operator, which is the generalization of the rotation operator to complex spaces, we may describe the time evolution of state vectors as ``rotations'' in Hilbert space.\fn{In this section we use the word ``rotation'' in this generalized sense, and not in the sense of a spatial rotation.} The rotation is generated by $U_S(t,t_0)$ or equivalently, by $H_S(t)=H_S^0+H_S^1(t)$. Imagine for a moment that $H_S^1$ is absent. Then the rotation will be generated by $U_S^0(t)$, which obeys
+\[i\hbar\frac{dU_S^0}{dt}=H_S^0U_S^0\tag{18.3.7}\]
+the formal solution to which is $U_S^0(t,t_0)=e^{-iH_S^0(t-t_0)/\hbar}$. If $H_S^1(t)$ is put back in, both $H_S^0$ and $H_S^1(t)$ jointly produce the rotation $U_S$.
+
+These pictorial arguments suggest a way to freeze out the time evolution generated by $H_S^0$. Suppose we switch to a frame that rotates at a rate that $U_S^0$ (or $H_S^0$) by itself generates. In this frame the state vector moves because $H_S^1\ne0$. Let us verify this conjecture. To neutralize the rotation induced by $U_S^0$, i.e., to see things from the rotating frame, we multiply $\ket{\psi_S(t)}$ by $(U_S^0)^\dagger$ to get
+\[\ket{\psi_I(t)}=[U_S^0(t,t_0)]^\dagger\ket{\psi_S(t)}\tag{18.3.8a}\]
+The ket $\ket{\psi_I(t)}$ is the state vector in the rotating frame, or in the \emph{interaction picture}. If we set $t=t_0$ in the above equation, we get\ednote{Printed ``we did'' in the original.}
+\[\ket{\psi_I(t_0)}=\ket{\psi_S(t_0)}\tag{18.3.8b}\]
+% Source PDF 505
+\origpage{486}%
+i.e., the interaction and Schr\"odinger kets coincide at $t=t_0$, which is the instant we switch to the moving frame. The time evolution of $\ket{\psi_I(t)}$ is as follows:\fn{Whenever the argument of any $U$ is suppressed, it may be assumed to be $(t,t_0)$.}
+\begin{align*}
+i\hbar\frac d{dt}\ket{\psi_I(t)}&=i\hbar\frac{dU_S^{0\dagger}}{dt}\ket{\psi_S}+U_S^{0\dagger}i\hbar\frac{d\ket{\psi_S}}{dt}\\
+&=-U_S^{0\dagger}H_S^0\ket{\psi_S}+U_S^{0\dagger}(H_S^0+H_S^1)\ket{\psi_S}\\
+&=U_S^{0\dagger}H_S^1\ket{\psi_S}\\
+&=U_S^{0\dagger}H_S^1U_S^0U_S^{0\dagger}\ket{\psi_S}\\
+&=U_S^{0\dagger}H_S^1U_S^0\ket{\psi_I(t)}
+\end{align*}
+Now
+\[(U_S^0)^\dagger H_S^1(t)U_S^0=H_I^1(t)\tag{18.3.9}\]
+is the perturbing Hamiltonian as seen in the rotating frame. So we can write
+\[i\hbar\frac d{dt}\ket{\psi_I(t)}=H_I^1(t)\ket{\psi_I(t)}\tag{18.3.10}\]
+So, as we anticipated, the time evolution of the state vector in the interaction picture is determined by the perturbing Hamiltonian, $H_I^1$. Despite the fact that the state vector now rotates at a different rate, the physical predictions are the same as in the Schr\"odinger picture. This is because $P(\omega,t)$ depends only on the inner product between the state vector and the eigenket of $\Omega$ with eigenvalue $\omega$, and the inner product between two vectors is unaffected by going to a rotating frame. However, both the state vector and the eigenket appear different in the interaction picture. Just as
+\[\ket{\psi_S(t)}\to U_S^{0\dagger}(t,t_0)\ket{\psi_S(t)}=\ket{\psi_I(t)}\]
+so does
+\[\ket{\omega_S}\to U_S^{0\dagger}(t,t_0)\ket{\omega_S}=\ket{\omega_I(t)}\tag{18.3.11}\]
+However,
+\[\braket{\omega_S}{\psi_S(t)}=\braket{\omega_I(t)}{\psi_I(t)}\tag{18.3.12}\]
+The time-dependent ket $\ket{\omega_I(t)}$ is just the eigenket of the time-dependent operator
+\[\Omega_I(t)=U_S^{0\dagger}\Omega_SU_S^0\tag{18.3.13}\]
+which is just $\Omega$ as seen in the rotating frame:
+\[\Omega_I(t)\ket{\omega_I(t)}=U_S^{0\dagger}\Omega_SU_S^0U_S^{0\dagger}\ket{\omega_S}=U_S^{0\dagger}\Omega_S\ket{\omega_S}=\omega\ket{\omega_I(t)}\tag{18.3.14}\]
+% Source PDF 506
+\origpage{487}%
+The time dependence of $\Omega_I$ may be calculated by combining Eq.~(18.3.13), which defines it, and Eq.~(18.3.7), which gives the time evolution of $U_S^0$:
+\begin{align*}
+i\hbar\frac{d\Omega_I}{dt}&=i\hbar\frac{dU_S^{0\dagger}}{dt}\Omega_SU_S^0+U_S^{0\dagger}\Omega_Si\hbar\frac{dU_S^0}{dt}\\
+&=U_S^{0\dagger}[\Omega_S,H_S^0]U_S^0=[\Omega_I,H_I^0]\tag{18.3.15}
+\end{align*}
+In the interaction picture, the operators evolve in response to the unperturbed Hamiltonian $H_I^0$.\fn{Actually, $H_I^0=U_S^{0\dagger}H_S^0U_S^0=H_S^0$ since $[H_S^0,U_S^0]=0$ in this problem.} Whereas in the Schr\"odinger picture, the entire burden of time evolution lies with the state vectors, in this picture it is shared by the state vectors and the operators (in such a way that the physics is the same).
+
+Let us now address the original problem, of obtaining a perturbation series for the transition amplitude. We define a propagator $U_I(t,t_0)$ in the interaction picture:
+\[\ket{\psi_I(t)}=U_I(t,t_0)\ket{\psi_I(t_0)}\tag{18.3.16}\]
+which, because of Eq.~(18.3.10), obeys
+\[i\hbar\frac{dU_I}{dt}=H_I^1U_I\tag{18.3.17}\]
+Once we find $U_I(t)$, we can always go back to $U_S(t)$ by using
+\[U_S(t,t_0)=U_S^0(t,t_0)U_I(t,t_0)\tag{18.3.18}\]
+which follows from Eqs.~(18.3.8) and (18.3.16).
+
+Since $H_I^1$ depends on time, the solution to Eq.~(18.3.17) is not $U_I=\exp(-iH_I^1(t-t_0)/\hbar)$. A formal solution, with the right initial condition, is\ednote{The superscript 1 of $H_I^1$ in (18.3.19) is missing in the original.}
+\[U_I(t,t_0)=I-\frac i\hbar\int_{t_0}^tH_I^1(t')U_I(t',t_0)\,dt'\tag{18.3.19}\]
+as may be readily verified by feeding it into the differential equation. Since $U_I$ occurs on both sides, this is not really a solution, but an \emph{integral equation}, equivalent to the differential equation (18.3.17), with the right initial condition built in. So we have not got anywhere in terms of the exact solution. But the integral equation provides a nice way to carry out the perturbation expansion. Suppose we want $U_I$ to zeroth order. We drop anything with an $H_I^1$ in Eq.~(18.3.19):
+\[U_I(t,t_0)=I+O(H_I^1)\tag{18.3.20}\]
+% Source PDF 507
+\origpage{488}%
+This is to be expected, for if we ignore $H_I^1$, the state vectors do not move in the interaction picture.
+
+To first order, we can keep only one power of $H_I^1$. So we use the zeroth-order value for $U_I$ in the right-hand side of Eq.~(18.3.19) to get\ednote{The equation number is printed (18.3.20) in the original.}
+\[U_I(t,t_0)=I-\frac i\hbar\int_{t_0}^tH_I^1(t')\,dt'+O(H_I^2)\tag{18.3.21}\]
+Before going to the next order, let us compare this with Eq.~(18.2.9) for the transition amplitude $d_f(t)$, computed to first order. Recall the definition of $d_f(t)$: it is the projection along $\bra{f_S^0}\exp[iE_f^0(t-t_0)/\hbar]$ at time $t$, of a state that was initially (at $t=t_0$) $\ket{i_S^0}$:\fn{We have set $t_0=0$ in Section 18.2.}
+\begin{align*}
+d_f(t)&=\mel{f_S^0}{e^{iE_f^0(t-t_0)/\hbar}U_S(t,t_0)}{i_S^0}\tag{18.3.22}\\
+&=\mel{f_S^0}{U_S^{0\dagger}(t,t_0)U_S(t,t_0)}{i_S^0}\\
+&=\mel{f_S^0}{U_I(t,t_0)}{i_S^0}\tag{18.3.23}
+\end{align*}
+If we feed into this our first-order propagator given in Eq.~(18.3.21), we get
+\begin{align*}
+d_f(t)&=\mel{f_S^0}{U_I(t,t_0)}{i_S^0}\\
+&=\delta_{fi}-\frac i\hbar\int_{t_0}^t\mel{f_S^0}{H_I^1(t')}{i_S^0}\,dt'\\
+&=\delta_{fi}-\frac i\hbar\int_{t_0}^t\mel{f_S^0}{U_S^{0\dagger}(t',t_0)H_S^1U_S^0(t',t_0)}{i_S^0}\,dt'\\
+&=\delta_{fi}-\frac i\hbar\int_{t_0}^t(H_S^1)_{fi}e^{i\omega_{fi}(t'-t_0)}\,dt'\tag{18.3.24}
+\end{align*}
+which agrees with Eq.~(18.2.9) if we set $t_0=0$.
+
+Let us now turn to higher orders. By repeatedly feeding into the right-hand side of Eq.~(18.3.19) the result for $U_I$ to a known order, we can get $U_I$ to higher orders:
+\begin{align*}
+U_I(t,t_0)&=I-\frac i\hbar\int_{t_0}^tH_I^1(t')\,dt'+(-i/\hbar)^2\int_{t_0}^t\int_{t_0}^{t'}H_I^1(t')H_I^1(t'')\,dt'\,dt''\\
+&\quad+(-i/\hbar)^3\int_{t_0}^t\int_{t_0}^{t'}\int_{t_0}^{t''}H_I^1(t')H_I^1(t'')H_I^1(t''')\,dt'\,dt''\,dt'''+\cdots\tag{18.3.25}
+\end{align*}
+% Source PDF 508
+\origpage{489}%
+Premultiplying by $U_S^0(t,t_0)$ and expressing $H_I^1$ in terms of $H_S^1$, we get the Schr\"odinger picture propagator
+\begin{align*}
+U_S(t,t_0)&=U_S^0(t,t_0)-\frac i\hbar\int_{t_0}^tU_S^0(t,t_0)U_S^{0\dagger}(t',t_0)H_S^1U_S^0(t',t_0)\,dt'\\
+&\quad+(-i/\hbar)^2\int_{t_0}^t\int_{t_0}^{t'}U_S^0(t,t_0)U_S^{0\dagger}(t',t_0)H_S^1U_S^0(t',t_0)U_S^{0\dagger}(t'',t_0)\\
+&\quad\times H_S^1U_S^0(t'',t_0)\,dt'\,dt''+\cdots\tag{18.3.26}\\
+U_S(t,t_0)&=U_S^0(t,t_0)-\frac i\hbar\int_{t_0}^tU_S^0(t,t')H_S^1U_S^0(t',t_0)\,dt'\\
+&\quad+(-i/\hbar)^2\int_{t_0}^t\int_{t_0}^{t'}U_S^0(t,t')H_S^1U_S^0(t',t'')H_S^1U_S^0(t'',t_0)\,dt'\,dt''+\cdots
+\end{align*}
+\begin{figure}[htbp]
+  \centering\input{figures/fig18_01}
+  \caption{A pictorial representation of the perturbation series. The hatched circle represents the full propagator between times $t_0$ and $t$. The hatched circle is a sum of many terms, each of which corresponds to a different number of interactions with the perturbation, $H_S^1$. Between such interactions, the particle evolves in response to just $H_S^0$, i.e., is propagated by $U_S^0$.}
+\end{figure}%
+The above series could be described by the following words. On the left-hand side we have the complete Schr\"odinger picture propagator and on the right-hand side a series expansion for it. The first term says the system evolves from $t_0$ to $t$ in response to just $U_S^0$, i.e., in response to $H_S^0$. The second term, if we read it from right to left (imagine it acting on some initial state) says the following: the system evolves from $t_0$ to $t'$: in response to $U_S^0$, there it interacts once with the perturbation and thereafter responds to $U_S^0$ alone until time $t$. The integral over $t'$ sums over the possible times at which the single encounter with $H_S^1$ could have taken place. The meaning of the next and higher terms is obvious. These are represented schematically in Fig.~18.1.
+
+If we consider specifically the transition from the state $\ket{i^0}$ to $\ket{f^0}$ (we drop the subscript $S$ everywhere) we get\ednote{In the first-order term of (18.3.27) the last exponent is printed $-iE_i^0(t-t_0)/\hbar$ in the original.}
+\begin{align*}
+\mel{f^0}{U(t,t_0)}{i^0}&=\delta_{fi}e^{-iE_i^0(t-t_0)/\hbar}+\frac{-i}\hbar\int_{t_0}^te^{-iE_f^0(t-t')/\hbar}\mel{f^0}{H^1}{i^0}e^{-iE_i^0(t'-t_0)/\hbar}\,dt'\\
+&\quad+\left(\frac{-i}\hbar\right)^2\int_{t_0}^t\int_{t_0}^{t'}\sum_ne^{-iE_f^0(t-t')/\hbar}\mel{f^0}{H^1}{n^0}\\
+&\quad\times e^{-iE_n^0(t'-t'')/\hbar}\mel{n^0}{H^1}{i^0}e^{-iE_i^0(t''-t_0)/\hbar}\,dt'\,dt''+\cdots\tag{18.3.27}
+\end{align*}
+% Source PDF 509
+\origpage{490}%
+upon introducing a complete set of eigenstates of $H^0$ in the second-order term. The meaning of the first term is obvious. The second (reading right to left) says that between $t_0$ and $t'$ the eigenstate $\ket{i^0}$ picks up just a phase (i.e., responds to $H_S^0$ alone). At $t'$ it meets the perturbation, which has an amplitude $\mel{f^0}{H^1}{i^0}$ of converting it to the state $\ket{f^0}$. Thereafter it evolves as the eigenstate $\ket{f^0}$ until time $t$. The total amplitude to end up in $\ket{f^0}$ is found by integrating over the times at which the conversion could have taken place. Thus the first-order transition corresponds to a one-step process $i\to f$. At the second order, we see a sum over a complete set of states $\ket{n^0}$. It means the system can go from $\ket{i^0}$ to $\ket{f^0}$ via any \emph{intermediate or virtual} state $\ket{n^0}$ that $H^1$ can knock $\ket{i^0}$ into. Thus the second-order amplitude describes a two-step process, $i\to n\to f$. Higher-order amplitudes have a similar interpretation.
+
+\subhead{The Heisenberg Picture}
+
+It should be evident that there exist not just two, but an infinite number of pictures, for one can go to frames rotating at various speeds. Not all these are worthy of study, however. We conclude this section with one picture that is very important, namely, the \emph{Heisenberg picture}. In this picture, one freezes out the \emph{complete time dependence} of the state vector. The Heisenberg state vector is
+\[\ket{\psi_H(t)}=U_S^\dagger(t,t_0)\ket{\psi_S(t)}=\ket{\psi_S(t_0)}\tag{18.3.28}\]
+The operators in this picture are
+\[\Omega_H(t)=U_S^\dagger\Omega_SU_S\tag{18.3.29}\]
+and obey
+\[i\hbar\frac{d\Omega_H}{dt}=[\Omega_H,H_H]\tag{18.3.30}\]
+
+\exercise{18.3.1*} Derive Eq.~(18.3.30).
+\exend
+
+Thus in the Heisenberg picture, the state vectors are fixed and the operators carry the full time dependence. (Since the interaction picture lies between this Heisenberg picture and the Schr\"odinger picture, in that the operators and the state vectors share the time dependence, it is also called the \emph{intermediate picture}. Another name for it is the \emph{Dirac picture}.)
+
+Notice the similarity between Eq.~(18.3.30) and the classical equation
+\[\frac{d\omega}{dt}=\{\omega,\Ham\}\tag{18.3.31}\]
+The Heisenberg picture displays the close formal similarity between quantum and classical mechanics: to every classical variable $\omega$ there is a quantum operator $\Omega_H$, which obeys similar equations; all we need to do is make the usual substitution $\omega\to\Omega$, $\{\;\}\to(-i/\hbar)[\;,\;]$. The similarity between Eqs.~(18.3.30) and (18.3.31) is even
+% Source PDF 510
+\origpage{491}%
+more striking if we actually evaluate the commutators and Poisson bracket (PB). Consider, for example, the problem of the oscillator for which
+\[H_H=\frac{P_H^2}{2m}+\frac12m\omega^2X_H^2\tag{18.3.32}\]
+Since $X_H$, $P_H$ are obtained from $X_S$, $P_S$ by a unitary transformation, they satisfy the same commutation rules
+\[[X_H(t),P_H(t)]=U_S^\dagger(t,t_0)[X_S,P_S]U_S(t,t_0)=U_S^\dagger i\hbar IU_S=i\hbar I\tag{18.3.33}\]
+Note that the time arguments must be equal in $X_H$ and $P_H$. Hence Eq.~(18.3.33) is called the \emph{equal-time commutation relation}. From Eq.~(18.3.30),
+\[\dot X_H=-\frac i\hbar[X_H,H_H]=\left(-\frac i\hbar\right)\frac{i\hbar P_H}m=\frac{P_H}m\tag{18.3.34a}\]
+and likewise
+\[\dot P_H=-m\omega^2X_H\tag{18.3.34b}\]
+which are identical in form to the classical equations
+\[\begin{aligned}
+\dot x&=\pd\Ham p=\frac pm\\
+\dot p&=-\pd\Ham x=-m\omega^2x
+\end{aligned}\tag{18.3.35}\]
+This is to be expected, because the recipe for quantizing is such that commutators and PB always obey the correspondence [recall Eq.~(7.4.40)]
+\[\{\omega,\lambda\}=\gamma\to-\frac i\hbar[\Omega,\Lambda]=\Gamma\tag{18.3.36}\]
+Although the Heisenberg picture is not often used in nonrelativistic quantum mechanics, it is greatly favored in relativistic quantum field theory.
+
+\exercise{18.3.2} In the paramagnetic resonance problem Exercise 14.4.3 we moved to a frame rotating in \emph{real space}. Show that this is also equivalent to a Hilbert space rotation, but that it takes us neither to the interaction nor the Heisenberg picture, except at resonance. What picture is it at resonance? (If $\vect B=B_0\vect k+B\cos\omega t\vect i-B\sin\omega t\vect j$, associate $B_0$ with $H_S^0$ and $B$ with $H_S^1$.)
+\exend
+
+% Source PDF 511
+\section{A General Discussion of Electromagnetic Interactions}
+\origpage{492}%
+
+This section contains a summary of several concepts from electrodynamics that are relevant for the next section. It also deals with certain subtle questions of basic interest, not directly linked to the rest of this chapter.
+
+\subhead{Classical Electrodynamics}
+
+Let us begin with an extremely concise review of this subject.\fn{For any further information see the classic, \emph{Classical Electrodynamics} by J. D. Jackson, Wiley, New York (1975).} The response of matter to the electromagnetic field is given by the Lorentz force on a charge $q$:
+\[\vect F=q\left(\vect E+\frac{\vect v}c\times\vect B\right)\tag{18.4.1}\]
+The response of the fields to the charges is given by Maxwell's equations:
+\begin{gather*}
+\bnabla\cdot\vect E=4\pi\rho\tag{18.4.2}\\
+\bnabla\times\vect E+\frac1c\pd{\vect B}t=0\tag{18.4.3}\\
+\bnabla\cdot\vect B=0\tag{18.4.4}\\
+\bnabla\times\vect B-\frac1c\pd{\vect E}t=\frac{4\pi}c\vect j\tag{18.4.5}
+\end{gather*}
+where $\rho$ and $\vect j$ are the charge and current densities bound by the continuity equation
+\[\bnabla\cdot\vect j+\pd\rho t=0\tag{18.4.6}\]
+
+\exercise{18.4.1} By taking the divergence of Eq.~(18.4.5) show that the continuity equation must be obeyed if Maxwell's equations are to be mutually consistent.
+\exend
+
+The potentials $\vect A$ and $\phi$ are now introduced as follows. Equation (18.4.4), combined with the identity $\bnabla\cdot\bnabla\times\vect A\equiv0$, tells us that $\vect B$ can be written as a curl
+\[\vect B=\bnabla\times\vect A\tag{18.4.7}\]
+% Source PDF 512
+\origpage{493}%
+Feeding this into Eq.~(18.4.3), we find that
+\[\bnabla\times\left(\vect E+\frac1c\pd{\vect A}t\right)=0\tag{18.4.8}\]
+Based on the identity $\bnabla\times\bnabla\phi\equiv0$, we deduce that $\vect E+(1/c)\partial\vect A/\partial t$ can be written as a gradient, or that
+\[\vect E=-\frac1c\pd{\vect A}t-\bnabla\phi\tag{18.4.9}\]
+If we replace $\vect E$ and $\vect B$ by the potentials in the other two Maxwell equations and use the identity $\bnabla\times\bnabla\times\vect A\equiv\bnabla(\bnabla\cdot\vect A)-\nabla^2\vect A$ (true in Cartesian coordinates) we get the equations giving the response of $\vect A$ and $\phi$ to the charges and currents:
+\begin{gather*}
+\nabla^2\phi+\frac1c\pd{}t(\bnabla\cdot\vect A)=-4\pi\rho\tag{18.4.10}\\
+\nabla^2\vect A-\frac1{c^2}\pdd{\vect A}t-\bnabla\left(\bnabla\cdot\vect A+\frac1c\pd\phi t\right)=-\frac{4\pi\vect j}c\tag{18.4.11}
+\end{gather*}
+Before attacking these equations, let us note that there exists a certain arbitrariness in the potentials $\vect A$ and $\phi$, in that it is possible to change them (in a certain way) without changing anything physical. It may be readily verified that $\vect A$ and $\phi$ and
+\begin{gather*}
+\vect A'=\vect A-\bnabla\Lambda\tag{18.4.12}\\
+\phi'=\phi+\frac1c\pd\Lambda t\tag{18.4.13}
+\end{gather*}
+where $\Lambda$ is an arbitrary function, lead to the same fields $\vect E$ and $\vect B$.
+
+\exercise{18.4.2*} Calculate $\vect E$ and $\vect B$ corresponding to $(\vect A,\phi)$ and $(\vect A',\phi')$ using Eqs.~(18.4.7) and (18.4.9) and verify the above claim.
+\exend
+
+Since the physics, i.e., the force law and Maxwell's equations, is sensitive only to $\vect E$ and $\vect B$, the transformation of the potentials, called a \emph{gauge transformation}, does not affect it. This is known as \emph{gauge invariance}, $\Lambda$ is called the \emph{gauge parameter}, and $(\vect A,\phi)$ and $(\vect A',\phi')$ are called \emph{gauge transforms} of each other, or said to be \emph{gauge equivalent}.
+
+Gauge invariance may be exploited to simplify Eqs.~(18.4.10) and (18.4.11). We consider the case of the free electromagnetic field $(\rho=\vect j=0)$, which will be of interest
+% Source PDF 513
+\origpage{494}%
+in the next section. In this case the gauge freedom allows us (see following exercise) to choose $\vect A$ and $\phi$ such that
+\begin{gather*}
+\bnabla\cdot\vect A=0\tag{18.4.14}\\
+\phi=0\tag{18.4.15}
+\end{gather*}
+This is called the \emph{Coulomb gauge} and will be used hereafter. There is no residual gauge freedom if we impose the above Coulomb gauge conditions and the requirement that $|\vect A|\to0$ at spatial infinity. The potential in the Coulomb gauge is thus unique and ``physical'' in the sense that for a given $\vect E$ and $\vect B$ there is a unique $\vect A$.
+
+\exercise{18.4.3*} Suppose we are given some $\vect A$ and $\phi$ that do not obey the Coulomb gauge conditions. Let us see how they can be transformed to the Coulomb gauge.
+
+(1) Show that if we choose
+\[\Lambda(\vect r,t)=-c\int_{-\infty}^t\phi(\vect r,t')\,dt'\]
+and transform to $(\vect A',\phi')$ then $\phi'=0$. $\vect A'$ is just $\vect A-\bnabla\Lambda$, with $\bnabla\cdot\vect A'$ not necessarily zero.
+
+(2) Show that if we gauge transform once more to $(\vect A'',\phi'')$ via
+\[\Lambda'=-\frac1{4\pi}\int\frac{\bnabla\cdot\vect A'(\vect r',t)\,d^3\vect r'}{|\vect r-\vect r'|}\]
+then $\bnabla\cdot\vect A''=0$. [Hint: Recall $\nabla^2(1/|\vect r-\vect r'|)=-4\pi\delta^3(\vect r-\vect r')$.]
+
+(3) Verify that $\phi''$ is also zero by using $\bnabla\cdot\vect E=0$.
+
+(4) Show that if we want to make any further gauge transformations \emph{within} the Coulomb gauge, $\Lambda$ must be time independent and obey $\nabla^2\Lambda=0$. If we demand that $|\vect A|\to0$ at spatial infinity, $\vect A$ becomes unique.
+\exend
+
+In the Coulomb gauge, the equations of motion for the electromagnetic field (away from charges) simplify to
+\begin{gather*}
+\nabla^2\vect A-\frac1{c^2}\pdd{\vect A}t=0\tag{18.4.16a}\\
+\bnabla\cdot\dot{\vect A}=0\tag{18.4.16b}\\
+\bnabla\cdot\vect A=0\tag{18.4.16c}
+\end{gather*}
+The first equation tells us that electromagnetic waves travel at the speed $c$. Of special interest to us are solutions to these equations of the form\fn{Here $\vect k$ denotes the wave vector and not the unit vector along the $z$ axis.}
+\[\vect A=\vect A_0\cos(\vect k\cdot\vect r-\omega t)\tag{18.4.17}\]
+% Source PDF 514
+\origpage{495}%
+Feeding this into the wave equation we find
+\[\omega^2=k^2c^2\]
+or
+\[\omega=kc\tag{18.4.18}\]
+The gauge condition tells us that
+\[0=\bnabla\cdot\vect A=-(\vect k\cdot\vect A_0)\sin(\vect k\cdot\vect r-\omega t)\]
+or
+\[\vect k\cdot\vect A_0=0\tag{18.4.19}\]
+This means that $\vect A$ must lie in a plane perpendicular to the direction of propagation, i.e., that electromagnetic waves are \emph{transverse}. The electric and magnetic fields corresponding to this solution are
+\begin{gather*}
+\vect E=-\frac1c\pd{\vect A}t=-\left(\frac\omega c\right)\vect A_0\sin(\vect k\cdot\vect r-\omega t)\tag{18.4.20}\\
+\vect B=\bnabla\times\vect A=-(\vect k\times\vect A_0)\sin(\vect k\cdot\vect r-\omega t)\tag{18.4.21}
+\end{gather*}
+Thus $\vect E$ and $\vect B$ are mutually perpendicular and perpendicular to $\vect k$ (i.e., they are also transverse)---see Fig.~18.2. They have the same magnitude:
+\[|\vect E|=|\vect B|\tag{18.4.22}\]
+\begin{figure}[htbp]
+  \centering\input{figures/fig18_02}
+  \caption{The electromagnetic wave at a given time. $\vect E$, $\vect B$, and $\vect k$ (the wave vector) are mutually perpendicular.}
+\end{figure}%
+The energy flow across unit area (placed normal to $\vect k$) per second is (from any standard text)
+\[|\vect S|=\frac c{4\pi}|(\vect E\times\vect B)|=\frac{\omega^2}{4\pi c}|\vect A_0|^2\sin^2(\vect k\cdot\vect r-\omega t)\tag{18.4.23a}\]
+% Source PDF 515
+\origpage{496}%
+The time average over a cycle is
+\[S_{\text{av}}=\frac{\omega^2}{8\pi c}|\vect A_0|^2\tag{18.4.23b}\]
+The energy per unit volume is
+\[u=(1/8\pi)\cdot[|\vect E|^2+|\vect B|^2]\tag{18.4.24}\]
+Notice that $|\vect S|$ equals the energy density times the velocity of wave propagation.
+
+\subhead{The Potentials in Quantum Theory}
+
+We now ask if quantum mechanics also is invariant under gauge transformations of the potentials. Let us seek the answer to this question in the path integral approach. Recall that
+\[U(\vect rt,\vect r't')=N\sum_{\text{paths}}\exp[iS/\hbar]\tag{18.4.25}\]
+where $N$ is a normalization factor and the action
+\[S=\int_{t'}^t\Lag\,dt''=\int_{t'}^t\left(\frac12m|\dot{\vect r}|^2+\frac qc\vect v\cdot\vect A-q\phi\right)dt''\tag{18.4.26}\]
+is to be evaluated along each path $P$ that connects $(\vect r',t')$ and $(\vect r,t)$. Suppose we perform a gauge transformation of the potentials. Then
+\[S\to S_\Lambda=S-\int_{t'}^t\frac qc\left(\vect v\cdot\bnabla\Lambda+\pd\Lambda{t''}\right)dt''\tag{18.4.27}\]
+But
+\[\vect v\cdot\bnabla\Lambda+\pd\Lambda{t''}=\frac{d\Lambda}{dt''}\tag{18.4.28}\]
+is the \emph{total derivative} along the trajectory. Consequently
+\[S_\Lambda=S+\frac qc[\Lambda(\vect r',t')-\Lambda(\vect r,t)]\tag{18.4.29}\]
+It is clear that $S$ and $S_\Lambda$ imply the same classical dynamics: varying $S$ and varying $S_\Lambda$ (to find the path of least action) are equivalent, since $S$ and $S_\Lambda$ differ only by
+% Source PDF 516
+\origpage{497}%
+$(q/c)\Lambda$ at the end points, and the latter are held fixed in the variation. Going on to the quantum case, we find from Eqs.~(18.4.25) and (18.4.29) that
+\[U\to U_\Lambda=U\cdot\exp\left\{\frac{iq}{\hbar c}[\Lambda(\vect r',t')-\Lambda(\vect r,t)]\right\}\tag{18.4.30}\]
+Since
+\[U(\vect r,t;\vect r',t')=\mel{\vect r}{U(t,t')}{\vect r'}\tag{18.4.31}\]
+we see that the effect of the gauge transformation is equivalent to a change in the coordinate basis:
+\[\ket{\vect r}\to\ket{\vect r_\Lambda}=e^{(iq\Lambda/\hbar c)}\ket{\vect r}\tag{18.4.32}\]
+which of course cannot change the physics. (Recall, however, the discussion in Section~7.4.) The change in the wave function under the gauge transformation is
+\[\psi=\braket{\vect r}\psi\to\psi_\Lambda=\braket{\vect r_\Lambda}\psi=e^{-iq\Lambda(\vect r,t)/\hbar c}\psi\tag{18.4.33}\]
+This result may also be obtained within the Schr\"odinger approach (see the following exercise).
+
+\exercise{18.4.4 (Proof of Gauge Invariance in the Schr\"odinger Approach)} (1) Write $H$ for a particle in the potentials $(\vect A,\phi)$.
+
+(2) Write down $H_\Lambda$, the Hamiltonian obtained by gauge transforming the potentials.
+
+(3) Show that if $\psi(\vect r,t)$ is a solution to Schr\"odinger's equation with the Hamiltonian $H$, then $\psi_\Lambda(\vect r,t)$ given in Eq.~(18.4.33) is the corresponding solution with $H\to H_\Lambda$.
+\exend
+
+Although quantum mechanics is similar to classical mechanics in that it is insensitive to gauge transformations of the potentials, it is different in the status it assigns to the potentials. This is dramatically illustrated in the \emph{Aharonov--Bohm effect}, depicted schematically in Fig.~18.3.\fn{For the actual experiment see R. G. Chambers, \emph{Phys. Rev. Lett.}, \textbf5, 3 (1960).} The experiment is just the double-slit experiment with one change: there is a small shaded region $(B\ne0)$ where magnetic flux comes out of the paper. (You may imagine a tiny solenoid coming out of the paper, inside which are confined the flux lines. These lines must of course return to the other end of the solenoid, but this is arranged not to happen in the experimental region.) The vector potential (in Coulomb gauge) is shown by closed loops surrounding the coil. At a classical level, this variation in the double-slit experiment is expected to make no change in the outcome, for there is no magnetic field along the classical paths $P_1$ and $P_2$. There is, of course, an $\vect A$ field along $P_1$ and $P_2$, but the potential has no direct significance in classical physics. Its curl, which is significant, vanishes there.
+
+Consider now the quantum case. In the path integral approach, a particle emitted by the source has the following amplitude to end up at a point $\vect r$ on the screen, before $\vect B$ is turned on:
+\[\psi(\vect r)\simeq\psi_{P_1}(\vect r)+\psi_{P_2}(\vect r)\tag{18.4.34}\]
+% Source PDF 517
+\origpage{498}%
+where $\psi_{P_i}$ $(i=1,2)$ is the contribution from the classical path $P_i$ and its immediate neighbors. The interference between these two contributions produces the usual interference pattern. Let us turn on $\vect B$. Now each path gets an extra factor
+\[\exp\left[\frac{iq}{\hbar c}\int_{t'}^t(\vect v\cdot\vect A)\,dt''\right]=\exp\left(\frac{iq}{\hbar c}\int_{\text{source}}^{\vect r}\vect A\cdot d\vect r''\right)\tag{18.4.35}\]
+\begin{figure}[htbp]
+  \centering\input{figures/fig18_03}
+  \caption{An experiment (schematic) that displays the Aharonov--Bohm effect. It is just the double-slit experiment but for the small coil coming out of the paper carrying magnetic flux (indicated by the shaded region marked $B\ne0$).}
+\end{figure}%
+Since $\bnabla\times\vect A=0$ near $P_1$ and $P_2$, by Stokes' theorem the integral is the same for $P_1$ and its neighbors and $P_2$ and its neighbors. But the integral on $P_1$ is not the same as the integral on $P_2$, for these paths surround the coil and
+\begin{align*}
+\int_{P_2}\vect A\cdot d\vect r-\int_{P_1}\vect A\cdot d\vect r=\oint\vect A\cdot d\vect r&=\int_S(\bnabla\times\vect A)\cdot d\vect s\\
+&=\int\vect B\cdot d\vect s=\Phi\ne0\tag{18.4.36}
+\end{align*}
+where $S$ is any surface bounded by the closed loop $P_1+P_2$, and $\Phi$ is the flux crossing it, i.e., coming out of the paper in Fig.~18.3. Bearing this in mind, we get
+\[\psi(\vect r)=\exp\left(\frac{iq}{\hbar c}\int_{P_1}\vect A\cdot d\vect r''\right)\psi_{P_1}(\vect r)+\exp\left(\frac{iq}{\hbar c}\int_{P_2}\vect A\cdot d\vect r''\right)\psi_{P_2}(\vect r)\tag{18.4.37}\]
+Pulling out an overall phase factor, which does not affect the interference pattern, we get
+\begin{align*}
+\psi(\vect r)&=\begin{pmatrix}\text{overall}\\\text{factor}\end{pmatrix}\left[\psi_{P_1}(\vect r)+\exp\left(\frac{iq}{\hbar c}\oint\vect A\cdot d\vect r\right)\psi_{P_2}(\vect r)\right]\\
+&=\begin{pmatrix}\text{overall}\\\text{factor}\end{pmatrix}[\psi_{P_1}(\vect r)+\exp[iq\Phi/\hbar c]\psi_{P_2}(\vect r)]\tag{18.4.38}
+\end{align*}
+
+By varying $\vect B$ (and hence $\Phi$) we change the relative phase between the contributions from the two paths and move the interference pattern up and down. Whenever $(q\Phi/\hbar c)=2n\pi$, the pattern will return to its initial form, as if there were no field.
+% Source PDF 518
+\origpage{499}%
+In words, an integral multiple of the \emph{flux quantum}
+\[\Phi_0=\frac{2\pi\hbar c}q\tag{18.4.39}\]
+will not make any observable difference to the quantum mechanics of the particle. This idea is very frequently invoked; we shall do so in Chapter 21.
+
+Let us understand how the particle discerns the magnetic field even though the dominant paths all lie in the $\vect B=0$ region. Suppose I show you Fig.~18.3 but cover the region where the coil is (the shaded region marked $B\ne0$); will you know there is magnetic flux coming out of the paper? Yes, because the circulating $\vect A$ lines will tell you that $\oint\vect A\cdot d\vect r=\int\vect B\cdot d\vect s\ne0$.\fn{This is like saying that you can infer the existence of a pole in the complex plane and its residue, without actually going near it, by evaluating $1/2\pi i\oint f(z)\,dz$ on a path that encloses it.} The classical particle, however, moves along $P_1$ \emph{or} $P_2$, and can have no knowledge of $\oint\vect A\cdot d\vect r$. The best it can do is measure $\bnabla\times\vect A$ locally, and that always equals zero. The quantum particle, on the other hand, ``goes along $P_1$ \emph{and} $P_2$'' (in the path integral sense) and by piecing together what happens along $P_1$ and $P_2$ (i.e., by comparing the relative phase of the contributions from the two paths) it can deduce not only the existence of $\vect B$, but also the total flux. Notice that although the particle responds to $\vect A$ and not directly to $\vect B$, the response is gauge invariant.
+
+\section{Interaction of Atoms with Electromagnetic Radiation}
+
+We will make no attempt to do justice to this enormous field. We will consider just two illustrative examples. The first is the photoelectric effect in hydrogen (in which the incident radiation knocks the electron out of the atom). The second is the \emph{spontaneous} decay of hydrogen from an excited state to the ground state (decay in the absence of external fields), which can be understood only if the electromagnetic field is treated as a quantum system.
+
+\subhead{Photoelectric Effect in Hydrogen}
+
+Consider a hydrogen atom in its ground state $\ket{100}$ centered at the origin, and on which is incident the wave
+\[\vect A(\vect r,t)=\vect A_0\cos(\vect k\cdot\vect r-\omega t)\tag{18.5.1}\]
+For energies $\hbar\omega$ sufficiently large, the bound electron can be liberated and will come flying out. We would like to calculate the rate for this process using Fermi's
+% Source PDF 519
+\origpage{500}%
+golden rule:
+\[R_{i\to f}=\text{rate of transition }i\to f=\frac{2\pi}\hbar|\mel{f^0}{H^1}{i^0}|^2\delta(E_f^0-E_i^0-\hbar\omega)\tag{18.5.2}\]
+Two points need to be explained before the application of this rule:
+
+(1) For the final state, we must use a positive energy eigenstate of the Coulomb Hamiltonian $H^0=P^2/2m-e^2/r$. Now we argue on intuitive grounds that if the ejected electron is very energetic, we must be able to ignore the pull of the proton on it and describe it by a plane wave $\ket{\vect p_f}$ in Eq.~(18.5.2), with negligible error. While this happens to be the case here, there is a subtle point that is worth noting. If we view the Coulomb attraction of the proton as a perturbation relative to the free-particle Hamiltonian $P^2/2m$, we can write the eigenstate of $H^0$ as a perturbation series:
+\[\ket{f^0}=\ket{\vect p_f}+\text{higher-order terms}\]
+We are certainly right in guessing that $\ket{\vect p_f}$ dominates the expansion at high energies. But we are assuming more: we are assuming that when we evaluate the matrix element in Eq.~(18.5.2) the leading term $\ket{\vect p_f}$ will continue to dominate the higher-order terms. Clearly, the validity of this assumption depends also on the initial state $\ket{i^0}$ and the operator $H^1$. Now it turns out that if the initial state is an $s$ state (as in the present case) the higher-order terms are indeed negligible in computing the matrix element, but not otherwise. For instance if the initial state is a $p$ state, the contribution of the first-order term to the matrix element would be comparable to the contribution from the leading term $\ket{\vect p_f}$. For more details, you must consult a book that is devoted to the subject.\fn{For example, Section 70 of H. Bethe and E. Salpeter, \emph{Quantum Mechanics of One and Two Electron Atoms}, Plenum, New York (1977). This is also a good place to look for other data on this subject. For instance if you want to know what the expectation value of $r^{-4}$ is in the state $\ket{nlm}$ of hydrogen, you will find it here.}
+
+(2) The rule applied for potentials of the form $H^1(t)=H^1e^{-i\omega t}$, whereas here [recall Eq.~(14.4.11)],\fn{We do not include in $H^1$ the term proportional to $|\vect A|^2$, which is of second order. The spin interaction $-\gamma\vect S\cdot\vect B$ \emph{is} of the first order, but negligible in the kinematical region we will focus on. This will be demonstrated shortly.}
+\begin{align*}
+H^1(t)&=\frac{-(-e)}{2mc}(\vect A\cdot\vect P+\vect P\cdot\vect A)\\
+&=\frac e{mc}\vect A\cdot\vect P\quad(\text{because }\bnabla\cdot\vect A=0)\\
+&=\frac e{mc}\cos(\vect k\cdot\vect r-\omega t)\vect A_0\cdot\vect P\\
+&=\frac e{2mc}[e^{i(\vect k\cdot\vect r-\omega t)}+e^{-i(\vect k\cdot\vect r-\omega t)}]\vect A_0\cdot\vect P\tag{18.5.3}
+\end{align*}
+% Source PDF 520
+\origpage{501}%
+Of the two pieces, only the first has the correct time dependence to induce the transition $i\to f$ with $E_f>E_i$; the second will be killed by the energy-conserving delta function. Hereafter we ignore the second term and let
+\begin{align*}
+H^1(t)&=\frac e{2mc}e^{i\vect k\cdot\vect r}\vect A_0\cdot\vect Pe^{-i\omega t}\\
+&=H^1e^{-i\omega t}\tag{18.5.4}
+\end{align*}
+
+With these two points out of the way, we can proceed to evaluate the transition matrix element in the coordinate basis:
+\[H_{fi}^1=\frac e{2mc}\frac1{(2\pi\hbar)^{3/2}}\left(\frac1{\pi a_0^3}\right)^{1/2}\int e^{-i\vect p_f\cdot\vect r/\hbar}e^{i\vect k\cdot\vect r}\vect A_0\cdot(-i\hbar\bnabla)e^{-r/a_0}\,d^3\vect r\tag{18.5.5}\]
+Consider the factor $e^{i\vect k\cdot\vect r}$. Recall from Chapter 5 that multiplication of a wave function by $e^{i\vect p_0\cdot\vect r/\hbar}$ adds to the state a momentum $\vect p_0$. Thus the factor $e^{i\vect k\cdot\vect r}$ represents the fact that a momentum $\hbar\vect k$ is imparted by the radiation to the atom.\fn{You may be worried that there is the $(-i\hbar\bnabla)$ operator between $e^{i\vect k\cdot\vect r}$ and the atomic wave function. But since $\bnabla\cdot\vect A=0$, we can also write $\vect A\cdot\vect P$ as $\vect P\cdot\vect A$, in which case the $e^{i\vect k\cdot\vect r}$ will be right next to the atomic wave function.} For any transition \emph{between atomic levels}, this momentum transferred is negligible compared to the typical momentum $p$ of the electron. We see this as follows. The energy transferred is of the order of a Rydberg:
+\[\hbar\omega\sim e^2/a_0\tag{18.5.6}\]
+so that the photon momentum is
+\[\hbar k=\frac{\hbar\omega}c\simeq\frac{e^2}{a_0c}\tag{18.5.7}\]
+On the other hand, the typical momentum of the electron, estimated from the uncertainty principle, is
+\[p\sim\frac\hbar{a_0}\tag{18.5.8}\]
+Thus
+\[\frac{\hbar k}p\simeq\frac{e^2}{\hbar c}\simeq\frac1{137}\tag{18.5.9}\]
+In the present case $\hbar\omega$ is a lot higher because we have a liberated, high-energy electron. But there is still a wide range of $\omega$ over which $\hbar k/p\ll1$. We will work in
+% Source PDF 521
+\origpage{502}%
+this domain. In this domain, the ratio of the spin interaction we neglected, to the orbital interaction we are considering, is roughly
+\[\frac{\langle(e/2mc)\vect S\cdot\vect B\rangle}{\langle(e/mc)\vect A\cdot\vect P\rangle}\simeq\frac{\langle\hbar\bsig\cdot\bnabla\times\vect A\rangle}{\langle\vect A\cdot\vect P\rangle}\simeq\frac{\hbar k}p\ll1\tag{18.5.10}\]
+which justifies our neglect.
+
+The domain we are working in may also be described by
+\[ka_0\ll1\tag{18.5.11}\]
+[Eq.~(18.5.9)]. This means that the phase of the wave changes little over the size of the atom. Since the integral in Eq.~(18.5.5) is rapidly cut off beyond $r\simeq a_0$ by the wave function $e^{-r/a_0}$, we may approximate $e^{i\vect k\cdot\vect r}$ in the integral as
+\[e^{i\vect k\cdot\vect r}\simeq1\tag{18.5.12}\]
+This is called the \emph{electric dipole approximation}.\fn{By keeping higher powers of $\vect k\cdot\vect r$ in the expansion, one gets terms known as electric quadrupole, magnetic dipole, electric octupole, magnetic quadrupole, etc.\ contributions.} The reason is that in this approximation, the atom sees a \emph{spatially} constant electric field,\fn{We ignore the ``wrong'' frequency part of $\vect A$. (This note is attached to the second line of Eq.~(18.5.13) in the original.)}
+\begin{align*}
+\vect E&=\frac{-1}c\pd{\vect A}t\\
+&=\frac{-1}c\pd{}t\left(\frac{\vect A_0}2e^{-i\omega t}\right)\\
+&=\frac{i\omega}{2c}\vect A_0e^{-i\omega t}\tag{18.5.13}
+\end{align*}
+and couples to it via its electric dipole moment $\bmu=-e\vect R$:
+\[H^1(t)=-\bmu\cdot\vect E=\frac{i\omega e}{2c}\vect A_0\cdot\vect Re^{-i\omega t}\tag{18.5.14}\]
+This must of course coincide with Eq.~(18.5.3) in this approximation:
+\[H^1(t)=\frac e{2mc}\vect A_0\cdot\vect Pe^{-i\omega t}\tag{18.5.15}\]
+% Source PDF 522
+\origpage{503}%
+The equivalence of Eqs.~(18.5.14) and (18.5.15) can be demonstrated in a general situation as follows. Since for any
+\[H^0=\frac{|\vect P|^2}{2m}+V(\vect R)\tag{18.5.16a}\]
+it is true that
+\[[\vect R,H^0]=\frac{i\hbar}m\vect P\tag{18.5.16b}\]
+we find
+\begin{align*}
+\mel{f^0}{\vect P}{i^0}&=\frac m{i\hbar}\mel{f^0}{\vect RH^0-H^0\vect R}{i^0}\\
+&=\frac m{i\hbar}(E_i^0-E_f^0)\mel{f^0}{\vect R}{i^0}\\
+&=im\omega\mel{f^0}{\vect R}{i^0}\tag{18.5.17}
+\end{align*}
+so that
+\begin{align*}
+\bra{f^0}\frac e{2mc}\vect A_0\cdot\vect P\ket{i^0}&=\frac{ie\omega}{2c}\vect A_0\cdot\mel{f^0}{\vect R}{i^0}\\
+&=\mel{f^0}{(-\bmu\cdot\vect E)}{i^0}\qquad[\text{by Eq.~(18.5.14)}]\tag{18.5.18}
+\end{align*}
+Consider now the evaluation of the matrix element $H_{fi}^1$ in the dipole approximation:
+\[H_{fi}^1=N\int e^{-i\vect p_f\cdot\vect r/\hbar}\vect A_0\cdot(-i\hbar\bnabla)e^{-r/a_0}\,d^3\vect r\tag{18.5.19}\]
+where $N$ is a constant given by
+\[N=\left(\frac e{2mc}\right)\left(\frac1{2\pi\hbar}\right)^{3/2}\left(\frac1{\pi a_0^3}\right)^{1/2}\tag{18.5.20}\]
+If we integrate the $\bnabla$ by parts, we get
+\[H_{fi}^1=N\vect A_0\cdot\vect p_f\int e^{-i\vect p_f\cdot\vect r/\hbar}e^{-r/a_0}\,d^3\vect r\tag{18.5.21}\]
+% Source PDF 523
+\origpage{504}%
+(It should now be clear why we prefer the $\vect A_0\cdot\vect P$ form of $H^1$ to the $\vect A_0\cdot\vect R$ form.) If we choose the $z$ axis along $\vect p_f$, the $\vect r$ integral becomes
+\begin{align*}
+&\int_0^\infty\int_{-1}^1\int_0^{2\pi}e^{-ip_fr\cos\theta/\hbar}e^{-r/a_0}r^2\,dr\,d(\cos\theta)\,d\phi\\
+&\quad=2\pi\int_0^\infty\left(\frac{e^{-ip_fr/\hbar}-e^{ip_fr/\hbar}}{-ip_fr/\hbar}\right)e^{-r/a_0}r^2\,dr\\
+&\quad=\frac{2\pi\hbar i}{p_f}\left[-\pd{}{(1/a_0)}\right]\int_0^\infty[e^{-(1/a_0+ip_f/\hbar)r}-e^{-(1/a_0-ip_f/\hbar)r}]\,dr\\
+&\quad=\frac{8\pi/a_0}{[(1/a_0)^2+(p_f/\hbar)^2]^2}\tag{18.5.22}
+\end{align*}
+Feeding this into Eq.~(18.5.5), and the resulting expression into the golden rule, we get the transition rate
+\begin{align*}
+R_{i\to f}&=\frac{2\pi}\hbar\cdot\left(\frac e{2mc}\right)^2\frac1{8\pi^3\hbar^3}\frac1{\pi a_0^3}\frac{|\vect A_0\cdot\vect p_f|^264\pi^2a_0^6}{[1+(p_fa_0/\hbar)^2]^4}\\
+&\quad\times\delta(E_f^0-E_i^0-\hbar\omega)\tag{18.5.23}
+\end{align*}
+Now the time has come to tackle the $\delta$ function. The $\delta$ function gives a singular probability distribution for finding a final electron in a state of \emph{mathematically precise momentum} $\vect p_f$. This probability is of little interest in practice, where one sets up a detector with a finite opening angle $d\Omega$ and asks how many electrons come into it with magnitude of momentum between $p_f$ and $p_f+dp_f$ (see Fig.~18.4). The $\delta$ function tells us that electron momenta are concentrated at
+\[\frac{p_f^2}{2m}=E_i^0+\hbar\omega\]
+\begin{figure}[htbp]
+  \centering\input{figures/fig18_04}
+  \caption{The photoelectric effect. In any realistic experiment, the resolution in energy and angle are finite. One asks how many electrons come into the cone of solid angle $d\Omega$ with magnitude of momentum between $p$ and $p+dp$.}
+\end{figure}%
+% Source PDF 524
+\origpage{505}%
+The contribution from this region is obtained by integrating the $\delta$ function over $p_f$. Using
+\[\delta\left(\frac{p_f^2}{2m}-E_i^0-\hbar\omega\right)=\frac m{p_f}\delta\{p_f-[2m(E_i^0+\hbar\omega)]^{1/2}\}\tag{18.5.24}\]
+we get the rate of transition into the detector to be
+\begin{align*}
+R_{i\to d\Omega}&=\frac{2\pi}\hbar|H_{fi}^1|^2mp_f\,d\Omega\\
+&=\frac{4a_0^3e^2p_f|\vect A_0\cdot\vect p_f|^2}{m\pi\hbar^4c^2[1+(p_fa_0/\hbar)^2]^4}\,d\Omega\tag{18.5.25}
+\end{align*}
+\{In this and all following expressions, $p_f=[2m(E_i^0+\hbar\omega)]^{1/2}$.\} Note that the rate depends only on the magnitude of the applied field $\vect A_0$, the angle between the polarization $\vect A_0$ and the outgoing momentum, and the magnitude of $\vect p_f$ or equivalently $\omega$, the frequency of radiation. The formula above tells us that the electron likes to come parallel to $\vect A_0$, that is, to the electric field which rips it out of the atom. The direction of the incident radiation does not appear because we set $e^{i\vect k\cdot\vect r}=1$. If we keep the $e^{i\vect k\cdot\vect r}$ factor it will be seen that the electron momentum is also biased toward $\vect k$, reflecting the $\hbar\vect k$ momentum input.
+
+\exercise{18.5.1*} (1) By going through the derivation, argue that we can take the $e^{i\vect k\cdot\vect r}$ factor into account exactly, by replacing $\vect p_f$ by $\vect p_f-\hbar\vect k$ in Eq.~(18.5.19).
+
+(2) Verify the claim made above about the electron momentum distribution.
+\exend
+
+If we integrate $R_{i\to d\Omega}$ over all angles, we get the total rate for ionization. Choosing $\vect A_0$ along the $z$ axis for convenience, we find
+\begin{align*}
+R_{i\to\text{all}}&=\frac{4a_0^3e^2p_f^3|\vect A_0|^2}{m\pi\hbar^4c^2[1+(p_fa_0/\hbar)^2]^4}\iint\cos^2\theta\,d(\cos\theta)\,d\phi\\
+&=\frac{16a_0^3e^2p_f^3|\vect A_0|^2}{3m\hbar^4c^2[1+(p_fa_0/\hbar)^2]^4}\tag{18.5.26}
+\end{align*}
+Since this is the rate of ionization, and each ionization takes energy $\hbar\omega$ from the beam, the energy absorption rate is
+\[\frac{dE_{\text{abs}}}{dt}=\hbar\omega\cdot R_{i\to\text{all}}\tag{18.5.27}\]
+Now the beam brings in energy at the rate $\omega^2|\vect A_0|^2/8\pi c$ per unit area. Suppose we place, transverse to this beam, a perfectly absorbing disk of area $\sigma$. It will absorb
+% Source PDF 525
+\origpage{506}%
+energy at the rate
+\[\frac{dE_{\text{abs}}}{dt}=\frac{\sigma\cdot|\vect A_0|^2\omega^2}{8\pi c}\tag{18.5.28}\]
+By comparing Eqs.~(18.5.27) and (18.5.28), we see that we can associate with the atom a \emph{photoelectric cross section}
+\begin{align*}
+\sigma&=\frac{8\pi c}{|\vect A_0|^2\omega^2}\cdot\hbar\omega\cdot R_{i\to\text{all}}\tag{18.5.29}\\
+&=\frac{128a_0^3\pi e^2p_f^3}{3m\hbar^3\omega c[1+p_f^2a_0^2/\hbar^2]^4}\tag{18.5.30}
+\end{align*}
+in the sense that if an ensemble of $N$ ($N$ large) nonoverlapping (separation $\gg a_0$) hydrogen atoms is placed in the way of the beam, the ensemble will absorb energy like a perfectly absorbent disk of area $N\sigma$. We can also associate a \emph{differential cross section} $d\sigma/d\Omega$, with the energy flowing into a solid angle $d\Omega$:
+\begin{align*}
+\frac{d\sigma}{d\Omega}&=\frac{8\pi c}{|\vect A_0|^2\omega^2}\hbar\omega R_{i\to d\Omega}\\
+&=\frac{32a_0^3e^2p_f^3\cos^2\theta}{mc\omega\hbar^3[1+p_f^2a_0^2/\hbar^2]^4}\tag{18.5.31}
+\end{align*}
+In the region where $p_fa_0/\hbar\gg1$, the formula simplifies to
+\[\frac{d\sigma}{d\Omega}=\frac{32e^2\hbar^5\cos^2\theta}{mc\omega p_f^5a_0^5}\tag{18.5.32}\]
+
+\exercise{18.5.2*} (1) Estimate the photoelectric cross section when the ejected electron has a kinetic energy of 10 Ry. Compare it to the atom's geometric cross section $\simeq\pi a_0^2$.
+
+(2) Show that if we consider photoemission from the $1s$ state of a charge $Z$ atom, $\sigma\propto Z^5$, in the limit $p_fa_0/Z\hbar\gg1$.
+\exend
+
+\subhead{Field Quantization}
+
+The\fn{The treatment of this advanced topic will be somewhat concise. You are urged to work out the missing steps if you want to follow it in depth. (This note is attached to the heading in the original.)} general formalism, illustrated by the preceding example, may be applied to a host of other phenomena involving the interaction of atoms with radiation. The results are always in splendid agreement with experiment as long as the electromagnetic field is of macroscopic strength. The breakdown of the above formalism for weak fields is most dramatically illustrated by the following example. Consider a hydrogen atom in free space (the extreme case of weak field) in the state $\ket{2,l,m}$. What is the rate of decay to the ground state? Our formalism gives an unambiguous answer of
+% Source PDF 526
+\origpage{507}%
+zero, for free space corresponds to $\vect A=0$ (in the Coulomb gauge), so that $H^1=0$ and the atom should be in the stationary state $\ket{2,l,m}$ forever. But it is found experimentally that the atom decays at a rate $R\simeq10^9$ second$^{-1}$, or has a mean lifetime $\tau\simeq10^{-9}$ second. In fact, all excited atoms are found to decay spontaneously in free space to their ground states. This phenomenon cannot be explained within our formalism.
+
+So are we to conclude that our description of free space (which should be the simplest thing to describe) is inadequate? Yes! The description of free space by $\vect A=\dot{\vect A}=0$ is \emph{classical}; it is like saying that the ground state of the oscillator is given by $x=p=0$. Now, we know that if the oscillator is treated quantum mechanically, only the \emph{average} quantities $\mel0X0$ and $\mel0P0$ vanish in the ground state, and that there are nonzero fluctuations $(\Delta X)^2=\mel0{X^2}0$ and $(\Delta P)^2=\mel0{P^2}0$ about these mean values. In the same way, if the electromagnetic field is treated quantum mechanically, it will be found that free space (which is the ground state of the field) is described by $\langle\vect A\rangle=\langle\dot{\vect A}\rangle=0$ (where $\vect A$ and $\dot{\vect A}$ are \emph{operators})\fn{We depart from our convention here and denote classical and quantum field variables by the \emph{same symbols}, because this is what everyone does in this case.} with nonvanishing fluctuations $(\Delta\vect A)^2$, $(\Delta\dot{\vect A})^2$. The free space is dormant only in the average sense; there are always quantum fluctuations of the fields about these mean values. It is these fluctuations that trigger spontaneous decay.
+
+As long as we restrict ourselves to macroscopic fields, the quantum and classical descriptions of the field become indistinguishable. This is why in going from classical to quantum mechanics, i.e., in going from $\Ham^1=(e/mc)\vect A\cdot\vect p$ to $H^1=(e/mc)\vect A\cdot\vect P$, we merely promoted $\vect p$ to the operator $\vect P$, but let $\vect A$ continue to be the classical field. For this reason, this treatment is called the \emph{semiclassical treatment}. We now turn to the full quantum mechanical treatment in which $\vect A$ will become an operator as well.
+
+The basic idea behind quantizing the field is familiar: one finds a complete set of \emph{canonical} coordinates and momenta to describe the classical field, and promotes them to operators obeying canonical commutation relations. One then takes $\Ham$, which is just the field energy written in terms of the canonical variables, and obtains $H$ by the usual substitution rule. But there are many obstacles, as we shall see.
+
+Let us start with the coordinates of the field. If we decide to describe it in terms of the potentials, we have, at each point in space $\vect r$, four real coordinates $(\phi(\vect r),\vect A(\vect r))$.\fn{Now $\vect r$ is just a label on the field coordinates and not a dynamical variable.} Now, we already know that these coordinates are not entirely physical, in that they can be gauge transformed with no observable consequences. For them to be physical, we must constrain them to a point where there is no residual gauge freedom, say by imposing the Coulomb gauge conditions. Although we shall do so eventually, we treat them as genuine coordinates for the present.
+
+What are the momenta conjugate to these coordinates? To find out, we turn to the Lagrangian:\fn{If you are unfamiliar with this $\Lag$: Recall that the field energy is $\int(1/8\pi)\cdot[|\vect E|^2+|\vect B|^2]\,d^3\vect r$, Eq.~(18.4.24). Write this in the gauge $\phi=0$ and change the sign of the term that corresponds to ``potential energy.'' The above result is just the generalization to the gauge with $\phi\ne0$. (This note is attached to the equation itself in the original.)}
+\[\Lag=\frac1{8\pi}\int[|\vect E|^2-|\vect B|^2]\,d^3\vect r=\frac1{8\pi}\int\left[\left|-\frac1c\pd{\vect A}t-\bnabla\phi\right|^2-|\bnabla\times\vect A|^2\right]d^3\vect r\tag{18.5.33}\]
+% Source PDF 527
+\origpage{508}%
+which, when varied with respect to the potentials, gives Maxwell's equations.\fn{See for example, H. Goldstein, \emph{Classical Mechanics}, Addison-Wesley, Reading, Massachusetts (1965), page 366.} The momentum conjugate to each ``coordinate'' is the derivative of $\Lag$ with respect to the corresponding ``velocity.'' It follows that the momentum conjugate to $\phi(\vect r)$ vanishes (at each point $\vect r$ in space), for $\dot\phi(\vect r)$ does not appear in $\Lag$.\ednote{The dot on the second $\phi(\vect r)$ in this sentence is missing in the original.} The fact that we are dealing with a coordinate whose conjugate momentum vanishes \emph{identically} tells us that we can not follow the canonical route. But fortunately for us, we have the freedom to work in a gauge where $\phi=0$. So hereafter we can forget all about $\phi$ and its vanishing conjugate momentum. In particular, we can set $\phi=0$ in Eq.~(18.5.33).
+
+Consider now the coordinates $\vect A(\vect r)$. To find $\Pi_i(\vect r_0)$, the momentum conjugate to $A_i(\vect r_0)$, we use the relation
+\[\Pi_i(\vect r_0)=\pd\Lag{\dot A_i(\vect r_0)}\]
+In differentiating $\Lag$ with respect to $\dot A_i(\vect r_0)$, we treat the integral in Eq.~(18.5.33) over $\vect r$ as a sum over the continuous index $\vect r$. The partial derivative picks out just the term in the sum carrying the index $\vect r=\vect r_0$ (because the velocities at different points are independent variables) and gives\fn{A more formal treatment is the following. If, say, $\Lag=\sum_i\dot q_i^2$, then we know
+\[p_j=\pd\Lag{\dot q_j}=\sum_i2\dot q_i\pd{\dot q_i}{\dot q_j}=\sum_i2\dot q_i\delta_{ij}=2\dot q_j\]
+Likewise if
+\[\Lag=\int\sum_i\dot A_i^2(\vect r)\,d^3\vect r\]
+\begin{align*}
+\pd\Lag{\dot A_j(\vect r_0)}&=\int\sum_i2\dot A_i(\vect r)\pd{\dot A_i(\vect r)}{\dot A_j(\vect r_0)}\,d^3\vect r\\
+&=\int\sum_i2\dot A_i(\vect r)\delta_{ij}\delta^3(\vect r-\vect r_0)\,d^3\vect r=2\dot A_j(\vect r_0)
+\end{align*}}
+\[\Pi_i(\vect r_0)=\frac1{4\pi c^2}\dot A_i(\vect r_0)=\frac{-E_i(\vect r_0)}{4\pi c}\tag{18.5.34}\]
+or in vector form (dropping the subscript 0 on $\vect r$)
+\[\bm\Pi(\vect r)=\frac1{4\pi c^2}\dot{\vect A}=-\frac{\vect E}{4\pi c}\tag{18.5.35}\]
+Note that $\bm\Pi$ is essentially the electric field.
+
+The natural thing to do at this point would be to promote $\vect A$ and $\bm\Pi$ to quantum operators obeying canonical commutation rules, and obtain the quantum Hamiltonian $H$ by the substitution rule. But if we did this, we would not be dealing with
+% Source PDF 528
+\origpage{509}%
+electrodynamics. The reason is classical and is as follows. Consider the Lagrangian in Eq.~(18.5.33) with $\phi$ set equal to 0. By varying it with respect to the components of $\vect A$ we get the vector equation
+\[\nabla^2\vect A-\frac1{c^2}\pdd{\vect A}t-\bnabla(\bnabla\cdot\vect A)=0\tag{18.5.36}\]
+which is just
+\[\bnabla\times\vect B-\frac1c\pd{\vect E}t=0\]
+in the gauge with $\phi=0$. Two other equations
+\begin{gather*}
+\bnabla\cdot\vect B=0\\
+\bnabla\times\vect E+\frac1c\pd{\vect B}t=0
+\end{gather*}
+are identically satisfied if we write $\vect E$ and $\vect B$ in terms of $\vect A$. (Recall how the potentials were introduced in the first place.) As for the other Maxwell equation, Gauss's law,
+\[\bnabla\cdot\vect E=0\]
+it does not follow from anything. (We would get this if we varied $\Lag$ with respect to $\phi$, but we have eliminated $\phi$ from the picture.) It must therefore be appended as an \emph{equation of constraint} on the momentum $\bm\Pi$, which is just $\vect E$ times a constant. (In contrast to an equation of motion, which has time derivatives in it, an equation of constraint is a relation among the variables at a given time. It signifies that the variables are not independent.) The constraint
+\[\bnabla\cdot\bm\Pi=0\tag{18.5.37}\]
+tells us that the components of momenta at nearby points are not independent. (Think of the derivatives in $\bnabla$ as differences.) We deduce an important feature of the constraint if we take the divergence of Eq.~(18.5.36):
+\[0=\bnabla\cdot\nabla^2\vect A-\frac1{c^2}\pdd{}t\bnabla\cdot\vect A-\nabla^2\bnabla\cdot\vect A\to\pd{}t(\bnabla\cdot\bm\Pi)=0\tag{18.5.38}\]
+In other words, the theory without the constraint has a conserved quantity $\bnabla\cdot\bm\Pi$, and electrodynamics corresponds to the subset of trajectories in which this constant of motion is zero. Furthermore, if we limit ourselves to these trajectories, we see that $\bnabla\cdot\vect A$ is also a constant of motion. [Write Eq.~(18.5.37) as $\bnabla\cdot\dot{\vect A}=0$.] We shall choose this constant to be zero, i.e., work in Coulomb gauge.
+
+How are we to quantize this theory? One way is to ignore the constraints and to quantize the general theory and then try to pick out the subset of solutions (in
+% Source PDF 529
+\origpage{510}%
+the quantum theory) that correspond to electrodynamics. This can be done but is very hard. Let us therefore tackle the constraints at the classical level. The first problem they pose is that they render the variables $\vect A$ and $\bm\Pi$ noncanonical, and we do not have a recipe for quantizing noncanonical variables. Let us verify that the constraints indeed imply that $\vect A$ and $\bm\Pi$ are noncanonical. Had they been canonical, they would have obeyed the generalizations of
+\[\{q_i,p_j\}=\delta_{ij}\]
+(with all other PB zero), namely,
+\[\{A_i(\vect r),\Pi_j(\vect r')\}=\delta_{ij}\delta^3(\vect r-\vect r')\tag{18.5.39}\]
+(with all other PB zero.) But if we take the divergence of $\vect A$ with respect to $\vect r$ or $\bm\Pi$ with respect to $\vect r'$, we get zero on the left-hand side but not on the right-hand side.
+
+What we would like to do is the following. We would like to trade $\vect A$ and $\bm\Pi$ for a new set of variables that are fewer in number but have the constraints built into them. (This would be like trading the variables $x$, $y$, and $z$ constrained by $x^2+y^2+z^2=a^2$ for the angles $\theta$ and $\phi$ on a sphere of radius $a$.) These variables and the corresponding momenta would be canonical and would automatically reproduce electrodynamics if we start with $\Ham$ written in terms of these. To quantize, we promote these variables to operators obeying canonical commutation rules. The Hamiltonian and other operators would then be obtained by the substitution rule.
+
+Now the problem with the constraints
+\[\bnabla\cdot\vect A=0,\qquad\bnabla\cdot\bm\Pi=0\tag{18.5.40}\]
+called \emph{transversality constraints} (for a reason that will follow) is that they are not algebraic, but differential equations. To render them algebraic, we will trade $\vect A$ and $\bm\Pi$ for their Fourier transforms, since differential equations in coordinate space become algebraic when Fourier transformed. It is our hope that the algebraic constraints among the Fourier coefficients will be easier to implement. We will find that this is indeed the case. We will also find a bonus when we are done: the Fourier coefficients are normal coordinates; i.e., when we express the Hamiltonian
+\[\Ham=\frac1{8\pi}\int[16\pi^2c^2|\bm\Pi|^2+|\bnabla\times\vect A|^2]\,d^3\vect r\tag{18.5.41}\]
+(which is obtained from $\Lag$ by changing the sign of the potential energy term and eliminating $\dot{\vect A}$ in favor of $\bm\Pi$) in terms of these, it becomes a sum over oscillator Hamiltonians of decoupled oscillators. This result could have been anticipated for the following reason. If we use the relation $|\bnabla\times\vect A|^2=-\vect A\cdot\nabla^2\vect A$, valid when $\bnabla\cdot\vect A=0$, we get
+\[\Ham=\frac1{8\pi}\int\sum_i\sum_j[16\pi^2c^2\Pi_i(\vect r)\delta_{ij}\Pi_j(\vect r)-A_i(\vect r)\nabla^2\delta_{ij}A_j(\vect r)]\,d^3\vect r\tag{18.5.42}\]
+% Source PDF 530
+\origpage{511}%
+which is of the same form as Eq.~(7.1.10). [Remember that when we sandwich the derivative operator or the identity operator between two elements of function space, there will be only one (explicit) sum over the continuous index $\vect r$, the other one being eaten up by the delta functions in the matrix elements.] As the normal modes are the eigenvectors of $\nabla^2$ (which we know are plane waves) the passage to the Fourier coefficients is the passage to normal coordinates.
+
+With all these preliminaries out of the way, let us turn to the Fourier transform of the \emph{unconstrained} $\vect A$:
+\[\vect A(\vect r)=\int[\vect a(\vect k)e^{i\vect k\cdot\vect r}+\vect a^*(\vect k)e^{-i\vect k\cdot\vect r}]\,d^3\vect k\tag{18.5.43}\]
+This expansion deserves a few comments.
+
+(1) Since we are Fourier transforming a vector $\vect A$, the Fourier coefficients are vectors $\vect a(\vect k)$. [You may view Eq.~(18.5.43) as giving three Fourier expansions, one for each component of $\vect A$.]
+
+(2) Since $\vect A(\vect r)$ is a \emph{real} function, the Fourier coefficient at $\vect k$ and $-\vect k$ must be complex conjugates. Our expansion makes this apparent. Stated differently, one \emph{real} vector function $\vect A$ in coordinate space cannot specify one \emph{complex} vector function $\vect a(\vect k)$ in $\vect k$ space: if we multiply both sides with $e^{-i\vect k_0\cdot\vect r}$ and integrate over $\vect r$, we find that this is indeed the case:
+\[\int e^{-i\vect k_0\cdot\vect r}\vect A(\vect r)\,d^3\vect r=(2\pi)^3[\vect a(\vect k_0)+\vect a^*(-\vect k_0)]\tag{18.5.44}\]
+i.e., $\vect A(\vect r)$ is seen to determine only the combination $\vect a(\vect k)+\vect a^*(-\vect k)$. We shall exploit this point shortly.
+
+(3) There is no time argument shown in Eq.~(18.5.43) because we view it as linear relations between two sets of coordinates, such as the relations
+\begin{gather*}
+x_1=\frac{x_{\mathrm I}+x_{\mathrm{II}}}{2^{1/2}}\\
+x_2=\frac{x_{\mathrm I}-x_{\mathrm{II}}}{2^{1/2}}
+\end{gather*}
+which are understood to be true at all times. The discrete labels 1, 2, I, and II are replaced here by the continuous labels $\vect r$ and $\vect k$.
+
+We similarly expand $\bm\Pi$ (before the transversality constraint is imposed) as
+\[\bm\Pi(\vect r)=\frac1{4\pi ic}\int k[\vect a(\vect k)e^{i\vect k\cdot\vect r}-\vect a^*(\vect k)e^{-i\vect k\cdot\vect r}]\,d^3\vect k\tag{18.5.45}\]
+The factor $(k/4\pi ic)$ is pulled out to simplify future manipulations. Note that the same function $\vect a(\vect k)$ appears here. There is no conflict, since $\bm\Pi(\vect r)$ determines a different
+% Source PDF 531
+\origpage{512}%
+combination:
+\[\int\bm\Pi(\vect r)e^{-i\vect k_0\cdot\vect r}\,d^3\vect r=\frac{(2\pi)^3}{4\pi ic}k_0[\vect a(\vect k_0)-\vect a^*(-\vect k_0)]\tag{18.5.46}\]
+
+It is clear that Eqs.~(18.5.44) and (18.5.46) may be solved for $\vect a(\vect k)$ in terms of $\vect A$ and $\bm\Pi$: the two real vector functions $\vect A(\vect r)$ and $\bm\Pi(\vect r)$ determine one complex vector function $\vect a(\vect k)$. Consider now the vector $\vect a(\vect k)$ at a given $\vect k$. We can expand it in terms of any three orthonormal vectors. Rather than choose them to be the unit vectors along the $x$, $y$, and $z$ directions, let us choose them (with an eye on the constraints) as a function of $\vect k$, in the following way:
+\[\begin{aligned}
+&\left.\begin{aligned}\bm\varepsilon(\vect k1)\\\bm\varepsilon(\vect k2)\end{aligned}\right\}\quad\text{orthonormal vectors in the plane perpendicular to }\vect k\\
+&\;\bm\varepsilon(\vect k3)\quad\;\;\text{a unit vector parallel to }\vect k
+\end{aligned}\tag{18.5.47}\]
+If we now expand $\vect a(\vect k)$ (at each $\vect k$) as
+\[\vect a(\vect k)=\sum_{\lambda=1}^3(c^2/4\pi^2\omega)^{1/2}a(\vect k\lambda)\bm\varepsilon(\vect k\lambda)\tag{18.5.48}\]
+(where $\omega=kc$) and feed this into the expansions for $\vect A$ and $\bm\Pi$, we get
+\begin{gather*}
+\vect A(\vect r)=\sum_\lambda\int\left(\frac{c^2}{4\pi^2\omega}\right)^{1/2}[a(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{i\vect k\cdot\vect r}+a^*(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{-i\vect k\cdot\vect r}]\,d^3\vect k\tag{18.5.49a}\\
+\bm\Pi(\vect r)=\sum_\lambda\int\frac1i\left(\frac\omega{64\pi^4c^2}\right)^{1/2}[a(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{i\vect k\cdot\vect r}-a^*(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{-i\vect k\cdot\vect r}]\,d^3\vect k\tag{18.5.49b}
+\end{gather*}
+
+These equations relate the old coordinates---three real components of $\vect A$ and three real components of $\bm\Pi$ at each point in $\vect r$ space---to three complex components of $\vect a$ at each point in $\vect k$ space. Since $\vect A$ and $\bm\Pi$ are canonical variables before we impose transversality, their PB are
+\[\begin{aligned}
+\{A_i(\vect r),A_j(\vect r')\}&=0\\
+\{\Pi_i(\vect r),\Pi_j(\vect r')\}&=0\\
+\{A_i(\vect r),\Pi_j(\vect r')\}&=\delta_{ij}\delta^3(\vect r-\vect r')
+\end{aligned}\tag{18.5.50}\]
+From these we may deduce (after some hard work) that
+\[\begin{gathered}
+\{a(\vect k\lambda),a(\vect k'\lambda')\}=0=\{a^*(\vect k\lambda),a^*(\vect k'\lambda')\}\\
+\{a(\vect k\lambda),a^*(\vect k'\lambda')\}=-i\delta_{\lambda\lambda'}\delta^3(\vect k-\vect k')
+\end{gathered}\tag{18.5.51}\]
+
+% Source PDF 532
+\origpage{513}%
+We now address the problem of imposing the constraints, i.e., of regaining electrodynamics. The conditions $\bnabla\cdot\vect A=0$ and $\bnabla\cdot\bm\Pi=0$ tell us [when we apply them to Eqs.~(18.5.43) and (18.5.45) and project both sides onto some given $\vect k$],
+\begin{gather*}
+\vect k\cdot[\vect a(\vect k)+\vect a^*(-\vect k)]=0\\
+\vect k\cdot[\vect a(\vect k)-\vect a^*(-\vect k)]=0
+\end{gather*}
+from which we deduce that
+\[\vect k\cdot\vect a(\vect k)=0\tag{18.5.52}\]
+The two differential equations of constraint have reduced, as anticipated, to (a complex) algebraic constraint. Imposing it on Eq.~(18.5.48), we find [using $\vect k\cdot\bm\varepsilon(\vect k,1\text{ or }2)=0$],\ednote{The number of the next equation is printed (18.5.33) in the original.}
+\[a(\vect k3)=0\tag{18.5.53}\]
+Thus the constraint tells us something very simple: every $a(\vect k3)$ is zero. (Since it forces $\vect a(\vect k)$ to lie in a plane transverse to $\vect k$, we call it the transversality constraint). Implementation of the transversality constraint is very simple in momentum space: hereafter we let $\lambda$ take on only the values 1 and 2. Also, setting $a(\vect k3)=0$ does not change the PB between the remaining $a$'s. Equation (18.5.49) for $\vect A$ and $\bm\Pi$ continues to hold, with $\lambda$ so restricted. However, these fields are now guaranteed to meet the transversality conditions.
+
+Now for the other nice feature of these conditions. If we express $\Ham$ in terms of these, we get
+\[\Ham=\sum_{\lambda=1}^2\int\omega[a^*(\vect k\lambda)a(\vect k\lambda)]\,d^3\vect k\tag{18.5.54}\]
+Thus $a(\vect k\lambda)$ are normal coordinates in the sense that $\Ham$ contains no cross terms between $a$'s carrying different labels. If we want to get the familiar oscillators, we define real variables
+\[\begin{aligned}
+q(\vect k\lambda)&=\frac1{(2\omega)^{1/2}}[a(\vect k\lambda)+a^*(\vect k\lambda)]\\
+p(\vect k\lambda)&=\frac1i\left(\frac\omega2\right)^{1/2}[a(\vect k\lambda)-a^*(\vect k\lambda)]
+\end{aligned}\tag{18.5.55}\]
+which satisfy the canonical PB relations [as you may verify by combining Eqs.~(18.5.51) and (18.5.55)]. In terms of these variables
+\[\Ham=\sum_\lambda\int\left[\frac12p^2(\vect k\lambda)+\frac{\omega^2}2q^2(\vect k\lambda)\right]d^3\vect k\tag{18.5.56}\]
+
+% Source PDF 533
+\origpage{514}%
+Thus we find that the radiation field is equivalent to a collection of decoupled oscillators: there is an oscillator at each $\vect k$ and $\lambda$ ($=1$ or 2) with frequency $\omega=kc$. The quantization of the radiation field then reduces to the quantization of the oscillator, which has already been accomplished in Chapter 7.
+
+Since $q(\vect k\lambda)$ and $p(\vect k\lambda)$ are independent canonical coordinates describing the field, we can quantize the field by promoting these to operators $Q$ and $P$ obeying canonical commutation rules:
+\[[Q(\vect k\lambda),P(\vect k'\lambda')]=i\hbar\{q,p\}=i\hbar\delta_{\lambda\lambda'}\delta^3(\vect k-\vect k')\]
+with all other commutators vanishing. As in the case of a single oscillator, it proves useful to work with the combination
+\[a(\vect k\lambda)=\left(\frac\omega{2\hbar}\right)^{1/2}Q+i\left(\frac1{2\omega\hbar}\right)^{1/2}P\]
+and its adjoint\fn{A small point, in case you are following all the details: $a$ and $a^\dagger$ above are the operators corresponding to the classical variables $a/\hbar^{1/2}$ and $a^*/\hbar^{1/2}$. To see this, invert Eq.~(18.5.55). All we need hereafter are Eqs.~(18.5.57)--(18.5.59). (This note is attached to the number of the equation in the original.)}
+\[a^\dagger(\vect k\lambda)=\left(\frac\omega{2\hbar}\right)^{1/2}Q-i\left(\frac1{2\omega\hbar}\right)^{1/2}P\tag{18.5.57}\]
+which obey
+\[[a(\vect k\lambda),a^\dagger(\vect k'\lambda')]=\delta_{\lambda\lambda'}\delta^3(\vect k-\vect k')\tag{18.5.58}\]
+and in terms of which $\vect A$ and $\bm\Pi$,\fn{We use the same symbols for the classical and quantum variables in order to follow a widely used convention in this case. It should be clear from the context which is which.} which are now Hermitian operators, are given by
+\begin{gather*}
+\vect A=\sum_\lambda\int\left(\frac{\hbar c^2}{4\pi^2\omega}\right)^{1/2}[a(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{i\vect k\cdot\vect r}+a^\dagger(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{-i\vect k\cdot\vect r}]\,d^3\vect k\tag{18.5.59a}\\
+\bm\Pi=\sum_\lambda\int\frac1i\left(\frac{\hbar\omega}{64\pi^4c^2}\right)^{1/2}[a(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{i\vect k\cdot\vect r}-a^\dagger(\vect k\lambda)\bm\varepsilon(\vect k\lambda)e^{-i\vect k\cdot\vect r}]\,d^3\vect k\tag{18.5.59b}
+\end{gather*}
+To find $H$, we first symmetrize $\Ham$, i.e., $a^*a\to\frac12(a^*a+aa^*)$, make the operator substitution, and use Eq.~(18.5.58), to get
+\[H=\sum_\lambda\int[a^\dagger(\vect k\lambda)a(\vect k\lambda)+\tfrac12]\hbar\omega\,d^3\vect k\tag{18.5.60}\]
+
+% Source PDF 534
+\origpage{515}%
+Let us now consider the eigenstates of $H$. In the field ground state $\ket0$, all the oscillators are in their respective ground states. Thus any lowering operator will annihilate $\ket0$:
+\[a(\vect k\lambda)\ket0=0\qquad\text{for all }\vect k,\lambda\tag{18.5.61}\]
+The energy of this state, called the vacuum state or simply \emph{vacuum}, is
+\[E_0=\sum_\lambda\int\frac{\hbar\omega}2\,d^3\vect k\tag{18.5.62}\]
+which is the sum over the zero point energies of the oscillators. This constant energy $E_0$ has no physical consequences.
+
+We now verify the results claimed earlier. In this ground state
+\[\begin{aligned}
+\mel0{\vect A}0&\sim\mel0{(a+a^\dagger)}0=0\\
+\mel0{\bm\Pi}0&\sim\mel0{(a-a^\dagger)}0=0
+\end{aligned}\tag{18.5.63}\]
+In the above equation we have omitted a lot of irrelevant factors; only the central idea---that $\vect A$ and $\bm\Pi$ are linear combinations of creation and destruction operators and hence have no diagonal matrix elements in $\ket0$---is emphasized. On the other hand,
+\[\begin{aligned}
+\mel0{\,|\vect A|^2}0&\ne0\\
+\mel0{\,|\bm\Pi|^2}0&\ne0
+\end{aligned}\tag{18.5.64}\]
+for the same reason that $\langle X^2\rangle\ne0$, $\langle P^2\rangle\ne0$ for a single oscillator.
+
+If we act on $\ket0$ with one of the raising operators, we get
+\[a^\dagger(\vect k\lambda)\ket0=\ket{\vect k\lambda}\tag{18.5.65}\]
+where the labels $\vect k$ and $\lambda$ tell us that the oscillator bearing that label has gone to its first excited level. This state has energy $\hbar\omega=\hbar kc$ above $E_0$ as may be verified by letting $H$ act on it and using Eqs.~(18.5.58) and (18.5.61). What about the momentum content? Any standard textbook on electrodynamics will tell us that the momentum of the field is given, in classical physics, by
+\[\mathcal P=\frac1{4\pi c}\int(\vect E\times\vect B)\,d^3\vect r\tag{18.5.66}\]
+If we calculate the corresponding quantum operator we will find that it is given by
+\[\vect P=\sum_\lambda\int[a^\dagger(\vect k\lambda)a(\vect k\lambda)]\hbar\vect k\,d^3\vect k\tag{18.5.67}\]
+% Source PDF 535
+\origpage{516}%
+It is clear on inspection or explicit operation that
+\[\vect P\ket{\vect k\lambda}=\hbar\vect k\ket{\vect k\lambda}\tag{18.5.68}\]
+Thus the state $\ket{\vect k\lambda}$ has momentum $\hbar\vect k$.
+
+If we apply $a^\dagger(\vect k\lambda)$ on the vacuum $n$ times, we will create a state with energy $n\hbar\omega$ and momentum $n\hbar\vect k$. This allows us to view the action of $a^\dagger(\vect k\lambda)$ as the creation of particles of momenta $\hbar\vect k$ and energy $\hbar\omega$. These particles, called photons, are massless since
+\[m^2c^4=E^2-c^2p^2=(\hbar\omega)^2-(\hbar kc)^2=0\tag{18.5.69}\]
+In terms of photons, we have the correspondence
+\[\begin{Bmatrix}\text{quantum state}\\\text{of field}\end{Bmatrix}\leftrightarrow\begin{Bmatrix}\text{quantum state of}\\\text{each oscillator}\end{Bmatrix}\leftrightarrow\begin{Bmatrix}\text{number of photons}\\\text{at each }\vect k\text{ and }\lambda\end{Bmatrix}\]
+
+For future use, let us obtain the wave function of the photon in the state $(\vect k,\lambda)$. We begin by deducing the normalization of the states. Combining Eqs.~(18.5.65) and (18.5.58) we get
+\begin{align*}
+\braket{\vect k'\lambda'}{\vect k\lambda}&=\mel0{a(\vect k'\lambda')a^\dagger(\vect k\lambda)}0\\
+&=\mel0{a^\dagger a+\delta_{\lambda\lambda'}\delta^3(\vect k-\vect k')}0\\
+&=\delta_{\lambda\lambda'}\delta^3(\vect k-\vect k')\tag{18.5.70}
+\end{align*}
+(assuming $\braket00=1$). The $\delta^3(\vect k-\vect k')$ factor and the fact that $\hbar\vect k$ is the momentum of the state tell us that the wave function corresponding to $\ket{\vect k,\lambda}$ is
+\[\psi\sim\frac1{(2\pi)^{3/2}}e^{i\vect k\cdot\vect r}\tag{18.5.71}\]
+We use the $\sim$ sign instead of the $\to$ sign because $\lambda$ has not entered the wave function yet. From the $\delta_{\lambda\lambda'}$ factor and the way $\lambda$ entered the picture in the first place, we conclude that $\lambda$ represents the polarization vector:
+\[\ket{\vect k\lambda}\to\frac{\bm\varepsilon(\vect k\lambda)e^{i\vect k\cdot\vect r}}{(2\pi)^{3/2}}\tag{18.5.72}\]
+You may be unhappy over the fact that unlike the $e^{i\vect k\cdot\vect r}/(2\pi)^{3/2}$ factor, which followed from analyzing the momentum content of the state [i.e., from the analysis of Eq.~(18.5.68)], the $\bm\varepsilon$ was pulled out of a hat. It too may be deduced, starting with angular momentum considerations. We do not do so here.
+
+Since the wave function of the photon is not a scalar, it has spin. Furthermore, since $\bm\varepsilon$ is a three-component object, the spin is unity. However, the requirement that $\vect k\cdot\bm\varepsilon=0$ imposes a constraint on the possible orientations of photon spin. Consider, for example, a photon moving along the $z$ axis. The condition $\vect k\cdot\bm\varepsilon=0$ tells us that
+% Source PDF 536
+\origpage{517}%
+$\bm\varepsilon$ cannot have a component along the $z$ axis. What does this mean? The component of $\bm\varepsilon$ parallel to the $z$ axis is characterized by the fact that it remains invariant under rotations around the $z$ axis, i.e., transforms like an $s_z=0$ state. So we conclude that the photon can have only $s_z=\pm\hbar$, but not $s_z=0$. More generally, the spin of the photon can only take values $\pm\hbar$ parallel to its momentum. The component of spin parallel to momentum is called \emph{helicity}. The transversality condition restricts the helicity to be $\pm\hbar$---it precludes helicity zero.\fn{The graviton, which is massless and has spin 2, also has only two helicity states, $\pm2\hbar$. This is a general feature of massless bosons with spin.}
+
+We consider one last feature of photons before turning to the problem that started this inquiry, namely, spontaneous decay. Consider a state with one photon in $(\vect k\lambda)$ and another in $(\vect k'\lambda')$:
+\[\ket{\vect k\lambda,\vect k'\lambda'}=a^\dagger(\vect k\lambda)a^\dagger(\vect k'\lambda')\ket0\tag{18.5.73}\]
+If we exchange the photon states we get the state
+\[\ket{\vect k'\lambda',\vect k\lambda}=a^\dagger(\vect k'\lambda')a^\dagger(\vect k\lambda)\ket0\tag{18.5.74}\]
+But since $[a^\dagger,a^\dagger]=0$, the two state vectors coincide, as they should for identical bosons.
+
+\subhead{Spontaneous Decay}
+
+Consider the spontaneous decay of the hydrogen atom from $\ket{2lm}$ to $\ket{100}$. The perturbing Hamiltonian is still given by the substitution rule
+\[\Ham^1=\frac e{mc}\vect A\cdot\vect p\to H^1=\frac e{mc}\vect A\cdot\vect P\tag{18.5.75}\]
+but the $\vect A$ in $H^1$ is now the operator in Eq.~(18.5.59a).
+
+The initial state of the system (atom + field) is
+\[\ket{i^0}=\ket{2lm}\otimes\ket0\tag{18.5.76}\]
+The final state is
+\[\ket{f^0}=\ket{100}\otimes\ket{\vect k\lambda}\tag{18.5.77}\]
+The perturbation $H^1$ is time independent ($\vect A$ is the operator in the Schr\"odinger picture) and
+\[E_f^0-E_i^0=E_{100}+\hbar\omega-E_{2lm}\tag{18.5.78}\]
+% Source PDF 537
+\origpage{518}%
+From Fermi's golden rule, we get\fn{In the photoelectric effect, the field is treated as an external time-dependent perturbation that acts on the atom, and the $\hbar\omega$ in the delta function reflects this time dependence. In the present case, the field is part of the system and the $\hbar\omega$ stands for the change in its energy.}
+\[R_{i\to f}=\frac{2\pi}\hbar\left|\bra{f^0}\frac e{mc}\vect A\cdot\vect P\ket{i^0}\right|^2\delta(E_{100}+\hbar\omega-E_{2lm})\tag{18.5.79}\]
+Consider
+\[\mel{f^0}{\vect A\cdot\vect P}{i^0}=\bra{100}\mel{\vect k\lambda}{\vect A}0\cdot\vect P\ket{2lm}\tag{18.5.80}\]
+Now, $\vect A$ is a sum over $a$'s and $a^\dagger$'s with different labels. The only relevant one is $a^\dagger(\vect k\lambda)$, which raises $\ket0$ to $\ket{\vect k\lambda}$. Thus, including the factors that accompany $a^\dagger(\vect k\lambda)$,\ednote{The sign of the exponent, here and in the next integral, is kept as printed. By (18.5.59a) the factor that accompanies $a^\dagger(\vect k\lambda)$ is $e^{-i\vect k\cdot\vect r}$. The dipole approximation below is not affected.}
+\[\mel{\vect k\lambda}{\vect A}0=\left(\frac{\hbar c^2}{4\pi^2\omega}\right)^{1/2}\bm\varepsilon(\vect k\lambda)e^{i\vect k\cdot\vect r}\tag{18.5.81}\]
+so that
+\[\mel{f^0}{\vect A\cdot\vect P}{i^0}=\left(\frac{\hbar c^2}{4\pi^2\omega}\right)^{1/2}\int\psi_{100}^*e^{i\vect k\cdot\vect r}\bm\varepsilon\cdot(-i\hbar\bnabla)\psi_{2lm}\,d^3\vect r\]
+In the dipole approximation, this becomes, upon using Eq.~(18.5.17),\fn{We are unfortunately forced to use the symbol $m$ for the mass as well as the $z$ component of angular momentum. It should be clear from the context what $m$ stands for.}
+\[\mel{f^0}{\vect A\cdot\vect P}{i^0}=\left(\frac{\hbar c^2}{4\pi^2\omega}\right)^{1/2}(im\omega)\int\psi_{100}^*\bm\varepsilon\cdot\vect r\psi_{2lm}\,d^3\vect r\tag{18.5.82}\]
+
+From parity considerations, it is clear that only $l=1$ is relevant. Writing $\bm\varepsilon\cdot\vect r$ in the spherical basis (recall Exercise 15.3.2),
+\begin{align*}
+\bm\varepsilon\cdot\vect r&=\sum_{-1}^{+1}(-1)^q\varepsilon_1^qr_1^{-q}\\
+&=-\varepsilon_1^1r_1^{-1}+\varepsilon_1^0r_1^0-\varepsilon_1^{-1}r_1^{+1}\tag{18.5.83}
+\end{align*}
+where
+\[\varepsilon_1^{\pm1}=\mp\frac{\varepsilon_x\pm i\varepsilon_y}{2^{1/2}},\qquad\varepsilon_1^0=\varepsilon_z\tag{18.5.84}\]
+% Source PDF 538
+\origpage{519}%
+and from Eq.~(12.5.42),
+\[r_1^{\pm1}=\left(\frac{4\pi}3\right)^{1/2}rY_1^{\pm1},\qquad r_1^0=\left(\frac{4\pi}3\right)^{1/2}rY_1^0\tag{18.5.85}\]
+we get
+\begin{align*}
+\int\psi_{100}^*\bm\varepsilon\cdot\vect r\psi_{21m}\,d^3\vect r&=\left(\frac{4\pi}3\right)^{1/2}\int R_{10}rR_{21}r^2\,dr\\
+&\quad\times\left[\int Y_0^{0*}(-\varepsilon_1^1Y_1^{-1}+\varepsilon_1^0Y_1^0-\varepsilon_1^{-1}Y_1^{+1})Y_1^m\,d\Omega\right]\\
+&=\left(\frac32\right)^{1/2}\frac{2^8}{3^5}\frac{a_0}{3^{1/2}}(+\varepsilon_1^1\delta_{m,+1}+\varepsilon_1^0\delta_{m,0}+\varepsilon_1^{-1}\delta_{m,-1})\tag{18.5.86}
+\end{align*}
+The evaluation of the integrals (like so many other steps in this high-speed treatment) is left as an exercise. The modulus squared of the above quantity is\ednote{The subscripts of $\delta$ are kept as printed. Compared with (18.5.86), $m=1$ and $m=-1$ are interchanged. The average that follows is the same either way.}
+\[\frac32\frac{2^{16}}{3^{10}}\frac{a_0^2}3[|\varepsilon_1^1|^2\delta_{m,-1}+|\varepsilon_1^0|^2\delta_{m,0}+|\varepsilon_1^{-1}|^2\delta_{m,1}]\]
+If we average over the three initial $m$'s (i.e., over an ensemble of such atoms randomly distributed with respect to $m$), this reduces to
+\[\frac32\frac{2^{16}}{3^{10}}\frac{a_0^2}3\cdot\frac13(\varepsilon_x^2+\varepsilon_y^2+\varepsilon_z^2)=\frac{2^{15}a_0^2}{3^{11}}\tag{18.5.87}\]
+Notice that the result is independent of the direction of $\bm\varepsilon$. This is to be expected since the atom has no sense of direction after the angular $(m)$ averaging. The transition rate is
+\[R_{\bar i\to f}=\frac{2\pi}\hbar\left(\frac e{mc}\right)^2\frac{\hbar c^2}{4\pi^2\omega}m^2\omega^2\frac{2^{15}a_0^2}{3^{11}}\delta(E_{100}+\hbar\omega-E_{2lm})\tag{18.5.88}\]
+where $\bar i$ means the initial state is averaged over all orientations.
+
+If we sum over all possible photon momenta and two possible polarizations at each momentum, we get, using
+\[\int\delta(E_{100}+\hbar\omega-E_{2lm})k^2\,dk\,d\Omega=\frac{4\pi k^2}{\hbar c}\]
+% Source PDF 539
+\origpage{520}%
+where
+\[k=\frac\omega c=\frac{E_{2lm}-E_{100}}{\hbar c}=\frac{e^2}{2a_0\hbar c}\left(1-\frac14\right)=\frac{3e^2}{8a_0\hbar c}\]
+the total decay rate
+\[R_{\bar i\to\text{all}}=\left(\frac23\right)^8\alpha^5\frac{mc^2}\hbar\tag{18.5.89}\]
+Recall that
+\begin{align*}
+\frac{mc^2}\hbar=\frac{mc^2c}{\hbar c}&\simeq\frac{0.5\times10^6\text{ eV }c}{2000\text{ eV \AA}}\\
+&\simeq0.25\times10^3\text{ \AA}^{-1}\,c
+\end{align*}
+Now $c=3\times10^{10}$ cm/sec $=3\times10^{18}$ \AA/sec. So
+\[\frac{mc^2}\hbar\simeq10^{21}\text{ sec}^{-1}\]
+and
+\begin{align*}
+R_{\bar i\to\text{all}}&\simeq(0.67)^8\left(\frac1{137}\right)^510^{21}\text{ seconds}^{-1}\\
+&\simeq0.6\times10^9\text{ seconds}^{-1}
+\end{align*}
+The corresponding mean lifetime is
+\[\tau=1/R\simeq1.6\times10^{-9}\text{ seconds}\tag{18.5.90}\]
+in excellent agreement with experiment.
+
+Even if the fields are macroscopic, we can use the full quantum theory, though the semiclassical treatment will give virtually identical results. The relation of the two approaches may be described as follows. Consider a process in which an atom goes from the state $i_a$ to the state $f_a$ and the field goes from the state with $n$ photons in $(\vect k,\lambda)$ to $n+1$ photons in $(\vect k,\lambda)$.\fn{We do not concern ourselves with other modes, which are spectators.} The result we get in the quantum mechanical treatment of this process, which involves the \emph{emission} of a photon, will agree with the semiclassical calculation if we use a classical field $\vect A$ whose energy density\fn{The wavelength and polarization are of course the same as that of the photons.} is the same as that of $(n+1)$ photons in $(\vect k\lambda)$. The 1 in $n+1$ is all important at small $n$, and contains the key to spontaneous decay. If we consider a process where a photon is \emph{absorbed}, so that $n\to n-1$, the semiclassical method gives the correct answer if we
+% Source PDF 540
+\origpage{521}%
+use a classical field $\vect A$ such that the energy density is that of the $n$ photons. The appearance of the $(n+1)$ and $n$ factors is easy to understand in the oscillator language. When a photon is created, the amplitude goes as
+\[\mel{n+1}{a^\dagger}n=(n+1)^{1/2}\braket{n+1}{n+1}\tag{18.5.91}\]
+which gives the factor $(n+1)$ in the probability, while if it is destroyed,
+\[\mel{n-1}an=n^{1/2}\braket{n-1}{n-1}\tag{18.5.92}\]
+which gives a factor $n$ in the probability.
+
+It is conventional to separate the emission probability proportional to $n+1$ into the \emph{probability for induced emission}, proportional to $n$, and the \emph{probability for spontaneous emission}, proportional to 1. The induced emission is induced by the preexisting photons, and the spontaneous emission is---well, spontaneous.
+
+The $(n+1)$ factor in the emission probability is a feature of bosons in general: the probability of a system emitting a boson into a quantum state already occupied by $n$ bosons (of the same kind), is $(n+1)$ times larger than the probability of emission into that state if it is initially unoccupied. This principle is exploited in a laser, which contains a cavity full of atoms in an excited state, ready to emit photons of a fixed frequency but arbitrary directions for $\vect k$ and $\lambda$. The geometry of the cavity is such that photons of a certain $\vect k$ and $\lambda$ get trapped in it. Consequently, these trapped photons stay back to influence more and more atoms to emit into the mode $(\vect k\lambda)$. This is why we call it \emph light \emph amplification by \emph stimulated \emph emission of \emph radiation. (This general principle, in modified form, is exploited in television also: this is the whole idea behind canned laughter.)

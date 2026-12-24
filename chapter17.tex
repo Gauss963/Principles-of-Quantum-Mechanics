@@ -1,0 +1,450 @@
+% Source PDF 470
+\chapter{Time-Independent Perturbation Theory}
+\origpage{451}%
+
+\section{The Formalism}
+
+Time-independent perturbation theory is an approximation scheme that applies in the following context: we know the solution to the eigenvalue problem of the Hamiltonian $H^0$, and we want the solution to $H=H^0+H^1$, where $H^1$ is small compared to $H^0$ in a sense to be made precise shortly. For instance, $H^0$ can be the Coulomb Hamiltonian for an electron bound to proton, and $H^1$ the addition due to an external electric field that is weak compared to the proton's field at the (average) location of the electron. One refers to $H^0$ as the \emph{unperturbed Hamiltonian} and $H^1$ as the \emph{perturbing Hamiltonian} or \emph{perturbation}.
+
+We proceed as follows. We assume that to every eigenket $\ket{E_n^0}\equiv\ket{n^0}$ of $H^0$ with eigenvalue $E_n^0$, there is an eigenket $\ket n$ of $H$ with eigenvalue $E_n$.\fn{We are assuming that $\ket{n^0}$ is \emph{nondegenerate}. The degenerate case follows.} We then assume that the eigenkets and eigenvalues of $H$ may be expanded in a \emph{perturbation series}:\fn{We assume $\ket{n^0}$ is normalized (to unity). The norm of $\ket n$ will be discussed shortly.}
+\begin{gather*}
+\ket n=\ket{n^0}+\ket{n^1}+\ket{n^2}+\cdots\tag{17.1.1}\\
+E_n=E_n^0+E_n^1+E_n^2+\cdots\tag{17.1.2}
+\end{gather*}
+The superscript $k$ on each term gives the power of (the matrix element of) $H^1$ that it is expected to come out proportional to. A term with superscript equal to $k$ is called a \emph{$k$th-order term}. (Clearly a product like $E_n^k\ket{n^{\bar k}}$ is a term of order $k+\bar k$.) We hope that as the order increases, the terms get systematically smaller; this is when we can say that $H^1$ is small. When we find explicit formulas for $\ket{n^k}$ and $E_n^k$, these ideas will be sharpened.
+
+To find the terms in the expansions for $\ket n$ and $E_n$, we start with the eigenvalue equation
+\[H\ket n=E_n\ket n\tag{17.1.3}\]
+% Source PDF 471
+\origpage{452}%
+or
+\begin{align*}
+&(H^0+H^1)[\ket{n^0}+\ket{n^1}+\cdots]\\
+&\quad=(E_n^0+E_n^1+\cdots)[\ket{n^0}+\ket{n^1}+\cdots]\tag{17.1.4}
+\end{align*}
+We approach these equations as we did the differential equation in the WKB approximation. Recall that there we had an equation with terms of order $\hbar^{-2},\hbar^{-1},\ldots,$ etc. We first ignored all but the $\hbar^{-2}$ terms and solved for $\phi_0$. We then fed this into the $\hbar^{-1}$ part to determine $\phi_1$. (We could have gone on this way, though we chose to stop there.) Likewise, in the present case, we first consider the zeroth-order terms of Eq.~(17.1.4). We get the equation
+\[H^0\ket{n^0}=E_n^0\ket{n^0}\tag{17.1.5}\]
+Notice that the zeroth-order quantities $\ket{n^0}$ and $E_n^0$ are indeed independent of $H^1$ (or, equivalently, they depend on the zeroth power of $H^1$). By assumption, this equation may be solved and the eigenvectors $\ket{n^0}$ and eigenvalues $E_n^0$ determined. So we move on to the first-order terms. We get the equation
+\[H^0\ket{n^1}+H^1\ket{n^0}=E_n^0\ket{n^1}+E_n^1\ket{n^0}\tag{17.1.6}\]
+Let us dot both sides with $\bra{n^0}$. Using $\bra{n^0}H^0=\bra{n^0}E_n^0$ and $\braket{n^0}{n^0}=1$, we get
+\[E_n^1=\mel{n^0}{H^1}{n^0}\tag{17.1.7}\]
+i.e., \emph{the first-order change in energy is the expectation value of $H^1$ in the unperturbed state}. Notice that $E_n^1$ is indeed proportional to the first power of $H^1$. Let us next dot both sides of Eq.~(17.1.6) with $\bra{m^0}$, $m\ne n$, to get
+\[\mel{m^0}{H^0}{n^1}+\mel{m^0}{H^1}{n^0}=E_n^0\braket{m^0}{n^1}\]
+or
+\[\braket{m^0}{n^1}=\frac{\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}\tag{17.1.8}\]
+Since $m\ne n$, this equation determines all the components of $\ket{n^1}$ in the eigenbasis of $H^0$, except for the component parallel to $\ket{n^0}$, let's call it $\ket{n_\parallel^1}$. We determine it by the requirement that $\ket n$ is normalized to this order.\fn{Recall that even in eigenvalue problems that can be solved exactly, there is the arbitrariness in the norm of the vector. To this order, only $\ket{n_\parallel^1}$ alters the length of $\ket{n^0}$. [See Eq.~(17.1.10).]} In obvious notation, we have
+\[1=\braket nn=(\bra{n^0}+\bra{n_\perp^1}+\bra{n_\parallel^1})(\ket{n^0}+\ket{n_\perp^1}+\ket{n_\parallel^1})\tag{17.1.9}\]
+% Source PDF 472
+\origpage{453}%
+which leads to
+\[1=\braket{n^0}{n^0}+\braket{n_\parallel^1}{n^0}+\braket{n^0}{n_\parallel^1}+\text{higher order}\]
+or
+\[0=\braket{n_\parallel^1}{n^0}+\braket{n^0}{n_\parallel^1}+\text{higher order}\tag{17.1.10}\]
+This means that
+\[\braket{n^0}{n_\parallel^1}=i\alpha,\qquad\alpha\text{ real}\tag{17.1.11}\]
+Using
+\[1+i\alpha=e^{i\alpha}\quad\text{(to this order)}\tag{17.1.12}\]
+we get
+\[\ket n=\ket{n^0}e^{i\alpha}+\sum_m{}'\frac{\ket{m^0}\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}\tag{17.1.13}\]
+where the prime on $\sum'$ means that $m\ne n$. Since $\ket n$ has an arbitrariness in its overall phase, even after it is normalized, let us change its phase by the factor $e^{-i\alpha}$ in Eq.~(17.1.13). This gets rid of the phase factor multiplying $\ket{n^0}$ and does nothing to the first-order piece, \emph{to this order}. Calling the perturbed eigenket with the new phase also $\ket n$, we get the result to first order:
+\[\ket n=\ket{n^0}+\sum_m{}'\frac{\ket{m^0}\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}=\ket{n^0}+\ket{n^1}\tag{17.1.14}\]
+Notice that $\ket{n^1}$ is orthogonal to $\ket{n^0}$ and proportional to the first power of $H^1$ (as anticipated). We determine $E_n^2$ from the second-order part of Eq.~(17.1.4):
+\[H^0\ket{n^2}+H^1\ket{n^1}=E_n^0\ket{n^2}+E_n^1\ket{n^1}+E_n^2\ket{n^0}\tag{17.1.15}\]
+Dotting with $\bra{n^0}$ and using the results from lower order $(\ket{n^1}=\ket{n_\perp^1})$ we obtain
+\begin{align*}
+E_n^2&=\mel{n^0}{H^1}{n^1}\tag{17.1.16}\\
+&=\sum_m{}'\frac{\mel{n^0}{H^1}{m^0}\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}\\
+&=\sum_m{}'\frac{|\mel{n^0}{H^1}{m^0}|^2}{E_n^0-E_m^0}\tag{17.1.17}
+\end{align*}
+We can go on to higher orders, but we choose to stop here.
+
+% Source PDF 473
+\origpage{454}%
+Before we turn to examples, let us consider some general features of our results. First we note that the energy to a given order is determined by the state vector to the next lower order, see Eqs.~(17.1.7) and (17.1.16). This is in accord with the remarks made in the study of the variational method. The physics behind this phenomenon will become clear when we consider a few examples. Next we ask under what conditions the perturbation expansion is good, namely, when the correction terms are small compared to the zeroth-order (unperturbed) results. The answer follows from Eq.~(17.1.14). A necessary condition for $\ket{n^1}$ to be small compared to $\ket{n^0}$ is that
+\[\left|\frac{\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}\right|\ll1\tag{17.1.18}\]
+Thus we see that the condition depends on (1) the absolute size of $H^1$ (i.e., if it is due to some external field, the magnitude of the field); (2) the matrix elements of $H^1$ between unperturbed states; and (3) the energy difference between the levels. If the unperturbed eigenstate is $\ket{n^0}$, the perturbation mixes in orthogonal states $\ket{m^0}$; this mixing is directly proportional to the matrix element $\mel{m^0}{H^1}{n^0}$ and inversely proportional to the energy difference between the two levels, which measures the ``rigidity'' of the system. If for any reason the above inequality is not fulfilled (say due to degeneracy, $E_n^0=E_m^0$) we must turn to an alternate formalism called \emph{degenerate perturbation theory} to be described later in this chapter.
+
+\section{Some Examples}
+
+Consider a particle of charge $q$ and mass $m$ in a harmonic oscillator potential $V=\frac12m\omega^2x^2$. Suppose we apply an external electric field of magnitude $f$ along the positive $x$ direction. This corresponds to an electrostatic potential $\phi=-fx$ and a potential energy $V=-qfx$. Thus
+\[H=H^0+H^1=\frac{P^2}{2m}+\frac12m\omega^2X^2-qfX\tag{17.2.1}\]
+We wish to handle $H^1$ by perturbation theory. Let us first calculate the first-order shift in energy, given by
+\[E_n^1=\mel{n^0}{H^1}{n^0}=-qf\mel{n^0}X{n^0}\tag{17.2.2}\]
+where $\ket{n^0}$ is just the $n$th state of the unperturbed oscillator. We can see that $E^1$ vanishes in many ways. At a formal level, since
+\[X=\left(\frac\hbar{2m\omega}\right)^{1/2}(a+a^\dagger)\tag{17.2.3}\]
+% Source PDF 474
+\origpage{455}%
+it has no \emph{diagonal} matrix elements. The physics of what is happening is more transparent in the coordinate basis, where
+\begin{align*}
+E_n^1&=-qf\int(\psi_n^0)^*x\psi_n^0\,dx\\
+&=-qf\int|\psi_n^0|^2x\,dx\tag{17.2.4}
+\end{align*}
+Now $\psi_n^0(x)$, being the unperturbed eigenfunction, has definite parity $(-1)^n$. Consequently $|\psi_n^0|^2$ is an even function, while the external potential is an odd function. Thus the average interaction with the external field is zero, for the particle is as likely to be found in the region of potential $\phi$ as in the region of potential $-\phi$. Notice that $E_n^1$ is the energy of interaction of the \emph{unperturbed configuration} $\ket{n^0}$, with the applied field. Consequently this is not the whole story, for the configuration itself will get modified by the external field to $\ket{n^0}+\ket{n^1}+\cdots$, and we should really be considering the energy of interaction of the perturbed configurations and the applied field. But this is a distinction that is at least a second-order effect, for the change $\delta\ket n\equiv\ket n-\ket{n^0}$ in the configuration is at least a first-order effect and the interaction of $\delta\ket n$ with the applied field involves another order of $H^1$. So let us calculate the perturbed eigenket to first order and then energy levels to second order. From Eq.~(17.1.14).
+\begin{align*}
+\ket n&=\ket{n^0}+\sum_m{}'\frac{\ket{m^0}\mel{m^0}{-qf(\hbar/2m\omega)^{1/2}(a+a^\dagger)}{n^0}}{E_n^0-E_m^0}\\
+&=\ket{n^0}+qf\left(\frac1{2m\hbar\omega^3}\right)^{1/2}[(n+1)^{1/2}\ket{(n+1)^0}-n^{1/2}\ket{(n-1)^0}]\tag{17.2.5}
+\end{align*}
+Thus to first order, the perturbation mixes the state $\ket{n^0}$ with the states immediately above and below it. It was stated earlier that $E_n^0-E_m^0$ measures the ``rigidity'' of the system. We find in this example that this quantity is proportional to $\omega$, which in the mass--spring case measures the force constant. How does the wave function of the perturbed state look? This is not transparent from the above equation, but we expect that it will represent a probability distribution that is no longer centered at and symmetric about $x=0$, but instead is biased toward positive $x$ (for that is the direction of the external field). We will return to confirm this picture quantitatively.
+
+The second-order energy shift (which reflects the fact that the configuration of the system is not $\ket{n^0}$ but $\ket{n^0}+\ket{n^1}$), is
+\begin{align*}
+E_n^2&=\mel{n^0}{H^1}{n^1}=\sum_m{}'\frac{|\mel{m^0}{H^1}{n^0}|^2}{E_n^0-E_m^0}\\
+&=q^2\cdot f^2\cdot\frac\hbar{2m\omega}\left(\frac{n+1}{-\hbar\omega}+\frac n{\hbar\omega}\right)=\frac{-q^2f^2}{2m\omega^2}\tag{17.2.6}
+\end{align*}
+
+% Source PDF 475
+\origpage{456}%
+The present problem is a nice testing ground for perturbation theory because it may be exactly solved. This is because $H$ may be written as
+\begin{align*}
+H&=\frac{P^2}{2m}+\frac12m\omega^2X^2-qfX\\
+&=\frac{P^2}{2m}+\frac12m\omega^2\left(X-\frac{qf}{m\omega^2}\right)^2-\frac12\frac{q^2f^2}{m\omega^2}\tag{17.2.7}
+\end{align*}
+This Hamiltonian also describes an oscillator of frequency $\omega$, but is different in that (i) the oscillator is centered at $x=qf/m\omega^2$; (ii) each state has a constant energy $(-q^2f^2/2m\omega^2)$ added to it. Thus the eigenfunctions of $H$ are just the eigenfunctions of $H^0$ shifted by $qf/m\omega^2$ and the eigenvalues are $E_n=E_n^0-q^2f^2/2m\omega^2$. The classical picture that goes with Eq.~(17.2.7) is clear: the effect of a constant force $qf$ on a mass coupled to a spring of force constant $m\omega^2$ is to shift the equilibrium point to $x=qf/m\omega^2$. (Imagine a mass hanging from a spring attached to the ceiling and ask what gravity does to its dynamics.) Let us compare these exact results with the perturbation theory. Consider the energy
+\[E_n=E_n^0-q^2f^2/2m\omega^2\tag{17.2.8}\]
+Since $H^1$ is proportional to $qf$, the power of $qf$ gives the order of the term. According to Eq.~(17.2.8), there is no first-order shift in energy, and the second-order shift is $-q^2f^2/2m\omega^2$, which agrees with Eq.~(17.2.6). Had we tried to go to higher orders, we would have found nothing more.
+
+Now consider the state vectors. The exact result is
+\[\ket n=T(qf/m\omega^2)\ket{n^0}\tag{17.2.9}\]
+where $T(a)$ is the operator that translates the system by an amount $a$. Since we are working to first order in $qf$,
+\begin{align*}
+T(qf/m\omega^2)&=e^{-i(qf/m\omega^2\hbar)P}\simeq I-i\left(\frac{qf}{m\omega^2\hbar}\right)P\\
+&=I-i\left(\frac{qf}{m\omega^2\hbar}\right)\left(\frac{\hbar m\omega}2\right)^{1/2}\cdot\frac{a-a^\dagger}i\tag{17.2.10}
+\end{align*}
+so that
+\begin{align*}
+\ket n&=\left[I-\left(\frac{qf}{m\omega^2\hbar}\right)\left(\frac{\hbar m\omega}2\right)^{1/2}(a-a^\dagger)\right]\ket{n^0}\\
+&=\ket{n^0}+qf\left(\frac1{2m\hbar\omega^3}\right)^{1/2}[(n+1)^{1/2}\ket{(n+1)^0}-n^{1/2}\ket{(n-1)^0}]\tag{17.2.11}
+\end{align*}
+% Source PDF 476
+\origpage{457}%
+which agrees with Eq.~(17.2.5). It is clear that computing $\ket n$ to higher order in perturbation theory will be equivalent to expanding $T$ to higher orders in $qf$.
+
+\exercise{17.2.1*} Consider $H^1=\lambda x^4$ for the oscillator problem.
+
+(1) Show that
+\[E_n^1=\frac{3\hbar^2\lambda}{4m^2\omega^2}[1+2n+2n^2]\]
+
+(2) Argue that no matter how small $\lambda$ is, the perturbation expansion will break down for some large enough $n$. What is the physical reason?
+\exend
+
+\exercise{17.2.2*} Consider a spin-1/2 particle with gyromagnetic ratio $\gamma$ in a magnetic field $\vect B=B\vect i+B_0\vect k$. Treating $B$ as a perturbation, calculate the first- and second-order shifts in energy and first-order shift in wave function for the ground state. Then compare the exact answers expanded to the corresponding orders.
+\exend
+
+\exercise{17.2.3} In our study of the H atom, we assumed that the proton is a point charge $e$. This leads to the familiar Coulomb interaction $(-e^2/r)$ with the electron. (1) Show that if the proton is a uniformly dense charge distribution of radius $R$, the interaction is
+\[\begin{aligned}
+V(r)&=-\frac{3e^2}{2R}+\frac{e^2r^2}{2R^3},&\qquad&r\le R\\
+&=-\frac{e^2}r,&&r>R
+\end{aligned}\]
+
+(2) Calculate the first-order shift in the ground-state energy of hydrogen due to this modification. You may assume $e^{-R/a_0}\simeq1$. You should find $E^1=2e^2R^2/5a_0^3$.
+\exend
+
+\exercise{17.2.4*} (1) Prove the Thomas--Reiche--Kuhn sum rule
+\[\sum_{n'}(E_{n'}-E_n)|\mel{n'}Xn|^2=\sum_{n'}(E_{n'}-E_n)\mel nX{n'}\mel{n'}Xn=\frac{\hbar^2}{2m}\]
+where $\ket n$ and $\ket{n'}$ are eigenstates of $H=P^2/2m+V(X)$. (Hint: Eliminate the $E_{n'}-E_n$ factor in favor of $H$.)
+
+(2) Test the sum rule on the $n$th state of the oscillator.
+\exend
+
+\exercise{17.2.5 (Hard)} We have seen that if we neglect the repulsion $e^2/r_{12}$ between the two electrons in the ground state of He, the energy is $-8\,\Ry=-108.8$ eV. Treating $e^2/r_{12}$ as a perturbation, show that
+\[\mel{100,100}{H^1}{100,100}=\tfrac52\,\Ry\]
+so that $E_0^0+E_0^1=-5.5\,\Ry=-74.8$ eV. Recall that the measured value is $-78.6$ eV and the variational estimate is $-77.5$ eV. [Hint: $\langle H^1\rangle$ can be viewed as the interaction between two concentric, spherically symmetric exponentially falling charge distributions. Find the potential $\phi(r)$ due to one distribution and calculate the interaction energy between this potential and the other charge distribution.]
+\exend
+
+% Source PDF 477
+\origpage{458}%
+\subhead{Selection Rules}
+
+The labor involved in perturbation theory calculations is greatly reduced by the use of selection rules, which allow us to conclude that certain matrix elements of $H^1$ are zero without explicitly calculating them. They are based on the idea that if
+\[[\Omega,H^1]=0\]
+then\fn{$\alpha$ stands for other quantum numbers that label the state. (This note is attached to the number of the equation in the original.)}
+\[\mel{\alpha_2\omega_2}{H^1}{\alpha_1\omega_1}=0\quad\text{unless}\quad\omega_1=\omega_2\tag{17.2.12}\]
+
+\proofhead
+\[0=\mel{\alpha_2\omega_2}{\Omega H^1-H^1\Omega}{\alpha_1\omega_1}=(\omega_2-\omega_1)\mel{\alpha_2\omega_2}{H^1}{\alpha_1\omega_1}\tag*{Q.E.D.}\]
+Consider for example $H^1=\lambda Z$, which is invariant under rotations around the $z$ axis. Then $[L_z,H^1]=0$ and
+\[\mel{\alpha_2m_2}{H^1}{\alpha_1m_1}=0\quad\text{unless}\quad m_2=m_1\tag{17.2.13}\]
+(This result also follows from the Wigner--Eckart theorem.) Or if $H^1$ is parity invariant, say $H^1=\lambda Z^2$, then its matrix element between states of opposite parity is zero.
+
+There is a simple way to understand Eq.~(17.2.12). To say that $[\Omega,H^1]=0$ is to say that $H^1$ ``carries no $\Omega$''; in other words, when it acts on a state it imparts no $\Omega$ to it. We see this as follows. Consider $\ket{\omega_1}$, which carries a definite amount of the variable $\Omega$, namely, $\omega_1$:
+\[\Omega\ket{\omega_1}=\omega_1\ket{\omega_1}\tag{17.2.14}\]
+Let us measure $\Omega$ in the state after $H^1$ acts on it:
+\[\Omega(H^1\ket{\omega_1})=H^1\Omega\ket{\omega_1}=H^1\omega_1\ket{\omega_1}=\omega_1(H^1\ket{\omega_1})\tag{17.2.15}\]
+We find it is the same as before, namely, $\omega_1$. The selection rule then merely reflects the orthogonality of eigenstates with different $\omega$.
+
+This discussion paves the way for an extension of the selection rule to a case where $H^1$ carries a definite amount of $\Omega$. For instance, if $H^1$ is a tensor operator $T_k^q$, it carries angular momentum $(k,q)$ and we know from the Wigner--Eckart theorem that
+\[\mel{\alpha_2j_2m_2}{T_k^q}{\alpha_1j_1m_1}=0\quad\text{unless}\quad\begin{cases}j_1+k\ge j_2\ge|j_1-k|\\m_2=m_1+q\end{cases}\tag{17.2.16}\]
+% Source PDF 478
+\origpage{459}%
+i.e., that the matrix element vanishes unless $\ket{\alpha_2j_2m_2}$ has the angular momentum that obtains when we add to $(j_1m_1)$ the angular momentum $(kq)$ imparted by the operator. For instance, if $H^1=\lambda Z\sim T_1^0$,\ednote{Here $q=0$, so that the second condition in (17.2.17), kept as printed, reads $m_2=m_1$.}
+\[\mel{\alpha_2j_2m_2}Z{\alpha_1j_1m_1}=0\quad\text{unless}\quad\begin{cases}j_2=j_1+1,j_1,j_1-1\\m_2=m_1+q\end{cases}\tag{17.2.17}\]
+while if $H^1=\lambda X$ or $\lambda Y$ $(\sim T_1^{\pm1})$, we have
+\[\mel{\alpha_2j_2m_2}{X\text{ or }Y}{\alpha_1j_1m_1}=0\quad\text{unless}\quad\begin{cases}j_2=j_1+1,j_1,j_1-1\\m_2=m_1\pm1\end{cases}\tag{17.2.18}\]
+Another example of this type is an operator that is not parity invariant, but parity odd. An example is $X$, which obeys
+\[\Pi^\dagger X\Pi=-X\tag{17.2.19}\]
+You can verify that if $X$ acts on a state of definite parity, it changes the parity of the state. Thus the matrix element of $X$ between eigenstates of parity vanishes unless they have opposite parity. More generally, if
+\[\Pi^\dagger\Omega\Pi=-\Omega\tag{17.2.20}\]
+then the matrix element of $\Omega$ between two parity eigenstates vanishes unless they have opposite parity.
+
+We get more selection rules by combining these selection rules. For instance, we can combine the angular momentum and parity selection rules for the vector operators $\vect R$ to get (in the case of no spin, $\vect J=\vect L$),
+\begin{align*}
+\mel{\alpha_2l_2m_2}Z{\alpha_1l_1m_1}&=0\quad\text{unless}\quad\begin{cases}l_2=l_1\pm1\\m_2=m_1\end{cases}\\
+\mel{\alpha_2l_2m_2}{X\text{ or }Y}{\alpha_1l_1m_1}&=0\quad\text{unless}\quad\begin{cases}l_2=l_1\pm1\\m_2=m_1\pm1\end{cases}\tag{17.2.21}
+\end{align*}
+We rule out the possibility $l_2=l_1$ by the parity selection rule, for states of orbital angular momentum $l$ have definite parity $(-1)^l$. Equation (17.2.21) is called the \emph{dipole selection rule}.
+
+We now consider an example that illustrates the use of these tricks and a few more. The problem is to determine the response of the hydrogen atom in the ground state to a constant external electric field $\vect E=\mathcal E\vect k$. This is called the \emph{Stark effect}. Let us first calculate $H^1$. We do this by determining $\Ham^1$, its classical counterpart and then making the operator substitution. If $\vect r_1$ and $\vect r_2$ are the position vectors of the
+% Source PDF 479
+\origpage{460}%
+electron and proton, respectively, and $\phi(\vect r)$ is the electrostatic potential due to $\vect E$, then\ednote{In the third line of (17.2.22) $\vect r_1$ is printed $\vect e_1$ in the original.}
+\begin{align*}
+\Ham^1&=-e\phi(\vect r_1)+e\phi(\vect r_2)\\
+&=e[\phi(\vect r_2)-\phi(\vect r_1)]\\
+&=e(\vect r_1-\vect r_2)\cdot\vect E\quad(\text{recall }\vect E=-\bnabla\phi)\\
+&=e\vect r\cdot\vect E\tag{17.2.22}
+\end{align*}
+where $\vect r$ is the relative coordinate or equivalently the position vector of the electron in the CM frame in the limit $m/M=0$. $\Ham^1$ is called the \emph{dipole interaction}, for in terms of
+\[\bmu_e=e(\vect r_2-\vect r_1)=-e\vect r\tag{17.2.23}\]
+the \emph{electric dipole moment} of the system,
+\[\Ham^1=-\bmu_e\cdot\vect E\tag{17.2.24}\]
+(This is the electric analog of $\Ham=-\bmu\cdot\vect B$.)\fn{In the rest of this chapter we will omit the subscript $e$ on $\bmu_e$.} Thus, for the given electric field
+\[H^1=eZ\mathcal E\tag{17.2.25}\]
+
+Let us now calculate the first-order shift in the energy of the ground state $\ket{100}$:\fn{When we discuss hydrogen, we will use the symbol $\ket{nlm}$, rather than $\ket{(nlm)^0}$ to denote the \emph{unperturbed} state.}
+\[E_{100}^1=\mel{100}{eZ\mathcal E}{100}\tag{17.2.26}\]
+We can argue that $E_{100}^1=0$ either on the grounds of parity or the Wigner--Eckart theorem. More physically, $E_{100}^1$ vanishes because in the unperturbed state, the electron probability distribution is spherically symmetric and the electron samples $\phi(\vect r)$ and $\phi(-\vect r)=-\phi(\vect r)$ equally. Another way to say this is that the unperturbed atom has no mean electric dipole moment $\langle\bmu\rangle$ (by parity or the Wigner--Eckart theorem) so that
+\[E_{100}^1=\mel{100}{-\bmu\cdot\vect E}{100}=-\mel{100}\bmu{100}\cdot\vect E=0\tag{17.2.27}\]
+But we expect the second-order energy shift to be nonzero, for the external field will shift the electron distribution downward and induce a dipole moment which can interact with $\vect E$. So let us calculate
+\[E_{100}^2=\sum_{nlm}{}'\frac{e^2\mathcal E^2|\mel{nlm}Z{100}|^2}{E_{100}^0-E_{nlm}^0}\tag{17.2.28}\]
+% Source PDF 480
+\origpage{461}%
+where
+\[E_{100}^0-E_{nlm}^0=-\Ry\left(1-\frac1{n^2}\right)=\Ry\left(\frac{1-n^2}{n^2}\right)\tag{17.2.29}\]
+Unlike in the case of the oscillator, the sum now involves an infinite number of terms. Although we can use dipole selection rules to reduce the sum to
+\[E_{100}^2=\sum_{n=2}^\infty\frac{e^2\mathcal E^2|\mel{n10}Z{100}|^2}{E_1^0-E_n^0}\tag{17.2.30}\]
+let us keep the form in Eq.~(17.2.28) for a while. There are several ways to proceed.
+
+\emph{Method 1.} Since the magnitude of the energy denominator grows with $n$, we have the inequality
+\[|E_{100}^2|\le\frac{e^2\mathcal E^2}{|E_1^0-E_2^0|}\sum_{nlm}{}'|\mel{nlm}Z{100}|^2\]
+But since
+\begin{align*}
+&\sum_{nlm}{}'|\mel{nlm}Z{100}|^2\\
+&\quad=\sum_{nlm}{}'\mel{100}Z{nlm}\mel{nlm}Z{100}\\
+&\quad=\sum_{nlm}\mel{100}Z{nlm}\mel{nlm}Z{100}-\mel{100}Z{100}^2\\
+&\quad=\mel{100}{Z^2}{100}-\mel{100}Z{100}^2\\
+&\quad=a_0^2-0=a_0^2\tag{17.2.31}
+\end{align*}
+we get
+\begin{align*}
+|E_{100}^2|&\le\frac{e^2\mathcal E^2}{|(e^2/2a_0)(1-\frac14)|}a_0^2\\
+&\le\frac{8a_0^3\mathcal E^2}3\tag{17.2.32}
+\end{align*}
+We can also get a lower bound on $|E_{100}^2|$ by keeping just the first term in Eq.~(17.2.30) (since all terms have the same sign):
+\[|E_{100}^2|\ge\frac{e^2\mathcal E^2}{3e^2/8a_0}|\mel{210}Z{100}|^2\tag{17.2.33}\]
+% Source PDF 481
+\origpage{462}%
+Now,
+\[|\mel{210}Z{100}|^2=\frac{2^{15}a_0^2}{3^{10}}\simeq0.55a_0^2\tag{17.2.34}\]
+so that
+\[|E_{100}^2|\ge(0.55)\tfrac83\mathcal E^2a_0^3\tag{17.2.35}\]
+We thus manage to restrict $|E_{100}^2|$ to the interval
+\[\tfrac83\mathcal E^2a_0^3\ge|E_{100}^2|\ge0.55(\tfrac83)\mathcal E^2a_0^3\tag{17.2.36}\]
+
+\emph{Method 2.} Consider the general problem of evaluating
+\[E_n^2=\sum_m{}'\frac{\mel{n^0}{H^1}{m^0}\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}\tag{17.2.37}\]
+If it weren't for the energy denominator, we could use the completeness relation to eliminate the sum (after adding and subtracting the $m=n$ term). There exists a way to eliminate the energy denominator.\fn{See A. Dalgarno and J. T. Lewis, \emph{Proceedings of the Royal Society}, \textbf{A233}, 70 (1955).} Suppose we can find an operator $\Omega$ such that
+\[H^1=[\Omega,H^0]\tag{17.2.38}\]
+then
+\begin{align*}
+E_n^2&=\sum_m{}'\frac{\mel{n^0}{H^1}{m^0}\mel{m^0}{\Omega H^0-H^0\Omega}{n^0}}{E_n^0-E_m^0}\\
+&=\sum_m{}'\mel{n^0}{H^1}{m^0}\mel{m^0}\Omega{n^0}\\
+&=\mel{n^0}{H^1\Omega}{n^0}-\mel{n^0}{H^1}{n^0}\mel{n^0}\Omega{n^0}\tag{17.2.39}
+\end{align*}
+which calls for computing just three matrix elements. But it is not an easy problem to find the $\Omega$ that satisfies Eq.~(17.2.38). (There are, however, exceptions, see Exercise 17.2.7.) A more modest proposal is to find $\Omega$ such that
+\[H^1\ket{n^0}=[\Omega,H^0]\ket{n^0}\tag{17.2.40}\]
+for a given $\ket{n^0}$. You can verify that this is all it takes to derive Eq.~(17.2.39) \emph{for this value of $n$}. In the problem we are interested in, we need to solve
+\[H^1\ket{100}=[\Omega,H^0]\ket{100}\tag{17.2.41}\]
+% Source PDF 482
+\origpage{463}%
+By writing this equation in the coordinate basis and assuming $\Omega$ is a function of coordinates and not momenta, we can show that
+\[\Omega\tobasis{coordinate}-\frac{ma_0e\mathcal E}{\hbar^2}\left(\frac{r^2\cos\theta}2+a_0r\cos\theta\right)\tag{17.2.42}\]
+The exact second-order shift is then
+\begin{align*}
+|E_{100}^2|&=|\mel{100}{H^1\Omega}{100}-0|\\
+&=|\mel{100}{eZ\mathcal E\Omega}{100}|\\
+&=\tfrac94a_0^3\mathcal E^2=\tfrac83a_0^3\mathcal E^2\cdot(\tfrac{27}{32})\\
+&=(0.84)\tfrac83a_0^3\mathcal E^2\tag{17.2.43}
+\end{align*}
+which is roughly in the middle of the interval we restricted it to by Method 1.
+
+\exercise{17.2.6} Verify Eq.~(17.2.34).
+\exend
+
+\exercise{17.2.7*} For the oscillator, consider $H^1=-qfX$. Find an $\Omega$ that satisfies Eq.~(17.2.38). Feed it into Eq.~(17.2.39) for $E_n^2$ and compare with the earlier calculation.
+\exend
+
+\exercise{17.2.8} Fill in the steps connecting Eqs.~(17.2.41) and (17.2.43). Try to use symmetry arguments to reduce the labor involved in evaluating the integrals.
+\exend
+
+We argued earlier that $E_{100}^2$ represents the interaction of the induced dipole moment with the applied field. How big is the induced moment $\mu$? One way to find out is to calculate $\langle\bmu\rangle$ in the perturbed ground state. An easier way is to extract it from $E_{100}^2$. Suppose we take a system that has no intrinsic dipole moment and turn on an external electric field that starts at 0 and grows to the full value of $\vect E$. During this time the dipole moment grows from 0 to $\mu$. If you imagine charges $\pm q$ separated by a distance $x$ along $\vect E$, you can see that the work done on the system as $x$ changes by $dx$ is
+\begin{align*}
+dW&=-q\mathcal E\,dx\\
+&=-\mathcal E\,d\mu\tag{17.2.44}
+\end{align*}
+If we assume that the induced moment is proportional to $\vect E$:
+\[\bmu=\alpha\vect E\tag{17.2.45}\]
+(where $\alpha$ is called the \emph{polarizability}), then
+\[dW=-\alpha\mathcal E\,d\mathcal E\]
+% Source PDF 483
+\origpage{464}%
+or
+\[W=-\tfrac12\alpha\mathcal E^2\tag{17.2.46}\]
+We identify $W$ with $E_{100}^2$ and determine the polarizability
+\[\alpha=\frac{18}4a_0^3\simeq\frac{18}4(0.5\text{ \AA})^3\simeq0.56\text{ \AA}^3\tag{17.2.47}\]
+If we use a more accurate value $a_0=0.53$ \AA, we get $\alpha=0.67$ \AA$^3$, which is in excellent agreement with the measured value of 0.68 \AA$^3$. For a given $\vect E$, we can get $\bmu$ from Eq.~(17.2.45).
+
+Finally note that $E_{100}^2$ is negative. From Eq.~(17.1.17) it is clear that the second-order shift in the ground-state energy is always negative (unless it vanishes). Since $E_0^2$ measures the energy shift due to the first-order change in the ground-state state vector, we conclude that the system changes its configuration so as to lower its energy of interaction with the external field.
+
+\section{Degenerate Perturbation Theory}
+
+In the face of degeneracy $(E_n^0=E_m^0)$ the condition for the validity of the perturbation expansion,
+\[\left|\frac{\mel{m^0}{H^1}{n^0}}{E_n^0-E_m^0}\right|\ll1\tag{17.3.1}\]
+is impossible to fulfill. The breakdown of the method may be understood in less formal terms as follows.
+
+Let us consider the case when neither $H^0$ nor $H^0+H^1$ is degenerate. For the purposes of this argument imagine that $H^1$ is due to some external field that can be continuously varied from zero to its full value. As the total Hamiltonian grows from $H^0$ to $H^0+H^1$, the corresponding eigenbasis changes continuously from $\ket{n^0}$ to $\ket n$. It is this continuous or analytic variation of the eigenbasis with the perturbation that makes it possible to find $\ket n$ starting with $\ket{n^0}$, the way one finds the value of some analytic function at the point $x+a$ starting at the point $x$ and using a Taylor series. Consider now the case when $H^0$ has a degenerate subspace and $H^0+H^1$ is nondegenerate in this subspace. (More general cases can be handled the same way.) Imagine starting with the basis $\ket n$ and slowly turning \emph{off} the perturbation. We will end up with a basis $\ket{\bar n^0}$ of $H^0$. If we now turn on the perturbation, we can retrace our path back to $\ket n$. It is clear that if we start with this basis, $\ket{\bar n^0}$, we can evaluate $\ket n$ perturbatively. But since $H^0$ is degenerate, we needn't have started with this basis; we could have started with some other basis $\ket{n^0}$, chosen randomly. But if we start with any basis except $\ket{\bar n^0}$, and turn on the external field of infinitesimal size, the change in the basis will not be infinitesimal. It is this nonanalytic behavior that is signaled by the divergence in the first-order matrix element. [This can be compared to the divergence of the first derivative in the Taylor series where $f(x)$ is
+% Source PDF 484
+\origpage{465}%
+discontinuous.] So, we must start with the right basis in the degenerate space. We have already characterized this basis as one we get if we start with $\ket n$ and slowly turn off $H^1$. A more useful characterization is the following: it is a basis that diagonalizes $H^1$ within the degenerate space. Why? Because, if we start with this basis, the first-order perturbation coefficient [Eq.~(17.1.8)] does not blow up, for the (off-diagonal) matrix element in the numerator vanishes along with energy denominator whenever $\ket{n^0}$ and $\ket{m^0}$ belong to the degenerate space. Figure 17.1 depicts a simple example from $\Vs^3(R)$, where the $x$--$y$ plane is the degenerate space and $\ket{1^0}$ and $\ket{2^0}$ are randomly chosen basis vectors in that subspace. The proper starting point is the pair $\ket{\bar1^0},\ket{\bar2^0}$, which diagonalizes $H^1$ in the $x$--$y$ plane.
+\begin{figure}[htbp]
+  \centering\input{figures/fig17_01}
+  \caption{An example of the degenerate problem from $\Vs^3(R)$. In the $x$--$y$ plane, which is the degenerate subspace, we must start not with some arbitrarily chosen pair of basis vectors $\ket{1^0}$ and $\ket{2^0}$, but with the pair $\ket{\bar1^0}$ and $\ket{\bar2^0}$ which diagonalizes $H^1$.}
+\end{figure}%
+
+It is worth noting that to find the proper starting point, we need to find the basis that diagonalizes $H^1$ only within the degenerate space and not the full Hilbert space. Thus even if we work with infinite-dimensional spaces, the exact diagonalization will usually have to be carried out only in some small, finite-dimensional subspace.
+
+Let us consider, as a concrete example, the Stark effect in the $n=2$ level of hydrogen. (We ignore spin, which is a spectator variable.) Are we to conclude that there is no first-order shift because
+\[\mel{2lm}{e\mathcal EZ}{2lm}=0\tag{17.3.2}\]
+by parity invariance, or equivalently, because the atom in these states has no intrinsic dipole moment? No, because these states need not provide the correct starting points for a perturbative calculation in view of the degeneracy. We must first find the basis in the $n=2$ sector which diagonalizes $H^1$. Using the selection rules, which tell us that only two of the 16 matrix elements are nonzero, we get
+\[H^1\to\begin{array}{@{}c@{\;}c@{}}
+\begin{array}{r|}nlm\\\hline\end{array}&\begin{matrix}\makebox[2.2em]{$200$}&\makebox[2.2em]{$210$}&\makebox[2.2em]{$211$}&\makebox[2.2em]{$21{-}1$}\end{matrix}\\
+\begin{matrix}200\\210\\211\\21{-}1\end{matrix}&\begin{bmatrix}\makebox[2.2em]{$0$}&\makebox[2.2em]{$\Delta$}&\makebox[2.2em]{$0$}&\makebox[2.2em]{$0$}\\\Delta&0&0&0\\0&0&0&0\\0&0&0&0\end{bmatrix}
+\end{array}\tag{17.3.3}\]
+where
+\[\Delta=\mel{200}{e\mathcal EZ}{210}=-3e\mathcal Ea_0\tag{17.3.4}\]
+
+% Source PDF 485
+\origpage{466}%
+\exercise{17.3.1*} Use the dipole selection rules to show that $H^1$ has the above form and carry out the evaluation of $\Delta$.
+\exend
+
+Since $H^1$ is just $\Delta$ times the Pauli matrix $\sigma_x$ in the $m=0$ sector, we infer that its eigenvalues are $\pm\Delta$ and that its eigenstates are $[\ket{200}\pm\ket{210}]/2^{1/2}$. In the $|m|=1$ sector the old states $\ket{2,1,\pm1}$ diagonalize $H^1$. Our calculation tells us the following.
+
+(1) The zeroth-order states stable under the perturbation are $\ket{2,1,\pm1}$ and $[\ket{200}\pm\ket{210}]/2^{1/2}$.
+
+(2) The first-order shift $E^1$ is zero for the first two states and $\pm\Delta$ for the next two. (Note that $\Delta$ is negative.)
+
+Notice that the stable eigenstates for which $E^1\ne0$ are mixtures of $l=0$ and $l=1$. Thus they have indefinite parity and can have a nonzero intrinsic dipole moment which can interact with $E$ and produce a first-order energy shift. From the energy shift, we infer that the size of the dipole moment is $3ea_0$.
+
+Degenerate perturbation theory is relevant not only when the levels are exactly degenerate but also when they are close, that is to say, when the inequality (17.3.1) is not respected. In that case one must diagonalize $H^0+H^1$ exactly in the almost degenerate subspace.
+
+\exercise{17.3.2} Consider a spin-1 particle (with no orbital degrees of freedom). Let $H=AS_z^2+B(S_x^2-S_y^2)$, where $S_i$ are $3\times3$ spin matrices, and $A\gg B$. Treating the $B$ term as a perturbation, find the eigenstates of $H^0=AS_z^2$ that are stable under the perturbation. Calculate the energy shifts to first order in $B$. How are these related to the exact answers?
+\exend
+
+\subhead{Fine Structure}
+
+The Coulomb potential $(-e^2/r)$ does not give the complete interaction between the electron and the proton, though it does provide an excellent first approximation.\fn{We consider here just the fine structure of hydrogen. The analysis may be extended directly to hydrogen-like atoms. We also ignore the difference between the reduced mass and the electron mass.} There are ``fine-structure'' corrections to this basic interaction, which produce energy shifts of the order of $\alpha^2$ times the binding energy due to the Coulomb potential. Since the electron velocity (in a semiclassical picture) is typically $\beta=v/c\simeq O(\alpha)$, these are corrections of the order $(v/c)^2$ \emph{relative} to binding energy, which is itself proportional to $(v/c)^2$. Thus these are relativistic in origin. There are two parts to this effect.
+
+The first reflects the fact that to order $(v/c)^4$ the kinetic energy of the electron is not $p^2/2m$ but
+\[T=(c^2p^2+m^2c^4)^{1/2}-mc^2=\frac{p^2}{2m}-\frac{p^4}{8m^3c^2}+O(p^6\text{ or }v^6)\tag{17.3.5}\]
+We now wish to calculate the effect of this extra term
+\[H_T=-P^4/8m^3c^2\tag{17.3.6}\]
+% Source PDF 486
+\origpage{467}%
+treating it as a perturbation. Since $H_T$ is rotationally invariant, it is diagonal in the $\ket{nlm}$ basis. (In other words, the $\ket{nlm}$ basis is stable under this perturbation.) So we can forget about the fact that the levels at each $n$ are degenerate and determine $E_T^1$ simply from
+\[E_T^1=-\frac1{8m^3c^2}\mel{nlm}{P^4}{nlm}\tag{17.3.7}\]
+We evaluate the matrix element by noting that
+\[P^4=4m^2\cdot\left(\frac{P^2}{2m}\right)^2=4m^2\left(H^0+\frac{e^2}r\right)^2\tag{17.3.8}\]
+so that
+\[E_T^1=-\frac1{2mc^2}\left[(E_n^0)^2+2E_n^0e^2\left\langle\frac1r\right\rangle_{nlm}+e^4\left\langle\frac1{r^2}\right\rangle_{nlm}\right]\tag{17.3.9}\]
+From the virial theorem [Eq.~(13.1.34)]
+\[-\left\langle\frac{e^2}r\right\rangle_{nlm}=2E_n^0\tag{17.3.10}\]
+while from Exercise (17.3.4)\ednote{The last numerator in (17.3.11) is printed $4E_0^2n$ in the original.}
+\[\left\langle\frac{e^4}{r^2}\right\rangle_{nlm}=\frac{e^4}{a_0^2n^3(l+1/2)}=\frac{4(E_n^0)^2n}{l+1/2}\tag{17.3.11}\]
+so that
+\begin{align*}
+E_T^1&=-\frac{(E_n^0)^2}{2mc^2}\left(-3+\frac{4n}{l+1/2}\right)\\
+&=-\frac12(mc^2)\alpha^4\left[-\frac3{4n^4}+\frac1{n^3(l+1/2)}\right]\tag{17.3.12}
+\end{align*}
+
+The other relativistic effect is called the \emph{spin--orbit interaction}. Its origin may be understood as follows. The Coulomb interaction $(-e^2/r)$ is the whole story only if the electron is at rest. If it moves at a velocity $\vect v$, there is an extra term which we find as follows. In the electron rest frame, the proton will be moving at a velocity
+% Source PDF 487
+\origpage{468}%
+$(-\vect v)$ and will produce a magnetic field
+\[\vect B=-\frac ec\frac{\vect v\times\vect r}{r^3}\tag{17.3.13}\]
+The interaction of the magnetic moment of the electron with this field leads to the \emph{spin--orbit energy}
+\begin{align*}
+\Ham_{\text{s.o.}}&=-\bmu\cdot\vect B=\frac e{mcr^3}\bmu\cdot(\vect p\times\vect r)\\
+&=-\frac e{mc}\frac{\bmu\cdot\vect l}{r^3}\tag{17.3.14}
+\end{align*}
+So we expect that in the quantum theory there will be a perturbation
+\begin{align*}
+H_{\text{s.o.}}&=\left(-\frac e{mc}\right)\left(-\frac e{mc}\right)\frac{\vect S\cdot\vect L}{r^3}\\
+&=\frac{e^2}{m^2c^2r^3}\vect S\cdot\vect L\tag{17.3.15}
+\end{align*}
+However, the correct answer is half as big:
+\[H_{\text{s.o.}}=\frac{e^2}{2m^2c^2r^3}\vect S\cdot\vect L\tag{17.3.16}\]
+The reason is that the ``rest frame of the electron'' doesn't have a fixed velocity relative to the CM of the atom since the motion of the electron is not rectilinear. Thus $\Ham_{\text{s.o.}}$ deduced in the comoving frame does not directly translate into what must be used in the CM frame. The transformation and the factor of 1/2 were found by Thomas.\fn{L. H. Thomas, \emph{Nature} \textbf{117}, 574 (1926).} In Chapter 20 we will derive Eq.~(17.3.16) from the Dirac equation, which has relativistic kinematics built into it. The \emph{Thomas factor} of 1/2 will drop out automatically.
+
+Since $H_{\text{s.o.}}$ involves the spin, we must now reinstate it. Since the states at a given $n$ are degenerate, we must start with a basis that diagonalizes $H_{\text{s.o.}}$. Since we can rewrite $H_{\text{s.o.}}$ as
+\[H_{\text{s.o.}}=\frac{e^2}{4m^2c^2r^3}[J^2-L^2-S^2]\tag{17.3.17}\]
+% Source PDF 488
+\origpage{469}%
+the states of total angular momentum suggest themselves. In this basis,
+\begin{align*}
+&\mel{j',m';l',1/2}{H_{\text{s.o.}}}{j,m;l,1/2}\\
+&\quad=\delta_{jj'}\delta_{mm'}\delta_{ll'}\frac{e^2}{4m^2c^2}\left\langle\frac1{r^3}\right\rangle_{nl}\hbar^2[j(j+1)-l(l+1)-3/4]\tag{17.3.18}
+\end{align*}
+(Note that two states with the same total $jm$, but built from different $l$'s, are orthogonal because of the orthogonality of the spherical harmonics. Thus, for example, at $n=2$, we can build $j=1/2$ either from $l=0$ or $l=1$. The states $\ket{j=1/2,m;0,1/2}$ and $\ket{j=1/2,m;1,1/2}$ are orthogonal.) Feeding $j=l\pm1/2$ into Eq.~(17.3.18) we get
+\[E_{\text{s.o.}}^1=\frac{\hbar^2e^2}{4m^2c^2}\left\langle\frac1{r^3}\right\rangle_{nl}\begin{bmatrix}l\\-(l+1)\end{bmatrix}\tag{17.3.19}\]
+where the upper and lower values correspond to $j=l\pm1/2$. Using the result from Exercise 17.3.4
+\[\left\langle\frac1{r^3}\right\rangle_{nl}=\frac1{a_0^3}\frac1{n^3l(l+1/2)(l+1)}\tag{17.3.20}\]
+we get
+\[E_{\text{s.o.}}^1=\frac14mc^2\alpha^4\frac{\begin{Bmatrix}l\\-(l+1)\end{Bmatrix}}{n^3(l)(l+1/2)(l+1)}\tag{17.3.21}\]
+
+This formula has been derived for $l\ne0$. When $l=0$, $\langle1/r^3\rangle$ diverges and $\langle\vect L\cdot\vect S\rangle$ vanishes. But if we set $l=0$ in Eq.~(17.3.21) we get a finite limit, which in fact happens to give the correct level shift for $l=0$ states. This will be demonstrated when we study the Dirac equation in Chapter 20. The physical origin behind this shift (which is clearly not the spin--orbit interaction) will be discussed then. Since $E_{\text{s.o.}}^1$ and $E_T^1$ are both $\alpha^4$ effects, we combine them to get the \emph{total fine-structure energy shift}
+\[E_{\text{f.s.}}^1=E_T^1+E_{\text{s.o.}}^1=-\frac{mc^2\alpha^2}{2n^2}\cdot\frac{\alpha^2}n\left(\frac1{j+1/2}-\frac3{4n}\right)\tag{17.3.22}\]
+for both $j=l\pm1/2$.
+
+% Source PDF 489
+\origpage{470}%
+The fine-structure formula can be extended to other atoms as well, provided we make the following change in Eq.~(17.3.19):
+\[\left\langle\frac{e^2}{r^3}\right\rangle\to\left\langle\frac1r\frac{dV}{dr}\right\rangle\]
+where $V$ is the potential energy of the electron in question. Consider, for example, the $n=4$ states of potassium. We have seen in the prespin treatment that due to penetration and shielding effects the $4s$ level lies below the $4p$ level. If we add spin to this picture, the $s$ state can only become ${}^2S_{1/2}$ while the $p$ state can generate both ${}^2P_{3/2}$ and ${}^2P_{1/2}$. The last two are split by the fine-structure effect\fn{Actually the splitting at a given $l$ is solely due to the spin--orbit interaction. The kinetic energy correction depends only on $l$ and does not contribute to the splitting between the $P_{3/2}$ and $P_{1/2}$ levels.} by an amount $(3\hbar^2/4m^2c^2)\langle(1/r)(dV/dr)\rangle$, where $V$ is the potential seen by the $n=4$, $l=1$ electron. In the $4p\to4s$ transition, the fine-structure interaction generates two lines in the place of one, with wavelengths 7644.9 \AA\ and 7699.0 \AA.
+
+\exercise{17.3.3} Consider the case where $H^0$ includes the Coulomb plus spin--orbit interaction and $H^1$ is the effect of a weak magnetic field $\vect B=B\vect k$. Using the appropriate basis, show that the first-order level shift is related to $j_z$ by
+\[E^1=\left(\frac{eB}{2mc}\right)\left(1\pm\frac1{2l+1}\right)j_z,\qquad j=l\pm1/2\]
+Sketch the levels for the $n=2$ level assuming that $E^1\ll E_{\text{f.s.}}^1$.
+\exend
+
+\exercise{17.3.4*} We discuss here some tricks for evaluating the expectation values of certain operators in the eigenstates of hydrogen.
+
+(1) Suppose we want $\langle1/r\rangle_{nlm}$. Consider first $\langle\lambda/r\rangle$. We can interpret $\langle\lambda/r\rangle$ as the first-order correction due to a perturbation $\lambda/r$. Now this problem can be solved exactly; we just replace $e^2$ by $e^2-\lambda$ everywhere. (Why?) So the exact energy, from Eq.~(13.1.16) is $E(\lambda)=-(e^2-\lambda)^2m/2n^2\hbar^2$. The first-order correction is the term linear in $\lambda$, that is, $E^1=me^2\lambda/n^2\hbar^2=\langle\lambda/r\rangle$, from which we get $\langle1/r\rangle=1/n^2a_0$, in agreement with Eq.~(13.1.36). For later use, let us observe that as $E(\lambda)=E^0+E^1+\cdots=E(\lambda=0)+\lambda(dE/d\lambda)_{\lambda=0}+\cdots$, one way to extract $E^1$ from the exact answer is to calculate $\lambda(dE/d\lambda)_{\lambda=0}$.
+
+(2) Consider now $\langle\lambda/r^2\rangle$. In this case, an exact solution is possible since the perturbation just modifies the centrifugal term as follows:
+\[\frac{\hbar^2l(l+1)}{2mr^2}+\frac\lambda{r^2}=\frac{\hbar^2l'(l'+1)}{2mr^2}\tag{17.3.23}\]
+where $l'$ is a function of $\lambda$. Now the dependence of $E$ on $l'(\lambda)$ is, from Eq.~(13.1.14),
+\[E(l')=\frac{-me^4}{2\hbar^2(k+l'+1)^2}=E(\lambda)=E^0+E^1+\cdots\]
+% Source PDF 490
+\origpage{471}%
+Show that\ednote{In the original a multiplication sign is printed in place of the second equality sign, after $E^1$.}
+\[\left\langle\frac\lambda{r^2}\right\rangle=E^1=\lambda\left.\frac{dE}{d\lambda}\right|_{\lambda=0}=\left(\frac{dE}{dl'}\right)_{l'=l}\cdot\left(\frac{dl'}{d\lambda}\right)_{l'=l}\cdot\lambda=\frac\lambda{n^3a_0^2(l+\frac12)}\]
+Canceling $\lambda$ on both sides, we get Eq.~(17.3.11).
+
+(3) Consider finally $\langle1/r^3\rangle$.\ednote{Printed $\langle l/r^3\rangle$ in the original.} Since there is no such term in the Coulomb Hamiltonian, we resort to another trick. Consider the \emph{radial} momentum operator, $p_r=-i\hbar(\partial/\partial r+1/r)$, in terms of which we may write the radial part of the Hamiltonian
+\[\left(\frac{-\hbar^2}{2m}\right)\left(\frac1{r^2}\pd{}rr^2\pd{}r\right)\]
+as $p_r^2/2m$. (Verify this.) Using the fact that $\langle[H,p_r]\rangle=0$ in the energy eigenstates, and by explicitly evaluating the commutator, show that
+\[\left\langle\frac1{r^3}\right\rangle=\frac1{a_0(l)(l+1)}\left\langle\frac1{r^2}\right\rangle\]
+combining which with the result from part (2) we get Eq.~(17.3.20).
+
+(4) Find the mean kinetic energy using the trick from part (1), this time rescaling the mass. Regain the virial theorem.
+\exend

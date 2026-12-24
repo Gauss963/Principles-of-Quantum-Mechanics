@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\fill[section hatch] plot[smooth cycle] coordinates {(-.45,.1)(-.35,.42)(.3,.5)(.8,.42)(1.0,.05)(.85,-.4)(.35,-.55)(.05,-.75)(-.15,-.35)};
+\draw plot[smooth cycle] coordinates {(-.45,.1)(-.35,.42)(.3,.5)(.8,.42)(1.0,.05)(.85,-.4)(.35,-.55)(.05,-.75)(-.15,-.35)};
+\draw (0,0)--(0,1.4) (0,0)--(1.9,0) (0,0)--(-1.0,-.65);
+\draw[profile,->] (0,0)--(2.0,2.4); \node[left] at (1.1,1.55) {$\vect r=\hat{\vect r}r$};
+\draw[direction] (.5,.2)--(2.0,2.4); \node[right] at (1.25,1.15) {$\vect r-\vect r'$};
+\draw[load arrow] (0,0)--(.5,.2); \node[fill=white,inner sep=.5pt,font=\scriptsize] at (.42,-.12) {$\vect r'$};
+\draw (1.95,2.75)--(1.88,2.52)--(2.2,2.32)--(2.35,2.48); \node[right] at (2.3,2.65) {detector};
+\end{tikzpicture}
