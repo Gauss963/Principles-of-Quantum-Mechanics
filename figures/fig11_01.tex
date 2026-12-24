@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small]
+\draw (-.9,0)--(6.2,0) node[below] {$x$}; \draw (0,-.6)--(0,3.6) node[left] {$t$};
+\begin{scope}[profile,variable=\u,samples=60]
+\draw plot[domain=-.8:.8] ({\u},{.05+.95*exp(-9*\u*\u)});
+\draw plot[domain=-.8:.8] ({3.6+\u},{.05+.95*exp(-9*\u*\u)});
+\draw plot[domain=-1:1] ({1.7+\u},{2.15+.4*exp(-4*\u*\u)});
+\draw plot[domain=-1:1] ({5.3+\u},{2.15+.4*exp(-4*\u*\u)});
+\end{scope}
+\draw[construction] (0,0)--(1.7,2); \draw[construction] (3.6,0)--(5.3,2);
+\foreach \p in {(0,0),(3.6,0),(1.7,2),(5.3,2)} \fill \p circle (1.5pt);
+\draw[<->,thin] (0,-.35)--node[fill=white,inner sep=2pt] {$a$}(3.6,-.35); \draw[thin] (3.6,0)--(3.6,-.55);
+\draw[<->,thin] (1.8,2)--node[fill=white,inner sep=2pt] {$a$}(5.2,2);
+\node[right] at (.2,1.15) {$\ket{\psi(0)}$}; \node[above] at (3.6,1) {$T(a)\ket{\psi(0)}$};
+\node[above] at (1.7,2.55) {$U(t)\ket{\psi(0)}$}; \node[above] at (5.4,2.55) {$U(t)T(a)\ket{\psi(0)}=T(a)U(t)\ket{\psi(0)}$};
+\end{tikzpicture}

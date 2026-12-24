@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,thick,line join=round,line cap=round,font=\small,
+  spin/.style={profile,postaction={decorate},decoration={markings,mark=at position .28 with {\arrow{Latex}},mark=at position .78 with {\arrow{Latex}}}}]
+\node at (0,1.5) {$A$}; \node at (3,1.5) {$M$}; \node at (6,1.5) {$B$};
+\draw[spin] (.6,0) arc[start angle=0,delta angle=360,x radius=.6,y radius=.3];
+\foreach \x in {3,6} \draw[spin] (\x+.6,0) arc[start angle=0,delta angle=-360,x radius=.6,y radius=.3];
+\draw[load arrow] (0,0)--(0,.8) node[right,black] {$\vect S$}; \fill (0,0) circle (1.4pt);
+\foreach \x in {3,6} {\draw[load arrow] (\x,0)--(\x,-.8) node[right,black] {$\vect S$}; \fill (\x,0) circle (1.4pt);}
+\draw[construction] (1.5,1)--(1.5,-.8) node[below,black] {mirror}; \draw[construction] (1.5,-2)--(1.5,-3.7) node[below,black] {mirror};
+\foreach \x in {0,3} {\draw[direction] (\x,-2.5)--(\x,-3.4) node[right,black] {$\vect p_{e^-}$}; \draw[fill=white,thin] (\x,-2.5) circle (1.6pt);}
+\draw[direction] (6,-3.1)--(6,-2.2) node[right,black] {$\vect p_{e^-}$}; \draw[fill=white,thin] (6,-3.1) circle (1.6pt);
+\draw[->] (-1,-1.7)--(-1,-1.2) node[left] {$z$};
+\node[align=left,right] at (7,0) {Initial\\States}; \node[align=left,right] at (7,-2.8) {Final\\States};
+\end{tikzpicture}
